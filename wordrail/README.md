@@ -1,4 +1,4 @@
-[← 应用目录 · All apps](https://github.com/lihaoyang339/apps)　 /　[个人网站 · Portfolio](https://lihaoyang339.github.io/#apps)
+[← 应用目录 · All apps](https://github.com/lihaoyang339/apps)　 /　[网站详情 · Project page ↗](https://lihaoyang339.github.io/apps/wordrail/)
 
 # WordRail · 词轨
 
