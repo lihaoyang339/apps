@@ -2,18 +2,18 @@
 
 # SLATE
 
-同一个镜头拍了七遍，回去剪片时还记得哪条最好吗？喊停就标「好条」「备选」或「NG」，场次、镜号和条次一起留下。
+我把 MacBook 当成了场记板。开拍前，先让摄影机拍下屏幕上的场次、镜号和条次，再合上电脑。啪！这就是片场的打板声。剪辑时，找到屏幕合上的那一帧，对齐录音里这一声的波峰，声画就同步了。
 
-Seven takes later, which one worked? Mark a keeper, backup or NG as soon as you call cut. The scene, shot and take stay with that decision.
+My MacBook doubles as a clapperboard. I show the camera the scene, shot and take on screen, then close the lid. That snap is my clap. In the edit, I line up the frame where the lid shuts with the spike in the audio waveform.
 
 [**在线试用 · Try in browser ↗**](https://lihaoyang339.github.io/play/slate/)　 /　[**下载 · Download (7 KB)**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/slate-2026-web.zip)　 /　[查看源码 · Source](src/)
 
-**手机、平板或电脑浏览器 · 记录保存在当前浏览器**<br>
-Phone, tablet or desktop browser · local browser storage
+**合盖打板用 MacBook。手机、平板和电脑浏览器都能显示场记板、记录条次。**<br>
+Use a MacBook for the physical clap. The slate and take log work in a phone, tablet or desktop browser.
 
-浏览器要允许本地存储。需要回看记录时请用同一设备和浏览器，清除站点数据会移除记录。
+喊停后，打开电脑，选「好条」「备选」或「NG」，再点「打板 · 记录这一条」或按空格键保存。合盖本身不会写入记录。记录保存在当前浏览器，清除站点数据会删除它们。
 
-Enable local storage and return in the same browser on the same device. Clearing site data removes saved takes.
+After calling cut, reopen the laptop, choose a keeper, backup or NG, then click the record button or press Space. Closing the lid alone does not log a take. Records stay in this browser until you clear site data.
 
 ## 界面截图 · Screenshots
 
@@ -23,11 +23,11 @@ Enable local storage and return in the same browser on the same device. Clearing
 
 Enter the production, scene, shot and take. The slate on the left updates as you type.
 
-![进入全屏模式后，场次、镜号和条次占据画面中心，摄影机能直接拍下这一条的信息。 · Full screen puts scene, shot and take in large type so the camera can record them at the start of the take.](screen-2.jpg)
+![把板全屏亮给镜头，等摄影机和录音设备都开始录制，再合上 MacBook。画面里的合盖动作和录音里的「啪」声，就是同一个同步点。 · Show the full-screen slate to the camera. Once the camera and sound recorder are rolling, close the MacBook. The visible lid closure and the recorded clap mark the same instant.](screen-2.jpg)
 
-进入全屏模式后，场次、镜号和条次占据画面中心，摄影机能直接拍下这一条的信息。
+把板全屏亮给镜头，等摄影机和录音设备都开始录制，再合上 MacBook。画面里的合盖动作和录音里的「啪」声，就是同一个同步点。
 
-Full screen puts scene, shot and take in large type so the camera can record them at the start of the take.
+Show the full-screen slate to the camera. Once the camera and sound recorder are rolling, close the MacBook. The visible lid closure and the recorded clap mark the same instant.
 
 ![第一条标为 NG，第二条标为好条。两次打板都留在记录里，板上的条次已自动走到 3。 · I marked the first take NG and the second as a keeper. Both remain in the log, and the slate has advanced to take 3.](screen-3.jpg)
 

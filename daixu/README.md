@@ -6,14 +6,14 @@
 
 How long was “one more video”? A bar shows time passing as you scroll. Leave for a break and a quick accidental reopen won’t erase it.
 
-[**下载 · Download (3.0 MB)**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/daixu-0.14.6-android.apk)　 /　[查看源码 · Source](src/)
+[**下载 · Download (3.0 MB)**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/daixu-0.14.6-android.apk)　 /　[**下载 Shizuku ↗**](https://shizuku.rikka.app/zh-hans/download/)　 /　[**Download Shizuku ↗**](https://shizuku.rikka.app/download/)　 /　[查看源码 · Source](src/)
 
-**Android 15+ · 使用情况访问、悬浮窗，部分效果需 Shizuku**<br>
-Android 15+ · usage access and overlays. Some effects need Shizuku.
+**Android 15+ · 使用情况访问、悬浮窗 · 灰度与音效需 Shizuku**<br>
+Android 15+ · Usage access and overlays. Grayscale and audio effects require Shizuku.
 
-需允许使用情况访问和悬浮窗。部分显示和声音效果另需 Shizuku。睡眠记录只在启用相应健康功能时使用。
+想让短视频变成黑白画面，或使用「老电话」「炸麦」音效，先下载并启动 Shizuku。在待续右上角打开设置，点「Shizuku」并确认授权。只有启用睡眠相关功能时才会使用睡眠记录。
 
-Enable usage access and display over other apps. Some display and sound effects require Shizuku. Sleep data is optional.
+To turn short videos black and white or use the old telephone and distorted audio effects, download and start Shizuku. In Daixu, open Settings at the top right, tap Shizuku and grant access. Sleep data is used only if you enable sleep features.
 
 ## 界面截图 · Screenshots
 
