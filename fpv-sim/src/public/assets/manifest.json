@@ -1,0 +1,530 @@
+{
+  "textures": {
+    "concrete_wall_006": {
+      "name": "Concrete Wall 006",
+      "authors": [
+        "Dario Barresi",
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_wall_006",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    "concrete_wall_004": {
+      "name": "Concrete Wall 004",
+      "authors": [
+        "Dario Barresi",
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_wall_004",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "concrete_floor_worn_001": {
+      "name": "Concrete Floor Worn 001",
+      "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "resolutions": [
+        "1k",
+        "2k",
+        "4k"
+      ]
+    },
+    "hangar_concrete_floor": {
+      "name": "Hangar Concrete Floor",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/hangar_concrete_floor",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "asphalt_02": {
+      "name": "Asphalt 02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "worn_corrugated_iron": {
+      "name": "Worn Corrugated Iron",
+      "authors": [
+        "Jenelle van Heerden",
+        "Dimitrios Savva"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/worn_corrugated_iron",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "rusty_corrugated_iron": {
+      "name": "Rusty Corrugated Iron",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rusty_corrugated_iron",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "rust_coarse_01": {
+      "name": "Rust Coarse 01",
+      "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rust_coarse_01",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "rusty_metal_02": {
+      "name": "Rusty Metal 02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rusty_metal_02",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "green_metal_rust": {
+      "name": "Green Metal Rust",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/green_metal_rust",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "painted_metal_shutter": {
+      "name": "Painted Metal Shutter",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers",
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/painted_metal_shutter",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "metal_plate": {
+      "name": "Metal Plate",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/metal_plate",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "container_side": {
+      "name": "Container Side",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/container_side",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "rusty_painted_metal": {
+      "name": "Rusty Painted Metal",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rusty_painted_metal",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "red_brick_03": {
+      "name": "Red Brick 03",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/red_brick_03",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "gravel_floor": {
+      "name": "Gravel Floor",
+      "authors": [
+        "Jenelle van Heerden",
+        "Matterfield"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/gravel_floor",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "concrete_debris": {
+      "name": "Concrete Debris",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_debris",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "forrest_ground_01": {
+      "name": "Forest Ground 01",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/forrest_ground_01",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "rock_face_03": {
+      "name": "Rock Face 03",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rock_face_03",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "rocky_terrain_02": {
+      "name": "Rocky Terrain 02",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rocky_terrain_02",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "pine_bark": {
+      "name": "Pine Bark",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/pine_bark",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    },
+    "weathered_brown_planks": {
+      "name": "Weathered Brown Planks",
+      "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/weathered_brown_planks",
+      "resolutions": [
+        "1k",
+        "2k"
+      ]
+    }
+  },
+  "hdris": {
+    "rustig_koppie_puresky": {
+      "name": "Rustig Koppie (Pure Sky)",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rustig_koppie_puresky",
+      "resolutions": [
+        "1k",
+        "4k"
+      ]
+    },
+    "kloppenheim_06_puresky": {
+      "name": "Kloppenheim 06 (Pure Sky)",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/kloppenheim_06_puresky",
+      "resolutions": [
+        "1k",
+        "4k"
+      ]
+    },
+    "industrial_sunset_02_puresky": {
+      "name": "Industrial Sunset 02 (Pure Sky)",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/industrial_sunset_02_puresky",
+      "resolutions": [
+        "1k",
+        "4k"
+      ]
+    },
+    "kloofendal_48d_partly_cloudy_puresky": {
+      "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "resolutions": [
+        "1k",
+        "4k"
+      ]
+    }
+  },
+  "models": {
+    "Barrel_01": {
+      "name": "Barrel_01",
+      "authors": [
+        "Jorge Camacho"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/Barrel_01"
+    },
+    "Barrel_02": {
+      "name": "Barrel 02",
+      "authors": [
+        "Jorge Camacho"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/Barrel_02"
+    },
+    "wooden_crate_01": {
+      "name": "Wooden Crate 01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/wooden_crate_01"
+    },
+    "old_tyre": {
+      "name": "Old Tyre",
+      "authors": [
+        "MP"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/old_tyre"
+    },
+    "rollershutter_door": {
+      "name": "Rollershutter Door",
+      "authors": [
+        "MP"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rollershutter_door"
+    },
+    "exterior_aircon_unit": {
+      "name": "Exterior Aircon Unit",
+      "authors": [
+        "Monsta3D"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/exterior_aircon_unit"
+    },
+    "utility_box_02": {
+      "name": "Utility Box 02",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/utility_box_02"
+    },
+    "hanging_industrial_lamp": {
+      "name": "Hanging Industrial Lamp",
+      "authors": [
+        "Kuutti Siitonen"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/hanging_industrial_lamp"
+    },
+    "steel_frame_shelves_01": {
+      "name": "Steel Frame Shelves 01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/steel_frame_shelves_01"
+    },
+    "overhead_crane": {
+      "name": "Overhead Crane",
+      "authors": [
+        "Timothy3D"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/overhead_crane"
+    },
+    "portable_generator": {
+      "name": "Portable Generator",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/portable_generator"
+    },
+    "modular_fire_escape": {
+      "name": "Modular Fire Escape",
+      "authors": [
+        "Juniix"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modular_fire_escape"
+    },
+    "modular_industrial_pipes_01": {
+      "name": "Modular Industrial Pipes 01",
+      "authors": [
+        "Jorge Camacho"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modular_industrial_pipes_01"
+    },
+    "modular_airduct_circular_01": {
+      "name": "Modular Airduct Circular 01",
+      "authors": [
+        "Riley Queen"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modular_airduct_circular_01"
+    },
+    "rock_07": {
+      "name": "Rock 07",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rock_07"
+    },
+    "rock_09": {
+      "name": "Rock 09",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rock_09"
+    },
+    "rock_face_01": {
+      "name": "Rock Face 01",
+      "authors": [
+        "Dario Barresi"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rock_face_01"
+    },
+    "rock_face_02": {
+      "name": "Rock Face 02",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rock_face_02"
+    },
+    "rock_moss_set_01": {
+      "name": "Rock Moss Set 01",
+      "authors": [
+        "Kless Gyzen"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/rock_moss_set_01"
+    },
+    "fern_02": {
+      "name": "Fern 02",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/fern_02"
+    },
+    "weed_plant_02": {
+      "name": "Weed Plant 02",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/weed_plant_02"
+    },
+    "tree_stump_01": {
+      "name": "Tree Stump 01",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/tree_stump_01"
+    },
+    "dry_branches_medium_01": {
+      "name": "Dry Branches Medium 01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/dry_branches_medium_01"
+    }
+  },
+  "ambientcg": {
+    "Grass004": {
+      "license": "CC0-1.0",
+      "source": "https://ambientcg.com/a/Grass004",
+      "credit": "Created using Grass004 from ambientCG.com, licensed under CC0 1.0"
+    }
+  }
+}

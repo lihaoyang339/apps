@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#15171b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>VEX Override DR4B 训练模拟器</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icon/icon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 第三方库全部在 lib/，不走 CDN（SPEC 第 0 节第 3 条） -->
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="ui"></div>
+  <div id="boot" class="boot">正在加载…</div>
+  <!-- 全部是经典脚本：file:// 下双击就能跑（ES 模块和 importmap 会被浏览器拦掉）。
+       顺序 = 依赖顺序，由 tools/migrate-to-classic.mjs 生成，加新文件要一起加进来。 -->
+  <!-- 启动器（--auto-exit）靠这条长连接知道「还有窗口开着」：放在最前面，加载 / 编译着色器期间也算在线 -->
+  <script>if (/^https?:$/.test(location.protocol) && self.EventSource) { try { new EventSource('/alive'); } catch (e) { /* 忽略 */ } }</script>
+  <script src="js/vex.js"></script>
+  <script src="lib/three/build/three.core.js"></script>
+  <script src="lib/three/build/three.webgpu.js"></script>
+  <script src="lib/three/build/three.tsl.js"></script>
+  <script src="js/config/field.config.js"></script>
+  <script src="js/config/robot.config.js"></script>
+  <script src="js/config/cascade.config.js"></script>
+  <script src="js/config/physics.config.js"></script>
+  <script src="js/config/graphics.config.js"></script>
+  <script src="js/meshMerge.js"></script>
+  <script src="js/vexParts.js"></script>
+  <script src="js/field.js"></script>
+  <script src="js/gameElements.js"></script>
+  <script src="js/robot.js"></script>
+  <script src="lib/rapier/rapier.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/config/controls.config.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/autonRunner.js"></script>
+  <script src="js/aiOpponent.js"></script>
+  <script src="js/physicsWorker.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/padUI.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/heldShadow.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/touchControls.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/graphics.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/setup.js"></script>
+  <script src="js/soloSetup.js"></script>
+  <script src="js/netplay.js"></script>
+  <script src="js/prediction.js"></script>
+  <script src="js/autonLang.js"></script>
+  <script src="js/driverCode.js"></script>
+  <script src="js/autonPresets.js"></script>
+  <script src="js/startPose.js"></script>
+  <script src="js/autonUI.js"></script>
+  <script src="js/controllerOverlay.js"></script>
+  <script src="assets/hdri/warehouse.js"></script>
+  <script src="js/environment.js"></script>
+  <script src="js/config/fieldLayout.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
