@@ -6,10 +6,10 @@
 
 Turn your head to aim. A ring gesture confirms the click when you are ready, so passing over another button is less likely to trigger it.
 
-[**下载 · Download (333 KB)**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/airpoint-1.0-preview-macos-arm64.zip)　 /　[查看源码 · Source](src/)
+[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/airpoint-1.0-preview-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/airpoint-1.0-preview-macos-arm64.zip)　 /　[源码 · Source](src/)
 
-**Apple 芯片 Mac，macOS 14+ · AirPods Pro，手势确认另需黑鲨 Ring 2 和 HCI Pro**<br>
-Apple silicon, macOS 14+ · AirPods Pro. Ring clicks need Black Shark Ring 2 and HCI Pro.
+**Intel 或 Apple 芯片 Mac，macOS 14+ · AirPods Pro，手势确认另需黑鲨 Ring 2 和 HCI Pro**<br>
+Intel or Apple silicon, macOS 14+ · AirPods Pro. Ring clicks need Black Shark Ring 2 and HCI Pro.
 
 戴好支持头部追踪的 **AirPods Pro**，授权运动与辅助功能。要用手势，请先连接 **黑鲨 Ring 2** 并运行 [HCI Pro](../hci-pro/) 的戒指桥接。界面里仍称它为 BS Ring。没有戒指时可手动开启悬停确认。
 
@@ -37,7 +37,16 @@ Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要
 
 The Mac build is locally signed and has not been notarized by Apple.
 
+### 选择 Mac 版本 · Choose a Mac build
+
+打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
+
+Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+
 ## SHA-256
+
+`airpoint-1.0-preview-macos-x86_64.zip`<br>
+`eb3bae283a1e685db795bdf894ddbe4bd56a9fe7219eb4b200b4d4d634c41f0a`
 
 `airpoint-1.0-preview-macos-arm64.zip`<br>
 `4cbc2a09b143cef56d7a18b47bd80d736e8b66bbde778c445354767a5244451c`

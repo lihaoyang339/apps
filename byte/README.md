@@ -6,10 +6,10 @@
 
 Tap a paw for a high five. Hold its head and watch its eyes close. Send Byte up to the edge of a document window and it rides along as you move it.
 
-[**macOS · Apple 芯片 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-macos-arm64.zip)　 /　[**Windows x64 · 预览版 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-windows-x64.exe)　 /　[源码 · Source](src/)
+[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-macos-arm64.zip)　 /　[**Windows x64 预览版 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-windows-x64.exe)　 /　[源码 · Source](src/)
 
-**Apple 芯片 Mac（macOS 14+）或 Windows 10/11 x64 预览版**<br>
-Apple silicon Mac (macOS 14+) or Windows 10/11 x64 preview
+**macOS 14+（Intel 或 Apple 芯片）或 Windows 10/11 x64 预览版**<br>
+macOS 14+ (Intel or Apple silicon) or Windows 10/11 x64 preview
 
 不用联网或外设。Windows 预览版在主屏幕运行，支持抚摸、拖放、玩具和窗口停靠。Mac 版另有桌面文件夹互动。要让猫跳上窗口，请先把目标窗口移出最大化状态，在上方留出空位。
 
@@ -43,7 +43,16 @@ Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要
 
 The Mac build is locally signed and has not been notarized by Apple.
 
+### 选择 Mac 版本 · Choose a Mac build
+
+打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
+
+Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+
 ## SHA-256
+
+`byte-2.0.8-macos-x86_64.zip`<br>
+`50149be4709a570072e64de157dc467bfc538f8571ffea49a859ceb11e4b1d72`
 
 `byte-2.0.8-macos-arm64.zip`<br>
 `2ac1928cadfea9fb721217bcc8d720e2b48375e5f6499e6e1d3e7cd75b0ee71c`

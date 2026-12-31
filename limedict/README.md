@@ -6,10 +6,10 @@
 
 Select a word and press Option + Z. The explanation opens beside the passage. Press again and pick up on the same line.
 
-[**下载 · Download (510 KB)**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/limedict-2.0-macos-arm64.zip)　 /　[查看源码 · Source](src/)
+[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/limedict-2.0-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/limedict-2.0-macos-arm64.zip)　 /　[源码 · Source](src/)
 
-**Apple 芯片 Mac，macOS 13+ · 自备 API 密钥或本地模型**<br>
-Apple silicon, macOS 13+ · your own API key or local model
+**Intel 或 Apple 芯片 Mac，macOS 13+ · 自备 API 密钥或本地模型**<br>
+Intel or Apple silicon, macOS 13+ · your own API key or local model
 
 需允许辅助功能读取选区。云端模式需自行配置服务和密钥，选中文字会发送至该服务。本地模式需另备 llama-server 与 Lime.gguf。下载包不带模型或密钥。
 
@@ -33,7 +33,16 @@ Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要
 
 The Mac build is locally signed and has not been notarized by Apple.
 
+### 选择 Mac 版本 · Choose a Mac build
+
+打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
+
+Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+
 ## SHA-256
+
+`limedict-2.0-macos-x86_64.zip`<br>
+`a2afe3b4dd7df4310cb8b40cedc2f8d1a3bc0c38a7ae8524f82dd560aed055ec`
 
 `limedict-2.0-macos-arm64.zip`<br>
 `4854ff1e4843bce50f1981743420e7f504f83f68b098a67a66ff1fe7c814a8f2`

@@ -6,12 +6,12 @@
 
 Your flashlight catches the doorframe but misses the corner. Footsteps draw closer. Take one more step or turn the beam around?
 
-[**原仓库 · Project repository ↗**](https://github.com/lihaoyang339/Game)　 /　[查看源码 · Source](src/)
+[**Intel 与 Apple 芯片 · 早期 Mac 版**](https://github.com/lihaoyang339/Game/blob/main/TheManor-Godot-macOS.zip)　 /　[**原仓库 · Project repository ↗**](https://github.com/lihaoyang339/Game)　 /　[查看源码 · Source](src/)
 
-**早期版需 Mac · 第一人称版为 Godot 4.7 部分源码**<br>
-Early build for Mac · partial Godot 4.7 source for the first-person version
+**早期 Mac 版支持 Intel 和 Apple 芯片 · 第一人称版仅部分源码**<br>
+Early Mac build for Intel and Apple silicon · partial first-person source
 
-原仓库提供早期 Mac 版本。这里展示的第一人称开发版使用 Godot 4.7，仅公开部分脚本、场景和着色器，缺少运行所需的资源文件。
+原仓库的早期 Mac 版是通用包，包含 x86_64 和 arm64。这里展示的第一人称开发版使用 Godot 4.7，仅公开部分脚本、场景和着色器，缺少运行所需的资源文件。
 
 The original repository has an earlier Mac build with a different camera. The first-person Godot 4.7 source here is incomplete and requires additional assets to run.
 

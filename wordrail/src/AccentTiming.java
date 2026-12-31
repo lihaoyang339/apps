@@ -1,4 +1,4 @@
-package app.wordrail.vocabulary;
+package app.wordrail.journey;
 
 // Generated from accents/grid.json during the offline web build.
 final class AccentTiming {

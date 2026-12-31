@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-ARCH="$(uname -m)"                    # arm64 或 x86_64
+ARCH="${MAC_ARCH:-$(uname -m)}"                    # arm64 或 x86_64
 TARGET="$ARCH-apple-macos13.0"
 OUT="build"
 APP="$OUT/青柠词典.app"

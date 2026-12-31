@@ -4,7 +4,7 @@
 
 The Windows preview shares the drawing and motion engine. The instructions below describe the Mac version.
 
-灰白小猫，红围巾，戴着一颗小铃铛。应用在本机用像素图和动作程序绘制，运行时不需要网络、订阅、视频或生成服务。面向 Apple 芯片和 macOS 14 及以上。应用在本机临时签名，未经 Apple 公证。
+灰白小猫，红围巾，戴着一颗小铃铛。应用在本机用像素图和动作程序绘制，运行时不需要网络、订阅、视频或生成服务。支持运行 macOS 14 及以上版本的 Intel 和 Apple 芯片 Mac。应用在本机临时签名，未经 Apple 公证。
 
 ## 可以这样逗它
 

@@ -6,10 +6,10 @@
 
 The easiest thing to forget is to open your to-do list. I moved the sticky notes from my monitor to the top of my laptop screen. Hover to see subtasks. On Mac, jump to files or links in one click.
 
-[**macOS · Apple 芯片 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-arm64.zip)　 /　[**Windows x64 · 预览版 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-0.1.0-windows-x64.zip)　 /　[源码 · Source](src/)
+[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-arm64.zip)　 /　[**Windows x64 预览版 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-0.1.0-windows-x64.zip)　 /　[源码 · Source](src/)
 
-**Apple 芯片 Mac（macOS 14+）或 Windows 10/11 x64 预览版**<br>
-Apple silicon Mac (macOS 14+) or Windows 10/11 x64 preview
+**macOS 14+（Intel 或 Apple 芯片）或 Windows 10/11 x64 预览版**<br>
+macOS 14+ (Intel or Apple silicon) or Windows 10/11 x64 preview
 
 两种平台都能在屏幕顶边展开便签、看截止倒计时、勾选子任务。Mac 版支持文件和网页直达、语音录入。Windows 预览版需保持运行才能提醒，暂不支持附件直达、语音和 Mac 备份互通。
 
@@ -45,7 +45,16 @@ Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要
 
 The Mac build is locally signed and has not been notarized by Apple.
 
+### 选择 Mac 版本 · Choose a Mac build
+
+打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
+
+Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+
 ## SHA-256
+
+`hangnotes-1.20.2-macos-x86_64.zip`<br>
+`4817e098c5494893e7d715ecac9c7ab8373127ea10e47376d518974c036035bc`
 
 `hangnotes-1.20.2-macos-arm64.zip`<br>
 `b859f140c0ae209dc197cfd19271690fc0399af66a85d257f151f52ca4ddce0b`
