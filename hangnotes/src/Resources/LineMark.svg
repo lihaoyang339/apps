@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 128 912 744" width="912" height="744" role="img" aria-label="HangNotes">
+  <path d="M100 216Q512 530 924 216" stroke="black" stroke-width="68" stroke-linecap="round" fill="none"/>
+  <g transform="translate(543 360) rotate(8) scale(1.05)" fill="black">
+    <path d="M-196 0H196Q222 0 222 26V256Q222 267 204 267H94Q70 267 70 289V406Q70 417 59 417H-196Q-222 417 -222 391V26Q-222 0 -196 0Z"/>
+    <path d="M118 405V332Q118 315 136 315H209Q225 315 213 328L130 411Q118 423 118 405Z"/>
+  </g>
+</svg>

@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "HangNotes uses the microphone when you choose voice input to create notes.";
+"NSSpeechRecognitionUsageDescription" = "HangNotes uses speech recognition to turn spoken tasks into notes. If on-device recognition is unavailable, Apple may process your audio.";

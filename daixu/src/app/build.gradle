@@ -1,0 +1,24 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'studio.daixu'
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+    buildFeatures { aidl true }
+    defaultConfig {
+        applicationId 'studio.daixu'
+        minSdk 35
+        targetSdk 35
+        versionCode 39
+        versionName '0.14.6'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

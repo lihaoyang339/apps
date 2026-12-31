@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCI Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 统一线性图标：侧栏导航共用一套 24px 网格、1.8 描边，避免各处图标风格漂移 -->
+<svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-actions" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+  <symbol id="i-posture" viewBox="0 0 24 24"><path d="M7 13V7a1.5 1.5 0 0 1 3 0v5m0-6a1.5 1.5 0 0 1 3 0v6m0-5a1.5 1.5 0 0 1 3 0v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3a1.5 1.5 0 0 1 3 0"/></symbol>
+  <symbol id="i-guards" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-hr" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></symbol>
+  <symbol id="i-sleep" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><ellipse cx="8" cy="8" rx="2" ry="3" transform="rotate(-18 8 8)"/><ellipse cx="16" cy="16" rx="2" ry="3" transform="rotate(-18 16 16)"/><circle cx="5" cy="16" r="1"/><circle cx="19" cy="8" r="1"/></symbol>
+  <symbol id="i-spo2" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h5M9.5 14.5h5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2h-4v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1-2.8-2.8.1-.1a1.7 1.7 0 0 0-1.2-2.9H3v-4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1 2.8-2.8.1.1a1.7 1.7 0 0 0 2.9-1.2V3h4v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1 2.8 2.8-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2v4h-.2a1.7 1.7 0 0 0-1.6 1z"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-studio" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 3-8 2 3h5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-punch" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+</defs></svg>
+<aside class="sidebar">
+  <div class="brand">
+    <img class="brand-mark" id="brand-mark" src="img/ring.png" alt="">
+    <div>
+      <div class="brand-name">HCI Pro</div>
+      <div class="brand-sub" id="conn-label">连接中…</div>
+    </div>
+  </div>
+  <div class="mode-switch" id="ring-mode-switch">
+    <div class="mode-switch-label">戒指手势模式</div>
+    <div class="mode-list" id="mode-list"></div>
+  </div>
+  <div class="mode-switch" id="watch-mode-switch" hidden>
+    <div class="mode-switch-label">手表模式</div>
+    <div class="mode-list" id="watch-sidebar-modes"></div>
+  </div>
+  <nav id="ring-nav">
+    <button class="nav active" data-page="overview"><svg><use href="#i-overview"></use></svg>概览</button>
+    <div class="nav-group">手势</div>
+    <button class="nav" data-page="actions"><svg><use href="#i-actions"></use></svg>戒指动作</button>
+    <button class="nav" data-page="posture"><svg><use href="#i-posture"></use></svg>戒指姿态</button>
+    <button class="nav" data-page="guards"><svg><use href="#i-guards"></use></svg>防误触</button>
+    <div class="nav-group">健康</div>
+    <button class="nav" data-page="hr"><svg><use href="#i-hr"></use></svg>心率</button>
+    <button class="nav" data-page="sleep"><svg><use href="#i-sleep"></use></svg>睡眠</button>
+    <button class="nav" data-page="steps"><svg><use href="#i-steps"></use></svg>步数</button>
+    <button class="nav" data-page="spo2"><svg><use href="#i-spo2"></use></svg>血氧</button>
+    <button class="nav" data-page="temp"><svg><use href="#i-temp"></use></svg>体温</button>
+    <div class="nav-group">工具与设置</div>
+    <button class="nav" data-page="coin"><svg><use href="#i-coin"></use></svg>掷硬币</button>
+    <button class="nav" data-page="lab"><svg><use href="#i-lab"></use></svg>实时读数</button>
+    <button class="nav" data-page="settings"><svg><use href="#i-settings"></use></svg>设置</button>
+  </nav>
+  <nav id="watch-nav" hidden>
+    <div class="nav-group">MPU-6050</div>
+    <button class="nav" data-page="watch-studio"><svg><use href="#i-studio"></use></svg>IMU Studio</button>
+    <button class="nav" data-page="watch-record"><svg><use href="#i-wave"></use></svg>手势录入</button>
+    <button class="nav" data-page="watch-actions"><svg><use href="#i-list"></use></svg>动作</button>
+    <div class="nav-group">小游戏</div>
+    <button class="nav" data-page="punch"><svg><use href="#i-punch"></use></svg>拳击力度</button>
+  </nav>
+</aside>
+
+<main>
+  <div class="device-bar">
+    <div><span>设备工作区</span><b id="device-summary">—</b></div>
+    <div class="seg" id="device-seg">
+      <button data-k="ring">黑鲨 Ring 2</button>
+      <button data-k="watch">MPU-6050 手表</button>
+    </div>
+    <div class="lid-power-control">
+      <button class="btn" id="lid-power" type="button" aria-pressed="false" aria-describedby="lid-power-status" disabled>合盖运行</button>
+      <span id="lid-power-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="banner" id="ax-banner" hidden>
+      <span>切歌和发快捷键需要“辅助功能”权限，现在没有，按键会被系统丢掉：系统设置 → 隐私与安全性 → 辅助功能，打开 HCI Pro（已经在列表里的话，先关再开）。</span>
+      <button class="btn" id="btn-ax">打开设置</button>
+    </div>
+  <div class="banner" id="storm-banner" hidden>
+    <span id="storm-text">手势暂停中</span>
+    <button class="btn" id="btn-resume">立即恢复</button>
+  </div>
+  <!-- Overview -->
+  <section class="page active" id="page-overview">
+    <section class="hero" id="ov-hero">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="stage-glow"></div>
+        <div class="stage-plinth"></div>
+        <img class="hero-ring" src="img/ring.png" alt="">
+      </div>
+      <div class="hero-read">
+        <div class="eyebrow" id="ov-device">HCI INPUT</div>
+        <div class="hero-state"><i class="led"></i><span id="ov-conn">—</span></div>
+        <p class="hero-note" id="ov-battery"></p>
+        <div class="readouts">
+          <div class="readout">
+            <div class="ro-label">电量</div>
+            <div class="ro-value"><span id="ov-batt-num">—</span><small>%</small></div>
+            <div class="batt"><i id="ov-batt-bar"></i></div>
+          </div>
+          <div class="readout">
+            <div class="ro-label">手势模式</div>
+            <div class="ro-value text" id="ov-mode">—</div>
+          </div>
+          <div class="readout">
+            <div class="ro-label">数据</div>
+            <div class="ro-value text small" id="ov-sync">—</div>
+            <button class="btn ghost" id="btn-sync">立即同步</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="cards" style="--n: 4">
+      <div class="card metric hr">
+        <div class="card-label">心率</div>
+        <div class="card-value"><span id="ov-hr">—</span><small> bpm</small></div>
+        <div class="card-sub" id="ov-hr-sub">还没有测过</div>
+        <button class="btn measure-btn" data-kind="hr">测心率</button>
+      </div>
+      <div class="card metric spo2">
+        <div class="card-label">血氧</div>
+        <div class="card-value"><span id="ov-spo2">—</span><small> %</small></div>
+        <div class="card-sub" id="ov-spo2-sub">还没有测过</div>
+        <button class="btn measure-btn" data-kind="spo2">测血氧</button>
+      </div>
+      <div class="card metric steps">
+        <div class="card-label">今日步数</div>
+        <div class="card-value" id="ov-steps">—</div>
+        <div class="card-sub">戒指实时计数</div>
+      </div>
+      <div class="card metric temp">
+        <div class="card-label">体温</div>
+        <div class="card-value"><span id="ov-temp">—</span><small> °C</small></div>
+        <div class="card-sub" id="ov-temp-sub">今天还没有记录</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>今天的心率</h2><span class="muted" id="ov-hr-range"></span></div>
+        <div class="chart" id="ov-hr-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>昨晚睡眠</h2><span class="muted" id="ov-sleep-src"></span></div>
+        <div id="ov-sleep"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>最近动态</h2></div>
+      <ul class="events" id="ov-events"></ul>
+    </div>
+  </section>
+
+  <section class="page" id="page-watch-studio">
+    <header class="page-head"><h1>IMU Studio</h1><span class="muted">与 HCI Pro 共用同一条 6050 数据流</span></header>
+    <div class="panel imu-studio-panel">
+      <div class="panel-head">
+        <div><h2>IMU Studio 完整数据视图</h2><span class="muted">直接使用 IMU Studio 的实时图表、六轴数值、原始寄存器和连接控制</span></div>
+        <span class="muted mono">127.0.0.1:8777</span>
+      </div>
+      <div class="imu-studio-frame-wrap">
+        <iframe id="imu-studio-frame" src="http://127.0.0.1:8777/" title="IMU Studio"></iframe>
+        <div class="imu-studio-fallback" id="imu-studio-fallback" hidden>
+          <b>IMU Studio 服务没有运行</b>
+          <span>先运行 ESP32-C3 IMU Studio 的本机服务，再回到这里；HCI Pro 会和这个页面共用同一条 6050 数据流。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-watch-record">
+    <header class="page-head"><h1>手势录入</h1><span class="muted" id="watch-rec-status" role="status">先连接手表</span></header>
+    <div class="panel">
+      <div class="panel-head"><h2>手势样本</h2><span class="muted">原始六轴序列</span></div>
+      <p class="muted">每个手势至少录 3 个样本。按提示做一次手势，停一下，再录下一个。录满后可以查看和裁剪波形。</p>
+      <div class="watch-toolbar">
+        <form id="watch-add-form" class="watch-add-form">
+          <input id="watch-new-name" maxlength="20" placeholder="例如：握拳向外翻" required>
+          <button class="btn primary" type="submit">新增自定义手势</button>
+        </form>
+        <button class="btn" id="watch-reset-gestures">恢复常用方向</button>
+      </div>
+      <div class="watch-gestures" id="watch-gestures"></div>
+      <div class="watch-live">
+        <div><span>最近动作</span><b id="watch-last">还没有动作</b></div>
+        <div><span>识别分数</span><b id="watch-scores">—</b></div>
+        <div><span>领先差距</span><b id="watch-margin">—</b></div>
+      </div>
+      <details class="more">
+        <summary>识别灵敏度</summary>
+        <div class="slider">
+          <div class="slider-top"><span>最低接受分数</span><b id="watch-threshold-val">0.12</b></div>
+          <input type="range" id="watch-threshold" min="0.05" max="0.92" step="0.01">
+          <div class="muted">动作被拒绝时降低一点；经常把普通动作认成指令时提高一点。两个手势的分数差太小时会直接判为分不清。</div>
+        </div>
+      </details>
+    </div>
+    <details class="panel more">
+      <summary>工作方式与数据说明</summary>
+      <ul class="tips">
+        <li>戒指和手表不能同时作为手势来源，避免一次动作执行两遍；但戒指健康同步不会因为选择手表而停止。</li>
+        <li>右上角切换设备工作区；戒指模式不会影响手表模式和动作。</li>
+        <li>上方完整视图由 IMU Studio 提供；HCI Pro 从同一个本机服务读取实时六轴流，所以 3D、图表和手势识别不会争抢 BLE。</li>
+        <li>手表主要靠陀螺仪（旋转快慢和方向）识别，加速度不参与比较；每个动作是独立类别，不经过戒指的次数或姿态映射。</li>
+        <li>识别会自动裁掉动作序列首尾，重点比较“抬手之后、返回和放下之前”的核心运动；整段原始数据仍会完整保留。</li>
+        <li>每次录入后会弹出这一次的六轴波形：在上面按住拖动选出要保留的区间，再点“保存截取”，可以裁掉多余的抬手或收手尾巴；点“关闭”保留完整样本。</li>
+        <li>动作进行中只要开头已经很像某个手势（分数不低于 0.5、比第二名高 0.3 以上）就立即触发，不等动作做完；不够像就等收尾 0.3 秒后判定。</li>
+        <li>普通移动只有连续运动、明显往返转向、足够角速度和加速度变化时才会进入模板匹配；运动质量不足会直接忽略。</li>
+        <li>每次录入都会保存整段原始数据：每个采样点的三轴加速度、三轴角速度、时间戳、原始寄存器值和设备采样时间。每个手势最多保留 6 个完整样本；重新录入会继续追加。</li>
+        <li>原始六轴记录追加保存在 <code>~/Library/Logs/HCI Pro/watch_recordings.jsonl</code>，适合后续分析方向、力度和细微差异。</li>
+        <li>识别诊断保存在 <code>~/Library/Logs/HCI Pro/watch_gestures.csv</code>。</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="page" id="page-watch-actions">
+    <header class="page-head">
+      <div><h1>手表动作</h1><span class="muted" id="watch-action-mode">音乐模式</span></div>
+      <span class="state-pill" id="watch-device-state">未连接</span>
+    </header>
+    <div class="panel watch-status-strip">
+      <div><span>数据频率</span><b id="watch-hz">—</b></div>
+      <div><span>角速度</span><b id="watch-gyro">—</b></div>
+      <div><span>加速度</span><b id="watch-accel">—</b></div>
+      <div><span>连接</span><b id="watch-error">—</b></div>
+      <button class="btn" id="watch-reconnect">重新连接</button>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>已录入手势 → 当前模式指令</h2><span class="muted">切换到左侧不同模式，可分别设置同一手势的指令</span></div>
+      <div id="watch-action-mapping" class="map-table"></div>
+    </div>
+  </section>
+
+  <!-- Punch strength mini-game -->
+  <section class="page" id="page-punch">
+    <header class="page-head">
+      <div><h1>拳击力度</h1><span class="muted">戴着手表挥一拳，看这一拳值多少分</span></div>
+      <span class="state-pill" id="punch-state">未开始</span>
+    </header>
+
+    <section class="punch-arena" id="punch-arena" data-tier="idle">
+      <div class="punch-grid" aria-hidden="true"></div>
+      <div class="punch-aura" aria-hidden="true"></div>
+      <svg class="punch-gauge" viewBox="0 0 260 260" aria-hidden="true">
+        <circle class="pg-track" cx="130" cy="130" r="104"></circle>
+        <circle class="pg-fill" id="punch-arc" cx="130" cy="130" r="104"></circle>
+      </svg>
+      <div class="punch-core">
+        <div class="punch-score"><span id="punch-score">0</span><small>分</small></div>
+        <div class="punch-tier" id="punch-tier">还没出拳</div>
+        <div class="punch-meta" id="punch-meta">峰值 — g · 冲量 — g·s</div>
+      </div>
+      <div class="punch-count" id="punch-count" hidden><span>3</span></div>
+      <div class="punch-ripple" id="punch-ripple" aria-hidden="true"></div>
+    </section>
+
+    <div class="punch-bar">
+      <button class="btn primary" id="punch-arm">开始挑战</button>
+      <div class="punch-live">
+        <div class="punch-live-top">
+          <span id="punch-live-text">点“开始挑战”，听口令出拳</span>
+          <b><span id="punch-live-num">1.00</span><small> g</small></b>
+        </div>
+        <div class="punch-live-track"><i id="punch-live-bar"></i></div>
+      </div>
+    </div>
+
+    <div class="cards" style="--n: 3" id="punch-cards"></div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>排行榜</h2><span class="muted">个人前十</span></div>
+        <ol class="punch-board" id="punch-board"></ol>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>历史记录</h2><button class="btn ghost" id="punch-clear">清空</button></div>
+        <ul class="punch-history" id="punch-history"></ul>
+      </div>
+    </div>
+
+    <details class="panel more">
+      <summary>分数是怎么来的 <span class="muted">相对强度，不是牛顿</span></summary>
+      <ul class="tips">
+        <li><b>只看加速度</b>：手腕转得多快（角速度）完全不参与打分，分数只由这一拳打出去的加速度决定。</li>
+        <li>三项加权：<b>冲击</b>（加速度峰值离开 1 g 多少，占 55%）、<b>持续发力</b>（加速度积分，30%）、<b>爆发</b>（加速度变化率，15%）。</li>
+        <li>点“开始挑战”后会先倒数 <b>3 · 2 · 1 · 走</b>，喊“走”之后才开始检测；<b>一轮只有一拳</b>，打出一次大波动就立刻结算，想再来一次点“再打一拳”。</li>
+        <li>普通挥手大约 30–50 分，认真一拳 60–85 分，爆表才会过 90；轻拍和走路不算出拳。</li>
+        <li>一轮期间手势识别会暂停——打拳不会顺带切歌或打开软件。离开这个页面、闲置 3 分钟或切回戒指都会自动退出。</li>
+        <li>手表量不到真正的牛顿值（不知道手臂质量，也不知道你打的是什么），所以是“这一拳有多猛”的相对分，同一个人同样打法之间可比。</li>
+        <li>成绩保存在 <code>~/Library/Application Support/RingControl/punch.json</code>，最多保留 400 拳。</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- Actions: what gestures do, in the current mode -->
+  <section class="page" id="page-actions">
+    <header class="page-head">
+      <h1>戒指动作 <span class="mode-chip"></span></h1>
+      <div class="gesture-pulse" id="pulse">等待手势</div>
+    </header>
+    <div class="panel off-note" hidden>手势已关闭。下面是 <b class="mode-name"></b> 的设置；在左上角选择模式即可开启。</div>
+    <div class="panel">
+      <div class="panel-head"><h2>做手势 → 执行什么</h2><div class="seg small" id="g-trigger"></div></div>
+      <p class="muted" id="g-trigger-note"></p>
+      <div id="g-mapping"></div>
+      <details class="more" id="g-respond">
+        <summary>响应方式：<span id="g-respond-label"></span></summary>
+        <label class="radio"><input type="radio" name="g-respond" value="instant"> 立即响应
+          <span class="muted">每次手势马上执行；做更多次时先撤销上一步再执行（切歌推荐）</span></label>
+        <label class="radio"><input type="radio" name="g-respond" value="wait"> 等做完再执行
+          <span class="muted">停下来超过“两次手势最长间隔”后才执行（打开软件、快捷键推荐，因为没法撤销）</span></label>
+      </details>
+    </div>
+    <div class="panel" id="apps-panel" hidden>
+      <div class="panel-head"><h2>常用软件</h2><span class="muted">“切换到下一个常用软件”按这个顺序轮换</span></div>
+      <ul class="app-list" id="g-apps"></ul>
+      <select id="g-app-add"></select>
+    </div>
+    <div class="panel" id="knob-panel" hidden>
+      <div class="panel-head"><h2>转手腕调音量</h2></div>
+      <p class="muted">做这个手势进入调节。期间其他手势不执行，再做一次手势立刻退出；30 秒不转自动退出。</p>
+      <div class="seg" id="knob-style-seg">
+        <button data-k="step">分档调节</button><button data-k="continuous">连续调节</button>
+      </div>
+      <div id="knob-step-box">
+        <p class="muted">往掌心朝上的方向转一下（约 30°）调高一档，往反方向转一下调低一档；转过去停着不会继续变，转回来再转才算下一次。读数不稳时不调。</p>
+        <div class="seg" id="knob-step-seg">
+          <button data-k="2">每档 2%</button><button data-k="5">每档 5%</button><button data-k="10">每档 10%</button>
+        </div>
+      </div>
+      <div class="slider">
+        <div class="slider-top"><span>最高音量</span><b id="knob-max-val"></b></div>
+        <input type="range" id="knob-max" min="30" max="100" step="5">
+      </div>
+      <div id="knob-cont-box">
+      <p class="muted">音量跟着手腕角度走：掌心朝下 = 没声音，越往掌心朝上转越大。戒指的角度读数有误差，音量会有几个百分点的偏差。</p>
+      <div class="slider" id="knob-abs">
+        <div class="slider-top"><span>转多少度到最高音量</span><b id="knob-full-val"></b></div>
+        <input type="range" id="knob-full" min="45" max="180" step="5">
+        <div class="muted">越小越灵敏：从掌心朝下转这么多度就到最高音量，不用整个翻过来</div>
+      </div>
+      <div id="knob-relative">
+        <p class="muted">还没录“掌心朝下 / 掌心朝上”姿态（在“姿态”页录），所以现在是从起点往一边转加、往另一边转减：</p>
+        <div class="slider">
+          <div class="slider-top"><span>每转 1° 改变多少音量</span><b id="knob-gain-val"></b></div>
+          <input type="range" id="knob-gain" min="0.5" max="3" step="0.25">
+        </div>
+        <label class="switch-row">
+          <div class="row-title">反过来转</div>
+          <input type="checkbox" class="switch" id="knob-invert">
+        </label>
+      </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>最近手势</h2><span class="muted">做个手势试试</span></div>
+      <ul class="events" id="g-events"></ul>
+    </div>
+  </section>
+
+  <!-- Posture: recorded hand postures, shared by both modes -->
+  <section class="page" id="page-posture">
+    <header class="page-head"><h1>戒指姿态</h1></header>
+    <div class="panel" id="posture-body">
+      <div class="panel-head"><h2>录制姿态</h2></div>
+      <p class="muted">所有模式共用这三个姿态。摆好姿势（和平时做手势时一样），点“记录当前姿态”，保持不动约 2 秒直到按钮恢复。要让某个模式按姿态区分动作，到“动作”页选“按姿态”。按姿态时，做手势戒指灯会闪一下，动作晚约 1 秒执行。</p>
+      <div class="posture-live" id="posture-live"></div>
+      <div id="posture-list"></div>
+    </div>
+  </section>
+
+  <!-- Guards: filters against accidental triggers, per mode -->
+  <section class="page" id="page-guards">
+    <header class="page-head"><h1>防误触 <span class="mode-chip"></span></h1></header>
+    <div class="panel off-note" hidden>手势已关闭。下面是 <b class="mode-name"></b> 的设置。</div>
+    <div class="panel">
+      <div class="panel-head"><h2>什么情况下不响应</h2></div>
+      <div id="guard-rules"></div>
+    </div>
+    <details class="panel more" id="guard-advanced">
+      <summary>高级：手势节奏</summary>
+      <div id="guard-timing"></div>
+    </details>
+  </section>
+
+  <!-- Heart rate -->
+  <section class="page" id="page-hr">
+    <header class="page-head">
+      <h1>心率</h1>
+      <div class="head-tools">
+        <button class="btn primary measure-btn" data-kind="hr">测心率</button>
+        <div class="date-nav" data-for="hr"></div>
+      </div>
+    </header>
+    <div class="cards" id="hr-cards"></div>
+    <div class="panel">
+      <div class="panel-head"><h2>全天心率</h2><span class="muted" id="hr-legend"></span></div>
+      <div class="chart tall" id="hr-chart"></div>
+    </div>
+  </section>
+
+  <!-- Sleep -->
+  <section class="page" id="page-sleep">
+    <header class="page-head"><h1>睡眠</h1><div class="date-nav" data-for="sleep"></div></header>
+    <div class="cards" id="sleep-cards"></div>
+    <div class="panel">
+      <div class="panel-head"><h2>睡眠阶段</h2><span class="muted" id="sleep-range"></span></div>
+      <div class="chart" id="sleep-chart"></div>
+      <p class="note" id="sleep-note"></p>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>睡眠中的心率</h2><span class="muted" id="sleep-hr-legend"></span></div>
+        <div class="chart" id="sleep-hr-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>最近 7 晚</h2><span class="muted">点柱子查看那一晚</span></div>
+        <div class="chart" id="sleep-week-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="page" id="page-steps">
+    <header class="page-head"><h1>步数</h1><div class="date-nav" data-for="steps"></div></header>
+    <div class="cards" id="steps-cards" style="--n: 3"></div>
+    <div class="panel">
+      <div class="panel-head"><h2>每小时步数</h2></div>
+      <div class="chart tall" id="steps-chart"></div>
+    </div>
+  </section>
+
+  <!-- SpO2 -->
+  <section class="page" id="page-spo2">
+    <header class="page-head">
+      <h1>血氧</h1>
+      <div class="head-tools">
+        <button class="btn primary measure-btn" data-kind="spo2">测血氧</button>
+        <div class="date-nav" data-for="spo2"></div>
+      </div>
+    </header>
+    <div class="cards" id="spo2-cards"></div>
+    <div class="panel">
+      <div class="panel-head"><h2>全天血氧</h2><span class="muted">每个点是一次测量</span></div>
+      <div class="chart" id="spo2-chart"></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>测量记录</h2></div>
+        <table class="table" id="spo2-table"></table>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>自动测量</h2></div>
+        <label class="field-row">
+          <span>每隔多久测一次</span>
+          <select id="spo2-auto">
+            <option value="0">关闭</option>
+            <option value="30">30 分钟</option>
+            <option value="60">1 小时</option>
+            <option value="120">2 小时</option>
+            <option value="240">4 小时</option>
+          </select>
+        </label>
+        <ul class="tips">
+          <li>戒指不保存血氧历史，只有连着本软件时测到的结果才会记下来；戒指偶尔也会自己测一次，同样会被记录。</li>
+          <li>测量约 30 秒，期间手别动。睡觉时开着定时测量，可以看到夜间血氧。</li>
+          <li>血压和疲劳度是戒指根据脉搏波估算的，只能参考。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Temperature -->
+  <section class="page" id="page-temp">
+    <header class="page-head">
+      <h1>体温</h1>
+      <div class="head-tools"><div class="date-nav" data-for="temp"></div></div>
+    </header>
+    <div class="cards" id="temp-cards"></div>
+    <div class="panel">
+      <div class="panel-head"><h2>全天体温</h2><span class="muted" id="temp-legend"></span></div>
+      <div class="chart" id="temp-chart"></div>
+    </div>
+    <div class="panel">
+      <ul class="tips">
+        <li>戒指戴着时每 15 分钟自己记一次，同步时读回来，最多保留 7 天，不用手动测。</li>
+        <li>体温是戒指根据手指皮肤温度估算的；手凉、戒指松或刚洗完手时皮肤温度会偏低，看趋势比看单个数字更有用。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Coin toss -->
+  <section class="page" id="page-coin">
+    <header class="page-head"><h1>掷硬币</h1><span class="muted">大幅加速度运动触发 · 不是测量硬币朝向</span></header>
+    <div class="panel" id="coin-panel">
+      <div class="panel-head"><h2>掷硬币模式</h2><span class="muted" id="coin-state">未开启</span></div>
+      <label class="switch-row big">
+        <div>
+          <div class="row-title">抛一下戒指，随机出正面或反面</div>
+          <div class="muted">打开开关启用模式，点“开始监听”后才读取加速度。出结果亮 5 秒自动停止，点“再抛一次”重新开始。</div>
+        </div>
+        <input type="checkbox" class="switch" id="coin-on">
+      </label>
+      <details class="more" id="coin-help">
+        <summary>完整说明与技术细节</summary>
+        <p class="muted">依据戒指的大幅加速度运动触发，不是真的测量硬币朝向。打开开关只启用模式，不会立刻打开传感器；点“开始监听”后才读取加速度（测试模式会让灯闪、费电）。出结果后亮 5 秒，然后自动关灯并停止读取，点“再抛一次”重新开始。正面 = 规律闪烁，反面 = 工厂模式闪烁。关闭后戒指灯和传感器恢复到进入前的状态。它和当前手势模式同时工作，不影响音乐 / 视频 / PPT / 快捷键的设置。</p>
+        <p class="muted">戒指每秒只有约 1.6 个加速度读数，看不清抛起的完整轨迹：只认“大幅运动 + 离手失重 + 随后稳定”。抛完要等戒指重新稳定才会出结果，实测约 5–8 秒；慢抛、轻抛（没有连续两次失重读数）可能漏检，走路、拍手也可能误触发。下面的阈值可以按实测调整。实时读数页开着时，测试模式本来就会保持打开，关掉掷硬币后灯仍会闪。</p>
+      </details>
+      <div class="coin-state-row" id="coin-row" data-state="off">
+        <i class="state-dot"></i>
+        <b id="coin-face">还没有结果</b>
+        <span class="muted" id="coin-face-sub">抛一下戒指试试</span>
+      </div>
+      <div class="coin-actions">
+        <button class="btn primary" id="coin-arm">再抛一次</button>
+        <span class="muted" id="coin-arm-note"></span>
+      </div>
+      <p class="muted mono" id="coin-diag"></p>
+      <details class="more">
+        <summary>阈值与诊断</summary>
+        <div class="slider">
+          <div class="slider-top"><span>冲击触发力度</span><b id="coin-motion-val"></b></div>
+          <input type="range" id="coin-motion" min="2" max="12" step="0.5">
+          <div class="muted">一次读数的合力超过这个重力倍数，才算一次大幅冲击。默认 4.0 g；实测手势不超过 1.32 g，用力甩手约 1.47–1.59 g。抛掷主要还是靠“连续两次失重（合力 &lt; 0.5 g）+ 翻转 / 冲击”判定，这个阈值只控制冲击这一路。</div>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>出结果后的冷却</span><b id="coin-cool-val"></b></div>
+          <input type="range" id="coin-cool" min="2" max="30" step="1">
+          <div class="muted">冷却期间的新动作不会出结果，避免一次抛掷被算成好几次。</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Live readings -->
+  <section class="page" id="page-lab">
+    <header class="page-head"><h1>实时读数</h1><span class="muted" id="lab-conn"></span></header>
+    <div class="panel gesture-state" id="gesture-state">
+      <i class="state-dot"></i><b id="gs-label">没有检测到动作</b><span class="muted" id="gs-detail"></span><span class="muted mono" id="gs-ago"></span>
+    </div>
+    <div class="cards" style="--n:5">
+      <div class="card"><div class="card-label">X / Y / Z</div><div class="card-value small" id="lab-xyz">—</div><div class="card-sub">原始值，1024 ≈ 1 g</div></div>
+      <div class="card"><div class="card-label">合力</div><div class="card-value"><span id="lab-g">—</span><small> g</small></div></div>
+      <div class="card"><div class="card-label">倾角</div><div class="card-value"><span id="lab-tilt">—</span><small> °</small></div>
+        <button class="btn ghost" id="lab-zero">以当前为 0°</button></div>
+      <div class="card"><div class="card-label">采样</div><div class="card-value small" id="lab-rate">—</div><div class="card-sub" id="lab-rate-sub"></div></div>
+      <div class="card"><div class="card-label">蓝牙信号</div><div class="card-value"><span id="lab-rssi">—</span><small> dBm</small></div><div class="card-sub" id="lab-rssi-sub"></div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>最近 30 秒</h2><span class="muted"><i class="lg" style="background:var(--accent)"></i>X <i class="lg" style="background:var(--deep)"></i>Y <i class="lg" style="background:var(--blue)"></i>Z <i class="lg" style="background:var(--amber)"></i>倾角</span></div>
+      <div class="chart" id="lab-chart"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>蓝牙信号 · 最近 5 分钟</h2><span class="muted"><i class="lg" style="background:var(--blue)"></i>信号 <i class="lg dash" style="color:var(--faint)"></i>在电脑前 <i class="lg dash" style="color:var(--warn)"></i>离开锁屏界限</span></div>
+      <div class="chart short" id="rssi-chart"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>误触实验</h2><span class="muted" id="trial-count"></span></div>
+      <p class="muted">实验期间手势不执行任何动作，只记录。① 点“真手势”，像平时一样做 15 次想触发的手势（掌心朝下、朝上、侧立都做）。② 点“误触动作”，反复做放下手、抬手、拿杯子、甩手这类平时会误触的动作，直到误触十来次。③ 点“保存”。手势要处于开启状态。</p>
+      <div class="seg" id="trial-seg">
+        <button data-k="real">真手势</button><button data-k="false">误触动作</button><button data-k="stop">保存</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="page" id="page-settings">
+    <header class="page-head"><h1>设置</h1></header>
+    <div class="panel">
+      <div class="panel-head"><h2>键盘快捷键</h2></div>
+      <div class="mode-row first">
+        <div>
+          <div class="row-title">开 / 关手势</div>
+          <div class="muted">在任何软件里按下再松开（中间不按别的键），屏幕上会提示手势已开启还是已关闭。切换模式在左侧模式列表或菜单栏图标。点按键框重新录制</div>
+        </div>
+        <div class="hk">
+          <button class="key-rec" id="hk-rec"></button>
+          <button class="btn" id="hk-clear">清除</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <label class="switch-row big">
+        <div>
+          <div class="row-title">按前台软件自动切换模式</div>
+          <div class="muted">哔哩哔哩、抖音、爱奇艺、腾讯视频、优酷、播放器在前台时切到刷视频模式；Keynote、PowerPoint 在前台时切到 PPT 模式；换到别的软件就回到你最后手动选的模式。浏览器不会触发切换</div>
+        </div>
+        <input type="checkbox" class="switch" id="s-auto-mode">
+      </label>
+    </div>
+    <div class="panel">
+      <label class="switch-row big">
+        <div>
+          <div class="row-title">离开电脑时自动锁屏</div>
+          <div class="muted">戴着戒指走开，戒指信号明显变弱、并且 15 秒没碰键盘鼠标，就锁屏。“你在电脑前时的信号”会从你打字时自动学，也可以用下面的“以现在为准”直接记下。在放视频或演示时不锁。信号由 Mac 的蓝牙自己测，不需要戒指额外发数据</div>
+        </div>
+        <input type="checkbox" class="switch" id="s-away-lock">
+      </label>
+      <div class="away-detail" id="away-detail">
+        <div class="seg" id="away-margin-seg">
+          <button data-k="near">走开几步就锁</button><button data-k="mid">离开房间才锁</button><button data-k="far">走远了才锁</button>
+        </div>
+        <p class="muted mono" id="away-readout"></p>
+        <button class="btn" id="btn-away-calibrate">以现在为准</button>
+        <span class="muted">坐在平时用电脑的位置、戴着戒指点一下，记下你在电脑前的信号；换了位置或误锁屏时重新点</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row-title">戒指灯</div>
+      <div class="muted">规律闪烁：绿灯按固定节奏一直闪，不戴也会亮。工厂模式：打开戒指的测试模式，灯也会闪，同时戒指每秒发约 2 次加速度。其余三项借测心率（绿灯）、测血氧（红灯）让灯亮，每次最多 1 分钟，不戴时几乎不亮。都很耗电，用完记得关</div>
+      <div class="seg" id="lamp-seg">
+        <button data-k="off">关闭</button><button data-k="pulse">规律闪烁</button><button data-k="steady">工厂模式</button><button data-k="green">绿灯闪烁</button><button data-k="red">红灯闪烁</button><button data-k="mixed">红绿交替</button>
+      </div>
+      <p class="muted mono" id="lamp-readout"></p>
+    </div>
+    <div class="panel">
+      <label class="switch-row big">
+        <div>
+          <div class="row-title">登录 Mac 时自动启动</div>
+          <div class="muted">开机后自动在菜单栏运行，手势和数据同步都在后台进行</div>
+        </div>
+        <input type="checkbox" class="switch" id="s-autostart">
+      </label>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>提示</h2></div>
+      <ul class="tips">
+        <li>戒指同一时间只能连一台设备。用本软件读取戒指数据时请关掉手机蓝牙；想让官方 App 同步时，退出本软件即可。</li>
+        <li>读取历史数据不会删除戒指里的数据，手机 App 之后照样能同步到。</li>
+        <li>关闭窗口不会退出，软件会留在菜单栏继续工作；要彻底退出请用菜单栏里的“退出”。</li>
+        <li>数据保存在 ~/Library/Application Support/RingControl/，以便沿用已有健康记录。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<div class="tooltip" id="tooltip"></div>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

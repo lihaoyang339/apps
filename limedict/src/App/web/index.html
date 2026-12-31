@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青柠词典</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<style>
+  :root {
+    --fg: #1d1d1f;
+    --muted: #6e6e73;
+    --faint: rgba(0,0,0,.06);
+    --card: rgba(255,255,255,.62);
+    --border: rgba(0,0,0,.09);
+    --accent: #6e56ff;
+    --accent-soft: rgba(110,86,255,.13);
+    --danger: #d70015;
+    --code-bg: rgba(0,0,0,.055);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #f2f2f7;
+      --muted: #a1a1a6;
+      --faint: rgba(255,255,255,.07);
+      --card: rgba(255,255,255,.07);
+      --border: rgba(255,255,255,.11);
+      --accent: #9d8bff;
+      --accent-soft: rgba(157,139,255,.18);
+      --danger: #ff6961;
+      --code-bg: rgba(255,255,255,.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body {
+    margin: 0; height: 100%; background: transparent; color: var(--fg);
+    font: 13.5px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-user-select: none; user-select: none; overflow: hidden;
+  }
+  .app { display: flex; flex-direction: column; height: 100vh; }
+
+  header { display: flex; align-items: center; gap: 6px; padding: 11px 12px 7px 14px; }
+  .logo { font-weight: 650; letter-spacing: .2px; display: flex; align-items: center; gap: 6px; }
+  .logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .model { color: var(--muted); font-size: 11.5px; margin-left: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+  .spacer { flex: 1; }
+  .icon-btn {
+    border: 0; background: transparent; color: var(--muted); width: 26px; height: 26px; border-radius: 7px;
+    display: grid; place-items: center; cursor: default; font-size: 14px;
+  }
+  .icon-btn:hover { background: var(--faint); color: var(--fg); }
+  .icon-btn.on { color: var(--accent); background: var(--accent-soft); }
+  .icon-btn svg { width: 15px; height: 15px; }
+
+  .banner { margin: 0 12px 8px; padding: 8px 10px; border-radius: 9px; background: var(--accent-soft); font-size: 12.5px; }
+
+  .ctx {
+    margin: 0 12px 8px; padding: 8px 10px 8px 12px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    position: relative;
+  }
+  .ctx-head { display: flex; align-items: center; color: var(--muted); font-size: 11.5px; margin-bottom: 3px; }
+  .ctx-text { max-height: 92px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; -webkit-user-select: text; user-select: text; }
+  .ctx .icon-btn { width: 20px; height: 20px; font-size: 12px; margin-left: auto; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 12px 8px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--card); color: var(--fg);
+    border-radius: 999px; padding: 2px 9px; font-size: 12px; cursor: default;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  .list { position: relative; flex: 1; overflow-y: auto; padding: 4px 12px 10px; display: flex; flex-direction: column; gap: 10px; }
+  .empty { margin: auto; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+  .empty kbd { font: 12px -apple-system; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--card); }
+
+  .msg { max-width: 100%; -webkit-user-select: text; user-select: text; word-break: break-word; }
+  .msg.user {
+    align-self: flex-end; max-width: 86%; background: var(--accent-soft); padding: 7px 11px;
+    border-radius: 12px 12px 4px 12px; white-space: pre-wrap;
+  }
+  .msg.user .quote { display: block; color: var(--muted); font-size: 12px; border-left: 2px solid var(--accent); padding-left: 7px; margin-top: 4px; max-height: 60px; overflow: hidden; }
+  .msg.ai { align-self: stretch; padding: 2px 2px; }
+  .msg.ai p { margin: 0 0 7px; }
+  .msg.ai p:last-child { margin-bottom: 0; }
+  .msg.ai .h { font-weight: 650; margin: 8px 0 4px; }
+  .msg.ai ul, .msg.ai ol { margin: 2px 0 7px; padding-left: 20px; }
+  .msg.ai li { margin: 1px 0; }
+  .msg.ai code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
+  .msg.ai pre { background: var(--code-bg); padding: 9px 11px; border-radius: 9px; overflow-x: auto; margin: 4px 0 8px; }
+  .msg.ai pre code { background: none; padding: 0; white-space: pre; }
+  .msg.ai.error { color: var(--danger); }
+  .msg.ai .katex { font-size: 1.08em; }
+
+  /* ===== 要点卡片 ===== */
+  .msg.ai .lead {
+    font-size: 15px; font-weight: 600; line-height: 1.5; padding: 8px 11px; margin: 0 0 9px;
+    border-radius: 10px; background: var(--accent-soft);
+  }
+  .msg.ai .lead-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--accent);
+    border-radius: 5px; padding: 0 5px; margin-right: 7px; vertical-align: 2px; letter-spacing: .5px;
+  }
+  .msg.ai .sec { border-left: 3px solid var(--sec, var(--border)); padding: 1px 0 2px 10px; margin: 0 0 9px; }
+  .msg.ai .sec-t { font-size: 11.5px; font-weight: 700; color: var(--sec, var(--muted)); letter-spacing: .4px; margin-bottom: 2px; }
+  .msg.ai .sec p { margin: 0 0 3px; }
+  .msg.ai .sec ul, .msg.ai .sec ol { margin: 0 0 3px; }
+  .sec-formula { --sec: #2f7cf6; }
+  .sec-def     { --sec: #5b8def; }
+  .sec-recog   { --sec: #a259ff; }
+  .sec-think   { --sec: #6e56ff; }
+  .sec-steps   { --sec: #12a3a3; }
+  .sec-answer  { --sec: #1aa260; }
+  .sec-warn    { --sec: #ff8a00; }
+  .sec-compare { --sec: #8e8e93; }
+  .sec-memo    { --sec: #d9a400; }
+  .sec-quiz    { --sec: #d0508a; }
+  .msg.ai .sec-formula .katex-display {
+    background: rgba(47,124,246,.08); border-radius: 8px; padding: 6px 8px; margin: 3px 0 5px;
+  }
+  .msg.ai .sec-answer { font-weight: 600; }
+  .msg.ai .sec-answer .sec-t { font-weight: 700; }
+  .msg.ai li.warn, .msg.ai .sec-warn li { background: rgba(255,138,0,.09); border-radius: 6px; padding: 1px 6px; margin: 2px 0; list-style: none; margin-left: -14px; }
+  .msg.ai .sec-steps ol, .msg.ai .sec-think ol { list-style: none; padding-left: 0; counter-reset: st; }
+  .msg.ai .sec-steps ol > li, .msg.ai .sec-think ol > li { counter-increment: st; position: relative; padding-left: 24px; margin: 3px 0; }
+  .msg.ai .sec-steps ol > li::before, .msg.ai .sec-think ol > li::before {
+    content: counter(st); position: absolute; left: 0; top: 2px; width: 17px; height: 17px; border-radius: 50%;
+    background: var(--sec); color: #fff; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; line-height: 1;
+  }
+  .msg.ai .tbl { overflow-x: auto; margin: 3px 0 5px; }
+  .msg.ai table { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+  .msg.ai th, .msg.ai td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; vertical-align: top; }
+  .msg.ai th { background: var(--faint); font-weight: 650; }
+
+  .msg.ai .katex-display { margin: 6px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  .msg.ai .tools { display: flex; gap: 4px; margin-top: 5px; opacity: 0; transition: opacity .15s; }
+  .msg.ai:hover .tools { opacity: 1; }
+  .msg.ai .tools button { border: 0; background: var(--faint); color: var(--muted); border-radius: 6px; font-size: 11.5px; padding: 2px 8px; }
+  .msg.ai .tools button:hover { color: var(--fg); }
+  .cursor::after { content: "▍"; color: var(--accent); animation: blink 1s steps(1) infinite; margin-left: 1px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .thinking { color: var(--muted); font-size: 12.5px; }
+
+  .composer.off { display: none; }
+  .composer { padding: 8px 10px 10px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: flex-end; }
+  textarea {
+    flex: 1; resize: none; border: 1px solid var(--border); background: var(--card); color: var(--fg);
+    border-radius: 11px; padding: 8px 11px; font: inherit; line-height: 1.5; max-height: 140px; min-height: 38px; outline: none;
+    -webkit-user-select: text; user-select: text;
+  }
+  textarea:focus { border-color: var(--accent); }
+  /* 不失焦输入：键盘由助手转过来，输入框本身没有真焦点，用描边 + 呼吸光提示「正在输入」 */
+  .composer.capturing textarea { border-color: var(--accent); animation: capglow 1.2s ease-in-out infinite; }
+  @keyframes capglow { 0%,100% { box-shadow: 0 0 0 0 var(--accent-soft); } 50% { box-shadow: 0 0 0 3px var(--accent-soft); } }
+  textarea::placeholder { color: var(--muted); }
+  .send {
+    width: 36px; height: 36px; border-radius: 10px; border: 0; background: var(--accent); color: #fff;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .send:disabled { opacity: .4; }
+  .send svg { width: 16px; height: 16px; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ===== 极简玻璃外观：小、透明、不显眼 ===== */
+  :root { --card: rgba(255,255,255,.28); --border: rgba(0,0,0,.07); --faint: rgba(0,0,0,.045); --accent-soft: rgba(110,86,255,.10); }
+  @media (prefers-color-scheme: dark) {
+    :root { --card: rgba(255,255,255,.05); --border: rgba(255,255,255,.09); --faint: rgba(255,255,255,.06); --accent-soft: rgba(157,139,255,.14); }
+  }
+  html, body { font-size: 12.5px; line-height: 1.55; }
+  /* 去掉标题、模型名、快捷按钮栏 */
+  .logo, .model, .chips, .ctx { display: none !important; }
+  header { position: absolute; top: 4px; right: 6px; z-index: 5; padding: 0; gap: 0; }
+  header .spacer { display: none; }
+  .icon-btn { width: 20px; height: 20px; border-radius: 6px; opacity: .35; }
+  .icon-btn:hover { opacity: 1; }
+  .icon-btn svg { width: 12px; height: 12px; }
+  .banner { margin: 28px 10px 6px; font-size: 11.5px; padding: 6px 8px; }
+  .list { padding: 26px 10px 8px; gap: 7px; }
+  .empty { font-size: 11.5px; opacity: .55; line-height: 1.7; }
+  .empty kbd { font-size: 11px; padding: 0 4px; }
+  .msg.user {
+    background: none; padding: 0 2px; max-width: 100%; align-self: stretch; text-align: right;
+    color: var(--muted); font-size: 11.5px; border-radius: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .msg.user .quote { display: none; }
+  .msg { flex-shrink: 0; }   /* 回答很长时，问题那一行不能被压扁 */
+  .msg.ai .lead { font-size: 13.5px; padding: 6px 9px; margin-bottom: 7px; border-radius: 9px; }
+  .msg.ai .lead-tag { display: none; }
+  .msg.ai .sec { margin-bottom: 7px; padding-left: 8px; border-left-width: 2px; }
+  .msg.ai .sec-t { font-size: 10.5px; }
+  .msg.ai table { font-size: 11.5px; }
+  .msg.ai th, .msg.ai td { padding: 3px 6px; }
+  .msg.ai .tools button { font-size: 10.5px; padding: 1px 6px; }
+  .composer { border-top: 0; padding: 4px 8px 8px; gap: 6px; }
+  textarea {
+    min-height: 30px; padding: 5px 9px; border-radius: 9px; font-size: 12.5px;
+    background: var(--card); border-color: var(--border);
+  }
+  textarea::placeholder { opacity: .6; }
+  textarea:focus { border-color: var(--border); }
+  .send { width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
+  .send svg { width: 13px; height: 13px; }
+  ::-webkit-scrollbar { width: 4px; }
+
+  /* ===== 清晰度：白色背景下黑字更清楚 ===== */
+  :root { --fg: #0a0a0b; --muted: #4a4a50; --card: rgba(255,255,255,.55); --border: rgba(0,0,0,.10); }
+  html, body { font-size: 13px; font-weight: 500; -webkit-font-smoothing: subpixel-antialiased; }
+  .msg.ai { color: var(--fg); }
+  .msg.ai b { font-weight: 750; }
+  .msg.ai .lead { font-size: 14px; font-weight: 700; background: rgba(110,86,255,.14); }
+  .msg.ai .sec-t { font-size: 11px; font-weight: 800; }
+  .sec-formula { --sec: #1559d6; }
+  .sec-def     { --sec: #2f63c9; }
+  .sec-recog   { --sec: #7a2fd6; }
+  .sec-think   { --sec: #5236e0; }
+  .sec-steps   { --sec: #087f80; }
+  .sec-answer  { --sec: #0d7f45; }
+  .sec-warn    { --sec: #c25e00; }
+  .sec-compare { --sec: #5c5c63; }
+  .sec-memo    { --sec: #a07600; }
+  .sec-quiz    { --sec: #b02c6c; }
+  .msg.ai .sec-formula .katex-display { background: rgba(21,89,214,.08); }
+  .msg.ai li.warn, .msg.ai .sec-warn li { background: rgba(255,138,0,.13); }
+  .msg.ai th { background: rgba(0,0,0,.05); }
+  .msg.user { color: #55555b; font-weight: 500; }
+  .empty { opacity: .7; }
+  .icon-btn { opacity: .5; color: #3a3a40; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #f5f5f7; --muted: #b0b0b6; --card: rgba(255,255,255,.07); --border: rgba(255,255,255,.12); }
+    .msg.user { color: #b0b0b6; }
+    .icon-btn { color: #d0d0d6; }
+    .sec-formula { --sec: #6aa2ff; } .sec-def { --sec: #7fa8ff; } .sec-recog { --sec: #c08bff; }
+    .sec-think { --sec: #a597ff; } .sec-steps { --sec: #3cc8c8; } .sec-answer { --sec: #4fd18b; }
+    .sec-warn { --sec: #ffa24a; } .sec-compare { --sec: #a0a0a8; } .sec-memo { --sec: #f0c43c; } .sec-quiz { --sec: #ff7ab2; }
+  }
+
+:root{--accent:#20764d;--accent-soft:#dff3dd;--sheet:#f8fbf7}
+@media(prefers-color-scheme:dark){:root{--accent:#8eddac;--accent-soft:#204534;--sheet:#1c2824}}
+header{position:relative;inset:auto;flex:none;height:44px;padding:4px 10px 3px 15px;gap:3px;cursor:grab;border-bottom:1px solid var(--border)}
+header .logo,header .spacer{display:flex!important}
+header .logo{font-size:13px;font-weight:650;gap:6px;align-items:center}
+.logo .dot{width:13px;height:15px;border-radius:90% 15% 90% 15%;background:linear-gradient(135deg,#b4df48,#1e9557);box-shadow:none}
+header .model{margin-left:6px;display:block!important;max-width:40%;text-overflow:ellipsis}
+header .icon-btn{width:27px;height:27px;cursor:pointer;opacity:.76}
+header .icon-btn svg{width:15px;height:15px}
+.list{padding:15px;gap:14px;font-size:14px;line-height:1.65;min-height:0}
+.list .msg.user{white-space:pre-wrap;max-height:9em;overflow:auto;font-size:13px;align-self:flex-end;background:var(--accent-soft);color:var(--fg);border-radius:13px 13px 3px 13px;padding:8px 11px;max-width:91%}
+.list .msg.ai .lead{font-size:15px}.list .msg.ai .sec-t{font-size:12px}
+.empty{font-size:13px;opacity:1;line-height:2}.empty b{font-size:19px;color:var(--fg)}
+.empty kbd{font-size:13px;color:var(--accent);padding:3px 7px}
+.composer{padding:9px 17px 13px 13px;align-items:center;border-top:1px solid var(--border)}
+.composer textarea{font-size:14px;line-height:1.5;padding:9px 11px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.composer .send{width:30px;height:30px;border-radius:50%;background:#20764d;color:white;opacity:1}
+#options{position:absolute;inset:44px 0 0;z-index:10;background:var(--sheet);padding:15px 18px;overflow:auto;font-size:13px}
+#options h2{font-size:16px;margin:0 0 10px}
+#options p{color:var(--muted);font-size:12px;line-height:1.6;margin:7px 0}
+#options button{border:0;color:inherit;border-radius:8px;padding:7px 10px;background:var(--faint);cursor:pointer;font:inherit}
+#options button[aria-pressed=true]{background:#20764d;color:white}
+#options .row{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--border);padding:11px 0}
+#options small{color:var(--muted);display:block;margin-top:3px}
+#routes{display:flex;gap:4px}#routes button{flex:1}
+#grip{position:absolute;bottom:4px;right:6px;color:var(--muted);cursor:nwse-resize}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><span class="dot"></span>青柠词典</div>
+    <div class="model" id="model"></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="btn-stop" title="停止" hidden>
+      <svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-new" title="新对话 (⌘K)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-settings" title="设置">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-close" title="收起 (Esc)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </header>
+<section id="options" hidden>
+<h2>青柠设置 <button id="back" style="float:right">完成</button></h2>
+<p>回答方式</p>
+<div id="routes"><button data-mode="auto">自动</button><button data-mode="cloud">仅云端</button><button data-mode="local">仅本地</button></div>
+<p id="hint"></p>
+<div class="row"><div>点击外部时收起<small>关闭后可对照题目阅读</small></div><button id="outside"></button></div>
+<div class="row"><div>输入时切换焦点<small>开启可直接打中文，关闭可粘贴中文</small></div><button id="typing"></button></div>
+<div class="row">阅读大小<button id="minus">A−</button><span id="scale"></span><button id="plus">A+</button></div>
+<div class="row">全局唤起 / 收起 <strong>⌥ Z</strong></div>
+<button id="advanced">编辑云端 API 配置…</button>
+</section><span id="grip">◢</span>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="ctx" id="ctx" hidden>
+    <div class="ctx-head"><span id="ctx-label">选中的内容</span><button class="icon-btn" id="ctx-clear" title="不使用这段内容">✕</button></div>
+    <div class="ctx-text" id="ctx-text"></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="list" id="list"></div>
+
+  <div class="composer" id="composer">
+    <textarea id="input" rows="1" placeholder="问点什么…"></textarea>
+    <button class="send" id="send" title="发送 (Enter)">
+      <svg id="ico-send" viewBox="0 0 16 16" fill="currentColor"><path d="M2.2 13.6l11.6-5.2c.4-.2.4-.7 0-.9L2.2 2.4c-.4-.2-.8.2-.7.6L2.6 7l6 1-6 1-1.1 4c-.1.4.3.8.7.6z"/></svg>
+      <svg id="ico-stop" viewBox="0 0 16 16" fill="currentColor" style="display:none"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const native = (msg) => {
+    try { window.webkit.messageHandlers.qa.postMessage(msg); } catch (e) { console.log('bridge', msg); }
+  };
+
+  const CARD_ACTIONS = [
+    { label: '题型思路', prompt: '只讲这类题：怎么认出这类题（信号词→知识点）、解题思路（先想什么再想什么）、步骤' },
+    { label: '公式卡', prompt: '只列相关公式：LaTeX、每个符号的含义和单位、适用条件' },
+    { label: '易错点', prompt: '只列最常见的易错点和陷阱，每条 ⚠️ 开头' },
+    { label: '举几道题', prompt: '按合适难度出 3 道小题（题目在前），最后用「## 答案」统一给简短答案和关键一步' },
+    { label: '中英术语', prompt: '列出相关关键术语的中英对照表（表格），每个附一句简短英文定义' },
+    { label: '再精简', prompt: '压缩成 3 行以内的最精简版本，只留最需要记住的' },
+  ];
+  const PLAIN_ACTIONS = [
+    { label: '解释', prompt: '用简单易懂的话解释下面这段内容' },
+    { label: '翻译成中文', prompt: '把下面的内容翻译成自然的中文，只输出译文' },
+    { label: '翻译成英文', prompt: '把下面的内容翻译成自然的英文，只输出译文' },
+    { label: '润色英文', prompt: '润色下面的英文：保持原意，用简单常见的词。先给出润色后的版本，再用中文简短列出主要改动' },
+    { label: '总结', prompt: '用几条要点总结下面的内容' },
+  ];
+  let ACTIONS = CARD_ACTIONS;
+  let style = 'card';
+
+  let history = [];        // [{role, content}] 发给模型的对话
+  let context = '';        // 选中的文字
+  let allowTyping = true;   // 设置里 allowTyping 设成 false 就隐藏输入框
+  let lastSelection = '';  // 最近一次选中并直接发送的文字，快捷按钮可以再对它操作
+  let streamId = null;
+  let buffer = '';
+  let aiEl = null;
+  let hotkey = '⌥Z';
+  let renderQueued = false;
+
+  // ---------- 小型 Markdown 渲染 ----------
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const inline = (s) => esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  // ---------- 数学公式（KaTeX）----------
+  // 先把公式抠出来换成占位符，等 Markdown 渲染完再换回排好版的公式，避免 * _ 等符号被当成 Markdown
+  function extractMath(src, store) {
+    const put = (tex, display) => {
+      store.push({ tex: tex.trim(), display });
+      return `\u0000M${store.length - 1}\u0000`;
+    };
+    // 代码块里的 $ 不处理
+    return src.split(/(```[\s\S]*?(?:```|$))/).map((part) => {
+      if (part.startsWith('```')) return part;
+      return part
+        .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => '\n' + put(t, true) + '\n')
+        .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => '\n' + put(t, true) + '\n')
+        .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => put(t, false))
+        .replace(/\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g, (_, t) => put(t, false));
+    }).join('');
+  }
+  function renderMath(html, store) {
+    return html.replace(/\u0000M(\d+)\u0000/g, (_, i) => {
+      const m = store[+i];
+      if (!m) return '';
+      if (!window.katex) return esc(m.display ? `$$${m.tex}$$` : `$${m.tex}$`);
+      try {
+        return katex.renderToString(m.tex, { displayMode: m.display, throwOnError: false, output: 'html' });
+      } catch (e) {
+        return `<code>${esc(m.tex)}</code>`;
+      }
+    });
+  }
+
+  function md(raw) {
+    const store = [];
+    const src = extractMath(raw, store);
+    return renderMath(mdBlocks(src), store);
+  }
+
+  // 分区卡片：小标题里出现这些词，就套对应的颜色
+  const SECTIONS = [
+    ['公式', 'formula'], ['定义', 'def'], ['术语', 'def'], ['关键词', 'def'],
+    ['怎么认', 'recog'], ['题型', 'recog'], ['思路', 'think'], ['步骤', 'steps'],
+    ['答案', 'answer'], ['易错', 'warn'], ['陷阱', 'warn'], ['对比', 'compare'],
+    ['口诀', 'memo'], ['记忆', 'memo'], ['自测', 'quiz'], ['题目', 'quiz'],
+  ];
+  const secClass = (title) => {
+    for (const [k, c] of SECTIONS) if (title.includes(k)) return c;
+    return 'other';
+  };
+  const splitRow = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+
+  function mdBlocks(src) {
+    const out = [];
+    const lines = src.split('\n');
+    let list = null;
+    let inSec = false;
+    const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+    const closeSec = () => { closeList(); if (inSec) { out.push('</section>'); inSec = false; } };
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      if (/^\s*```/.test(l)) {
+        closeList();
+        const buf = [];
+        i++;
+        while (i < lines.length && !/^\s*```/.test(lines[i])) { buf.push(lines[i]); i++; }
+        out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`);
+        continue;
+      }
+      // 表格：| a | b | 下一行是 |---|---|
+      if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        closeList();
+        const head = splitRow(l);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(splitRow(lines[i])); i++; }
+        i--;
+        out.push('<div class="tbl"><table><thead><tr>' + head.map((c) => `<th>${inline(c)}</th>`).join('') +
+          '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((c) => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') +
+          '</tbody></table></div>');
+        continue;
+      }
+      let m;
+      if ((m = l.match(/^#{1,6}\s+(.*)/))) {
+        closeSec();
+        const title = m[1].replace(/[*#]/g, '').trim();
+        out.push(`<section class="sec sec-${secClass(title)}"><div class="sec-t">${inline(title)}</div>`);
+        inSec = true;
+      }
+      else if ((m = l.match(/^\s*\*\*\s*一句话\s*\*\*\s*[:：]?\s*(.*)/))) {
+        closeSec();
+        out.push(`<div class="lead"><span class="lead-tag">一句话</span>${inline(m[1])}</div>`);
+      }
+      else if ((m = l.match(/^\s*[-*•]\s+(.*)/))) {
+        if (list !== 'ul') { closeList(); out.push('<ul>'); list = 'ul'; }
+        const warn = /^⚠️?/.test(m[1]);
+        out.push(`<li${warn ? ' class="warn"' : ''}>${inline(m[1])}</li>`);
+      }
+      else if ((m = l.match(/^\s*\d+[.)、]\s+(.*)/))) {
+        if (list !== 'ol') { closeList(); out.push('<ol>'); list = 'ol'; }
+        out.push(`<li>${inline(m[1])}</li>`);
+      }
+      else if (l.trim() === '') { closeList(); }
+      else { closeList(); out.push(`<p>${inline(l)}</p>`); }
+    }
+    closeSec();
+    return out.join('');
+  }
+
+  // ---------- 界面 ----------
+  function renderChips() {
+    const box = $('chips');
+    box.innerHTML = '';
+    for (const a of ACTIONS) {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = a.label;
+      b.onclick = () => runAction(a);
+      box.appendChild(b);
+    }
+  }
+
+  function setContext(text, source) {
+    context = (text || '').trim();
+    $('ctx').hidden = !context;
+    $('ctx-text').textContent = context;
+    $('ctx-label').textContent = source ? `来自 ${source} 的选中内容` : '选中的内容';
+  }
+
+  function renderEmpty() {
+    const list = $('list');
+    if (history.length || streamId) return;
+    list.innerHTML = `<div class="empty"><b>今天想弄懂什么？</b><br>选中题目，按 ${esc(hotkey)} 直接提问<br>也可以在下面输入问题</div>`;
+  }
+
+  // 新回答从顶部开始看：把最新的问题固定在列表顶部，「一句话」结论始终在视野里
+  function scrollDown() {
+    const l = $('list');
+    const users = l.querySelectorAll('.msg.user');
+    const u = users[users.length - 1];
+    l.scrollTop = u ? Math.max(0, u.offsetTop - 24) : l.scrollHeight;
+  }
+
+  function addUserBubble(display, quote) {
+    const list = $('list');
+    const empty = list.querySelector('.empty');
+    if (empty) empty.remove();
+    const el = document.createElement('div');
+    el.className = 'msg user';
+    el.textContent = display;
+    if (quote) {
+      const q = document.createElement('span');
+      q.className = 'quote';
+      q.textContent = quote;
+      el.appendChild(q);
+    }
+    list.appendChild(el);
+  }
+
+  function addAIBubble() {
+    const el = document.createElement('div');
+    el.className = 'msg ai';
+    el.innerHTML = '<span class="thinking cursor">思考中</span>';
+    $('list').appendChild(el);
+    return el;
+  }
+
+  function focusInput() {
+    if (allowTyping) $('input').focus({ preventScroll: true });
+  }
+
+  function setStreaming(on) {
+    $('btn-stop').hidden = !on;
+    $('ico-send').style.display = on ? 'none' : '';
+    $('ico-stop').style.display = on ? '' : 'none';
+    $('send').title = on ? '停止' : '发送 (Enter)';
+  }
+
+  function autoGrow() {
+    const t = $('input');
+    t.style.height = 'auto';
+    t.style.height = Math.min(t.scrollHeight, 140) + 'px';
+  }
+
+  // ---------- 发送 ----------
+  function send(modelText, display, quote) {
+    if (streamId) return;
+    history.push({ role: 'user', content: modelText });
+    addUserBubble(display, quote);
+    aiEl = addAIBubble();
+    buffer = '';
+    streamId = 'a' + Date.now();
+    setStreaming(true);
+    scrollDown();
+    native({ type: 'ask', id: streamId, messages: history });
+  }
+
+  function sendTyped() {
+    const q = $('input').value.trim();
+    if (!q) return;
+    $('input').value = '';
+    autoGrow();
+    if (context) {
+      const c = context;
+      setContext('', '');
+      send(`${q}\n\n引用内容：\n"""\n${c}\n"""`, q, c);
+    } else {
+      send(q, q, '');
+    }
+  }
+
+  function runAction(a) {
+    if (streamId) return;
+    const typed = $('input').value.trim();
+    const content = context || typed || lastSelection;
+    if (!content) {
+      if (!allowTyping) return;   // 没有可处理的文字
+      $('input').value = a.prompt + '：\n';
+      focusInput();
+      autoGrow();
+      return;
+    }
+    $('input').value = '';
+    autoGrow();
+    setContext('', '');
+    if (!a.prompt) send(content, content, '');
+    else send(`${a.prompt}：\n\n${content}`, a.label, content);
+  }
+
+  function flushRender() {
+    renderQueued = false;
+    if (!aiEl) return;
+    aiEl.innerHTML = md(buffer) || '';
+    const last = aiEl.lastElementChild;
+    if (streamId && last) last.classList.add('cursor');
+  }
+
+  function finishBubble() {
+    if (!aiEl) return;
+    const text = buffer;
+    const tools = document.createElement('div');
+    tools.className = 'tools';
+    const copy = document.createElement('button');
+    copy.textContent = '复制';
+    copy.onclick = () => {
+      native({ type: 'copy', text });
+      copy.textContent = '已复制';
+      setTimeout(() => (copy.textContent = '复制'), 1200);
+    };
+    tools.appendChild(copy);
+    aiEl.appendChild(tools);
+  }
+
+  // ---------- 原生调用的接口 ----------
+  let routeMode='auto', typingFocus=true, autoHide=true, zoom=100, label='';
+  function paint() {
+    for(const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',String(b.dataset.mode===routeMode));
+    $('hint').textContent={auto:'优先云端。断网、超时或限流时改用本地 9B。联网后下次提问重试云端，不上传之前的本地问答。',local:'只使用本机 9B。首次加载需要一些时间，空闲 5 分钟后释放内存。',cloud:'只使用已配置的云端 API。'}[routeMode];
+    for(const [id,v] of [['typing',typingFocus],['outside',autoHide]]) {
+      $(id).textContent=v?'已开':'已关'; $(id).setAttribute('aria-pressed',String(v));
+    }
+    $('scale').textContent=zoom+'%'; $('list').style.zoom=zoom/100;
+    $('model').textContent=label||{auto:'自动切换',cloud:'仅云端',local:'本地 9B'}[routeMode];
+  }
+  function save(){paint();native({type:'preferences',route:routeMode,autoHide,typingFocus,zoom});}
+  for(const b of document.querySelectorAll('[data-mode]')) b.onclick=()=>{routeMode=b.dataset.mode;if(!streamId)label='';save();};
+  $('typing').onclick=()=>{typingFocus=!typingFocus;save()};
+  $('outside').onclick=()=>{autoHide=!autoHide;save()};
+  $('minus').onclick=()=>{zoom=Math.max(85,zoom-5);save()};
+  $('plus').onclick=()=>{zoom=Math.min(150,zoom+5);save()};
+  $('advanced').onclick=()=>native({type:'settings'});
+  $('back').onclick=()=>{$('options').hidden=true};
+  window.QA = {
+    route(o) {
+      if(o.id!==streamId)return;
+      label=o.label;paint();
+      if(o.local && history.length)history[history.length-1].local=true;
+    },
+    clearAll() { newChat(); },
+    // 不失焦输入：开始 / 结束
+    capture(o) {
+      const t = $('input');
+      $('composer').classList.toggle('capturing', !!o.on);
+      t.placeholder = o.on ? '输入中（英文；中文用 ⌘V 粘贴；Esc 结束）' : '问点什么…';
+    },
+    // 助手转过来的按键，自己写进输入框（只在末尾增删）
+    key(o) {
+      const t = $('input');
+      let v = t.value;
+      switch (o.kind) {
+        case 'char': v += o.text || ''; break;
+        case 'newline': v += '\n'; break;
+        case 'backspace': v = Array.from(v).slice(0, -1).join(''); break;
+        case 'wordBackspace': v = v.replace(/\S+\s*$/, ''); break;
+        case 'clear': v = ''; break;
+        case 'enter': sendTyped(); return;
+      }
+      t.value = v;
+      autoGrow();
+      t.scrollTop = t.scrollHeight;
+    },
+    open(o) {
+      hotkey = o.hotkey || hotkey;
+      allowTyping = !!o.allowTyping;
+      const newStyle = o.style === 'plain' ? 'plain' : 'card';
+      if (newStyle !== style) {
+        style = newStyle;
+        ACTIONS = style === 'card' ? CARD_ACTIONS : PLAIN_ACTIONS;
+        renderChips();
+      }
+      routeMode=o.route;typingFocus=o.focus;autoHide=o.autoHide;zoom=o.zoom||100;paint();$('options').hidden=!o.settings;
+      $('input').placeholder = '问点什么…';
+      const banner = $('banner');
+      banner.hidden = !!o.hasKey;
+      banner.textContent = '还没填 apiKey：点右上角 ⚙ 打开设置，填好保存后直接提问即可。';
+      renderEmpty();
+      // 选中的文字不放卡片，直接当问题发出去
+      const q = (o.text || '').trim();
+      if (q) {
+        if (streamId) abortCurrent();
+        lastSelection = q;
+        setContext('', '');
+        send(q, q, '');
+      }
+      $('composer').classList.toggle('off', !allowTyping);
+    },
+    delta(o) {
+      if (o.id !== streamId) return;
+      buffer += o.text;
+      if (!renderQueued) { renderQueued = true; requestAnimationFrame(flushRender); }
+    },
+    done(o) {
+      if (o.id !== streamId) return;
+      streamId = null;
+      setStreaming(false);
+      if (buffer.trim()) {
+        history.push({ role: 'assistant', content: buffer,local:!!history[history.length-1]?.local });
+        flushRender();
+        finishBubble();
+      } else {
+        history.pop();   // 没有回复（被停止），把这次提问从对话里拿掉
+        if (aiEl) aiEl.innerHTML = '<span class="thinking">已停止</span>';
+      }
+      aiEl = null;
+      focusInput();
+    },
+    error(o) {
+      if (o.id !== streamId) return;
+      streamId = null;
+      setStreaming(false);
+      history.pop();
+      if (aiEl) {
+        aiEl.classList.add('error');
+        aiEl.textContent = o.message;
+      }
+      aiEl = null;
+    },
+  };
+
+  // ---------- 鼠标操作全程不让输入框失焦 ----------
+  const input = $('input');
+  const keepFocus = () => {
+    const sel = window.getSelection();
+    // 正在选中回答里的文字时不抢焦点，方便复制
+    if (allowTyping && document.activeElement !== input && (!sel || sel.isCollapsed)) input.focus({ preventScroll: true });
+  };
+  // 只有点输入框才让浮窗接管键盘；点按钮、快捷操作都不抢原窗口的焦点
+  input.addEventListener('mousedown', () => { if (allowTyping) native({ type: 'focusInput' }); });
+  // 不弹右键菜单（菜单也可能牵动焦点）
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  // 点按钮、快捷操作、标题栏时，阻止浏览器把焦点从输入框挪走
+  document.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button, header, .chips, .banner, .ctx-head')) e.preventDefault();
+  }, true);
+  // 点空白处、滚动条、对话区等：松开鼠标后把焦点还给输入框
+  document.addEventListener('mouseup', () => setTimeout(keepFocus, 0));
+  // 活动上报（节流 5 秒）：让原生的空闲计时在你操作时重置
+  let lastPing = 0;
+  function pingActive() {
+    const n = Date.now();
+    if (n - lastPing > 5000) { lastPing = n; native({ type: 'active' }); }
+  }
+  ['mousedown', 'keydown', 'wheel', 'mousemove'].forEach((ev) =>
+    document.addEventListener(ev, pingActive, true));
+  document.addEventListener('wheel', () => { if (document.activeElement !== input) keepFocus(); }, { passive: true });
+  window.addEventListener('focus', () => setTimeout(keepFocus, 0));
+
+  // ---------- 事件 ----------
+  $('send').onclick = () => {
+    if (streamId) native({ type: 'stop' });
+    else sendTyped();
+  };
+  $('input').addEventListener('input', autoGrow);
+  $('input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      sendTyped();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); native({ type: 'hide' }); }
+    if (e.metaKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); newChat(); }
+  });
+
+  // 新问题来了但上一个还在输出：保留已经输出的部分，停止旧请求
+  function abortCurrent() {
+    native({ type: 'stop' });
+    if (buffer.trim()) {
+      history.push({ role: 'assistant', content: buffer,local:!!history[history.length-1]?.local });
+      flushRender();
+      finishBubble();
+    } else {
+      history.pop();
+      if (aiEl) aiEl.innerHTML = '<span class="thinking">已停止</span>';
+    }
+    streamId = null;
+    aiEl = null;
+    setStreaming(false);
+  }
+
+  function newChat() {
+    if (streamId) native({ type: 'stop' });
+    streamId = null;
+    setStreaming(false);
+    history = [];label="";paint();
+    aiEl = null;
+    $('list').innerHTML = '';
+    renderEmpty();
+    focusInput();
+  }
+
+  $('btn-new').onclick = newChat;
+  $('btn-stop').onclick = () => native({ type: 'stop' });
+  $('btn-close').onclick = () => native({ type: 'hide' });
+  $('btn-settings').onclick = () => { $('options').hidden=!$('options').hidden;native({type:'unfocus'}); };
+  $('ctx-clear').onclick = () => setContext('', '');
+
+  renderChips();
+  renderEmpty();
+  native({ type: 'ready' });
+})();
+</script>
+</body>
+</html>

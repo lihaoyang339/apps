@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+    <key>CFBundleDisplayName</key><string>HangNotes</string>
+    <key>CFBundleExecutable</key><string>HangNotes</string>
+    <key>CFBundleIdentifier</key><string>com.jack.pegnotes</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundleName</key><string>HangNotes</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.20.2</string>
+    <key>CFBundleVersion</key><string>58</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>NSMicrophoneUsageDescription</key><string>HangNotes 使用麦克风，把说出的待办直接识别并挂到晾衣绳上。</string>
+    <key>NSSpeechRecognitionUsageDescription</key><string>HangNotes 使用语音识别，把一段话拆成多张待办便签。</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+</dict>
+</plist>

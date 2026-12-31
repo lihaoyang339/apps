@@ -1,0 +1,41 @@
+{
+  "name": "hangnotes-windows",
+  "productName": "HangNotes",
+  "version": "0.1.0",
+  "description": "HangNotes Windows preview — notes on a desktop clothesline",
+  "author": "HangNotes contributors",
+  "private": true,
+  "main": "src/main.cjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "check": "node scripts/check.cjs",
+    "dist": "electron-builder --win --x64",
+    "pack": "electron-builder --win --x64 --dir"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.hangnotes.windows",
+    "productName": "HangNotes",
+    "asar": true,
+    "directories": { "output": "release", "buildResources": "assets" },
+    "files": ["src/**", "renderer/**", "assets/icon.png", "assets/LineMark.svg", "package.json"],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "artifactName": "HangNotes-${version}-windows-${arch}-setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true
+    },
+    "portable": { "artifactName": "HangNotes-${version}-windows-${arch}-portable.${ext}" }
+  }
+}

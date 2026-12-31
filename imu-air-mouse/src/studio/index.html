@@ -1,0 +1,2747 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>IMU Studio · MPU-6050</title>
+  <style>
+    :root {
+      --bg: #080d12;
+      --surface: #101821;
+      --surface-strong: #151f2a;
+      --surface-soft: #0d141c;
+      --line: rgba(148, 163, 184, 0.16);
+      --line-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --muted: #9aa9ba;
+      --faint: #8493a6;
+      --green: #36d399;
+      --green-soft: rgba(54, 211, 153, 0.12);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.12);
+      --amber: #fbbf24;
+      --blue: #60a5fa;
+      --x: #fb7185;
+      --y: #fbbf24;
+      --z: #60a5fa;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      --font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100dvh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 10% -10%, rgba(54, 211, 153, 0.12), transparent 32rem),
+        radial-gradient(circle at 92% 3%, rgba(96, 165, 250, 0.11), transparent 34rem),
+        var(--bg);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    select {
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #dbeafe;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      color: #07110d;
+      background: var(--green);
+      border-radius: 8px;
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .app {
+      width: min(1380px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      place-items: center;
+      color: #07110d;
+      background: linear-gradient(145deg, #7ef0c4, var(--green));
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(54, 211, 153, 0.2);
+    }
+
+    .brand-mark svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .eyebrow {
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .top-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(16, 24, 33, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 auto;
+      background: var(--faint);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(113, 128, 150, 0.1);
+    }
+
+    .status-pill.online {
+      color: #d1fae5;
+      border-color: rgba(54, 211, 153, 0.28);
+      background: rgba(10, 38, 29, 0.72);
+    }
+
+    .status-pill.online .status-dot {
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(54, 211, 153, 0.13);
+    }
+
+    .status-pill.error {
+      color: #ffe4e6;
+      border-color: rgba(251, 113, 133, 0.3);
+      background: rgba(44, 16, 23, 0.72);
+    }
+
+    .status-pill.error .status-dot {
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.12);
+    }
+
+    .card {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 42%),
+        rgba(16, 24, 33, 0.9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .connection-card {
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .connection-form {
+      display: grid;
+      grid-template-columns: auto minmax(220px, 1fr) auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .connection-form > * {
+      min-width: 0;
+    }
+
+    .mode-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .mode-button {
+      display: inline-flex;
+      min-width: 88px;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 13px;
+      color: var(--muted);
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mode-button svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 1.8;
+    }
+
+    .mode-button:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .mode-button[aria-selected="true"] {
+      color: var(--text);
+      background: var(--surface-strong);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 0 0 1px var(--line);
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .control {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: #0a1118;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .control::placeholder {
+      color: #8291a3;
+    }
+
+    .control:hover {
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .icon-button,
+    .primary-button,
+    .secondary-button,
+    .tool-button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: border-color 160ms ease, background 160ms ease, opacity 160ms ease, transform 100ms ease;
+    }
+
+    .icon-button {
+      width: 44px;
+      padding: 0;
+      background: #0a1118;
+      border: 1px solid var(--line-strong);
+    }
+
+    .primary-button {
+      min-width: 122px;
+      color: #06110d;
+      font-weight: 700;
+      background: var(--green);
+      border: 1px solid var(--green);
+    }
+
+    .secondary-button {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+    }
+
+    .tool-button {
+      min-height: 34px;
+      padding: 6px 10px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      background: transparent;
+      border: 1px solid var(--line);
+    }
+
+    .icon-button:hover,
+    .secondary-button:hover,
+    .tool-button:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(148, 163, 184, 0.42);
+    }
+
+    .primary-button:hover {
+      background: #56e2ad;
+      border-color: #56e2ad;
+    }
+
+    .primary-button:active,
+    .secondary-button:active,
+    .icon-button:active,
+    .tool-button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+      transform: none !important;
+    }
+
+    .connection-actions {
+      display: flex;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .connection-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .connection-meta code {
+      color: #cbd5e1;
+      font-family: var(--mono);
+      overflow-wrap: anywhere;
+    }
+
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      color: #ffe4e6;
+      font-size: 13px;
+      line-height: 1.45;
+      background: var(--red-soft);
+      border: 1px solid rgba(251, 113, 133, 0.24);
+      border-radius: var(--radius-sm);
+    }
+
+    .alert[hidden] {
+      display: none;
+    }
+
+    .alert svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(245px, 0.82fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .metrics-three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .metric-card {
+      position: relative;
+      min-height: 152px;
+      padding: 18px 19px 16px;
+      overflow: hidden;
+    }
+
+    .metric-card::after {
+      position: absolute;
+      right: -35px;
+      bottom: -58px;
+      width: 150px;
+      height: 150px;
+      content: "";
+      background: radial-gradient(circle, var(--axis-glow), transparent 69%);
+      pointer-events: none;
+    }
+
+    .metric-x {
+      --axis: var(--x);
+      --axis-glow: rgba(251, 113, 133, 0.16);
+    }
+
+    .metric-y {
+      --axis: var(--y);
+      --axis-glow: rgba(251, 191, 36, 0.15);
+    }
+
+    .metric-z {
+      --axis: var(--z);
+      --axis-glow: rgba(96, 165, 250, 0.16);
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .axis-badge {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      color: var(--axis);
+      font-weight: 700;
+      background: color-mix(in srgb, var(--axis) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--axis) 25%, transparent);
+      border-radius: 7px;
+    }
+
+    .metric-value {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-top: 17px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-number {
+      font-size: clamp(29px, 4vw, 42px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .metric-unit {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .metric-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 15px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .sparkline {
+      width: 82px;
+      height: 24px;
+      opacity: 0.85;
+    }
+
+    .system-card {
+      padding: 18px 19px;
+    }
+
+    .system-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .system-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .system-stat {
+      padding: 11px;
+      background: rgba(7, 13, 18, 0.58);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .system-stat span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .system-stat strong {
+      display: block;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sensor-ok {
+      color: var(--green) !important;
+    }
+
+    .sensor-bad {
+      color: var(--red) !important;
+    }
+
+    .quality-bar {
+      display: flex;
+      gap: 3px;
+      margin-top: 11px;
+    }
+
+    .quality-bar i {
+      width: 16px;
+      height: 4px;
+      background: #273345;
+      border-radius: 999px;
+    }
+
+    .quality-bar i.active {
+      background: var(--green);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.72fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .chart-card,
+    .orientation-card,
+    .raw-card {
+      min-width: 0;
+      padding: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      min-width: 0;
+    }
+
+    .card-title h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .card-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .card-tools,
+    .legend,
+    .window-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .legend-button {
+      display: inline-flex;
+      min-height: 32px;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+    }
+
+    .legend-button:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .legend-button[aria-pressed="false"] {
+      opacity: 0.45;
+    }
+
+    .legend-line {
+      width: 20px;
+      height: 0;
+      border-top: 2px solid currentColor;
+    }
+
+    .legend-button[data-series="y"] .legend-line {
+      border-top-style: dashed;
+    }
+
+    .legend-button[data-series="z"] .legend-line {
+      border-top-style: dotted;
+    }
+
+    .legend-button[data-series="x"] {
+      color: var(--x);
+    }
+
+    .legend-button[data-series="y"] {
+      color: var(--y);
+    }
+
+    .legend-button[data-series="z"] {
+      color: var(--z);
+    }
+
+    .window-picker {
+      gap: 2px;
+      padding: 3px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .chart-mode-picker {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .chart-mode-button {
+      min-height: 28px;
+      padding: 4px 9px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 10px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: 5px;
+    }
+
+    .chart-mode-button[aria-pressed="true"] {
+      color: var(--text);
+      background: var(--surface-strong);
+    }
+
+    .window-button {
+      min-width: 38px;
+      min-height: 28px;
+      padding: 4px 8px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 10px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: 5px;
+    }
+
+    .window-button[aria-pressed="true"] {
+      color: var(--text);
+      background: var(--surface-strong);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+      min-height: 220px;
+    }
+
+    .chart-wrap canvas,
+    .orientation-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .chart-empty {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .chart-empty[hidden] {
+      display: none;
+    }
+
+    .orientation-wrap {
+      position: relative;
+      height: 225px;
+      margin: 2px 0 12px;
+      background:
+        radial-gradient(circle at 50% 47%, rgba(96, 165, 250, 0.06), transparent 58%),
+        rgba(5, 10, 15, 0.44);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .orientation-wrap canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .orientation-wrap canvas[data-dragging] {
+      cursor: grabbing;
+    }
+
+    .orientation-wrap canvas:focus-visible {
+      outline: 2px solid #6ee7b7;
+      outline-offset: -3px;
+    }
+
+    .orientation-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .direction-guide {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #34d39940;
+      border-radius: 9px;
+      background: #064e3b33;
+    }
+
+    .direction-guide[hidden] { display: none; }
+    .direction-guide p { margin: 0; color: var(--text); font-size: 12px; line-height: 1.5; }
+    .direction-guide button { flex: none; }
+
+    .orientation-readout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .orientation-stat {
+      padding: 9px 8px;
+      text-align: center;
+      background: rgba(7, 13, 18, 0.58);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .orientation-stat span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--faint);
+      font-size: 9px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .orientation-stat strong {
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.74fr);
+      gap: 14px;
+    }
+
+    .raw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .raw-tables {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .raw-table th {
+      padding: 8px 10px;
+      color: var(--faint);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-align: left;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .raw-table td {
+      padding: 10px;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .raw-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .raw-axis {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+    }
+
+    .raw-axis i {
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .source-row {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 11px;
+      background: rgba(7, 13, 18, 0.5);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .source-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: var(--muted);
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .source-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .source-row strong {
+      display: block;
+      color: #dbe4ee;
+      font-size: 12px;
+      font-weight: 550;
+    }
+
+    .source-row span {
+      display: block;
+      margin-top: 3px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .source-row > div {
+      min-width: 0;
+    }
+
+    .source-rate {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .source-row.active {
+      background: var(--green-soft);
+      border-color: rgba(54, 211, 153, 0.24);
+    }
+
+    .source-row.active .source-icon {
+      color: var(--green);
+      border-color: rgba(54, 211, 153, 0.25);
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 4px 0;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .footer code {
+      color: var(--muted);
+      font-family: inherit;
+      overflow-wrap: anywhere;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1050px) {
+      .connection-form {
+        grid-template-columns: 1fr;
+      }
+
+      .connection-actions {
+        justify-content: flex-end;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .system-card {
+        grid-column: 1 / -1;
+      }
+
+      .workspace,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .orientation-wrap {
+        height: 270px;
+      }
+
+      .raw-tables {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .app {
+        width: min(100% - 24px, 1380px);
+        padding-top: 18px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .top-status {
+        justify-content: flex-start;
+      }
+
+      .status-pill {
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 10px;
+      }
+
+      .connection-card,
+      .metric-card,
+      .system-card,
+      .chart-card,
+      .orientation-card,
+      .raw-card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .mode-picker {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mode-button {
+        min-width: 0;
+        min-height: 44px;
+        padding-inline: 5px;
+      }
+
+      .connection-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .primary-button,
+      .secondary-button {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .connection-meta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-card {
+        min-height: 132px;
+      }
+
+      .chart-card > .card-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .card-tools {
+        width: 100%;
+      }
+
+      .chart-wrap {
+        height: 260px;
+      }
+
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <main class="app" id="main">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h3l2.1-6 3.8 12 2.5-8 1.7 4H21"/>
+          </svg>
+        </div>
+        <div>
+          <div class="eyebrow">ESP32-C3 / MPU-6050</div>
+          <h1>IMU Studio</h1>
+        </div>
+      </div>
+      <div class="top-status">
+        <div class="status-pill" id="servicePill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="serviceText" role="status">正在连接本机服务</span>
+        </div>
+        <div class="status-pill" id="connectionPill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connectionText" role="status" aria-atomic="true">未连接传感器</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card connection-card" aria-labelledby="connectionHeading">
+      <h2 class="sr-only" id="connectionHeading">传感器连接</h2>
+      <form class="connection-form" id="connectionForm">
+        <div class="mode-picker" role="tablist" aria-label="连接方式">
+          <button class="mode-button" type="button" role="tab" data-mode="usb" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21V7"/><circle cx="12" cy="5" r="2"/><path d="M9 10l3 3 3-3M9 15l3-3 3 3"/>
+            </svg>
+            USB
+          </button>
+          <button class="mode-button" type="button" role="tab" data-mode="ble" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7l10 10-5 4V3l5 4L7 17"/>
+            </svg>
+            BLE
+          </button>
+          <button class="mode-button" type="button" role="tab" data-mode="wifi" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 20h.01M2 9a15 15 0 0120 0"/>
+            </svg>
+            Wi-Fi
+          </button>
+        </div>
+
+        <div class="field" id="usbField">
+          <label for="portSelect">USB 串口</label>
+          <div class="field-row">
+            <select class="control" id="portSelect">
+              <option value="">检测中…</option>
+            </select>
+            <button class="icon-button" type="button" id="refreshPorts" aria-label="刷新串口列表" title="刷新串口列表">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field" id="bleField" hidden>
+          <label for="bleName">蓝牙设备名称</label>
+          <input class="control" id="bleName" value="ESP32-C3 IMU" autocomplete="off">
+        </div>
+
+        <div class="field" id="wifiField" hidden>
+          <label for="wifiUrl">ESP32 数据地址</label>
+          <input class="control" id="wifiUrl" value="http://192.168.4.1" inputmode="url" autocomplete="off">
+        </div>
+
+        <div class="connection-actions">
+          <button class="primary-button" type="submit" id="connectButton">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/>
+            </svg>
+            <span>连接 USB</span>
+          </button>
+          <button class="secondary-button" type="button" id="disconnectButton" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 12h8"/><circle cx="12" cy="12" r="9"/>
+            </svg>
+            断开
+          </button>
+        </div>
+      </form>
+
+      <div class="connection-meta">
+        <span id="connectionHint">直接读取 ESP32-C3 的 USB 串口，约 100 Hz。</span>
+        <code id="targetLabel">等待设备</code>
+      </div>
+      <div class="alert" id="errorAlert" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 9v4M12 17h.01"/><path d="M10.3 3.8L2.4 18a2 2 0 001.8 3h15.6a2 2 0 001.8-3L13.7 3.8a2 2 0 00-3.4 0z"/>
+        </svg>
+        <span id="errorText"></span>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="实时姿态读数">
+      <article class="card metric-card metric-x">
+        <div class="metric-head">
+          <span>加速度 X</span>
+          <span class="axis-badge">X</span>
+        </div>
+        <div class="metric-value">
+          <span class="metric-number" id="accelX">—</span>
+          <span class="metric-unit">g</span>
+        </div>
+        <div class="metric-foot">
+          <span id="rawX">RAW —</span>
+          <canvas class="sparkline" id="sparkX" width="164" height="48" aria-hidden="true"></canvas>
+        </div>
+      </article>
+
+      <article class="card metric-card metric-y">
+        <div class="metric-head">
+          <span>加速度 Y</span>
+          <span class="axis-badge">Y</span>
+        </div>
+        <div class="metric-value">
+          <span class="metric-number" id="accelY">—</span>
+          <span class="metric-unit">g</span>
+        </div>
+        <div class="metric-foot">
+          <span id="rawY">RAW —</span>
+          <canvas class="sparkline" id="sparkY" width="164" height="48" aria-hidden="true"></canvas>
+        </div>
+      </article>
+
+      <article class="card metric-card metric-z">
+        <div class="metric-head">
+          <span>加速度 Z</span>
+          <span class="axis-badge">Z</span>
+        </div>
+        <div class="metric-value">
+          <span class="metric-number" id="accelZ">—</span>
+          <span class="metric-unit">g</span>
+        </div>
+        <div class="metric-foot">
+          <span id="rawZ">RAW —</span>
+          <canvas class="sparkline" id="sparkZ" width="164" height="48" aria-hidden="true"></canvas>
+        </div>
+      </article>
+
+      <article class="card system-card">
+        <div class="system-title">
+          <span>链路状态</span>
+          <span id="modeBadge">STANDBY</span>
+        </div>
+        <div class="system-grid">
+          <div class="system-stat">
+            <span>采样率</span>
+            <strong id="sampleRate">0.0 Hz</strong>
+          </div>
+          <div class="system-stat">
+            <span>数据年龄</span>
+            <strong id="dataAge">—</strong>
+          </div>
+          <div class="system-stat">
+            <span>设备数据年龄</span>
+            <strong id="latency">—</strong>
+          </div>
+          <div class="system-stat">
+            <span>丢帧 / 已收</span>
+            <strong id="sampleCount">0</strong>
+          </div>
+          <div class="system-stat">
+            <span>MPU 状态</span>
+            <strong id="sensorStatus">—</strong>
+          </div>
+          <div class="system-stat">
+            <span>读取失败</span>
+            <strong id="sensorFailures">0</strong>
+          </div>
+        </div>
+        <div class="quality-bar" id="qualityBar" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </article>
+    </section>
+
+    <section class="metrics metrics-three" aria-label="实时角速度读数">
+      <article class="card metric-card metric-x">
+        <div class="metric-head">
+          <span>角速度 X</span>
+          <span class="axis-badge">X</span>
+        </div>
+        <div class="metric-value">
+          <span class="metric-number" id="gyroX">—</span>
+          <span class="metric-unit">°/s</span>
+        </div>
+        <div class="metric-foot">
+          <span id="gyroRawX">GYRO —</span>
+          <canvas class="sparkline" id="sparkGX" width="164" height="48" aria-hidden="true"></canvas>
+        </div>
+      </article>
+
+      <article class="card metric-card metric-y">
+        <div class="metric-head">
+          <span>角速度 Y</span>
+          <span class="axis-badge">Y</span>
+        </div>
+        <div class="metric-value">
+          <span class="metric-number" id="gyroY">—</span>
+          <span class="metric-unit">°/s</span>
+        </div>
+        <div class="metric-foot">
+          <span id="gyroRawY">GYRO —</span>
+          <canvas class="sparkline" id="sparkGY" width="164" height="48" aria-hidden="true"></canvas>
+        </div>
+      </article>
+
+      <article class="card metric-card metric-z">
+        <div class="metric-head">
+          <span>角速度 Z</span>
+          <span class="axis-badge">Z</span>
+        </div>
+        <div class="metric-value">
+          <span class="metric-number" id="gyroZ">—</span>
+          <span class="metric-unit">°/s</span>
+        </div>
+        <div class="metric-foot">
+          <span id="gyroRawZ">GYRO —</span>
+          <canvas class="sparkline" id="sparkGZ" width="164" height="48" aria-hidden="true"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="workspace" aria-label="实时曲线和姿态">
+      <article class="card chart-card">
+        <div class="card-head">
+          <div class="card-title">
+            <h2 id="chartTitle">三轴加速度</h2>
+            <p id="chartSubtitle">单位 g · 固定刻度 ±2.2 g · 直接比较各轴变化</p>
+          </div>
+          <div class="card-tools">
+            <div class="chart-mode-picker" aria-label="曲线数据">
+              <button class="chart-mode-button" type="button" data-chart-mode="accel" aria-pressed="true">加速度</button>
+              <button class="chart-mode-button" type="button" data-chart-mode="gyro" aria-pressed="false">角速度</button>
+            </div>
+            <div class="legend" aria-label="显示曲线">
+              <button class="legend-button" type="button" data-series="x" aria-pressed="true"><span class="legend-line"></span>X</button>
+              <button class="legend-button" type="button" data-series="y" aria-pressed="true"><span class="legend-line"></span>Y</button>
+              <button class="legend-button" type="button" data-series="z" aria-pressed="true"><span class="legend-line"></span>Z</button>
+            </div>
+            <div class="window-picker" aria-label="时间窗口">
+              <button class="window-button" type="button" data-window="5">5s</button>
+              <button class="window-button" type="button" data-window="12" aria-pressed="true">12s</button>
+              <button class="window-button" type="button" data-window="30">30s</button>
+            </div>
+            <button class="tool-button" type="button" id="pauseButton" aria-pressed="false">暂停</button>
+            <button class="tool-button" type="button" id="exportButton">CSV</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartCanvas" role="img" aria-label="等待传感器数据"></canvas>
+          <div class="chart-empty" id="chartEmpty">连接一个数据源后显示实时曲线</div>
+        </div>
+      </article>
+
+      <article class="card orientation-card">
+        <div class="card-head">
+          <div class="card-title">
+            <h2>3D 无人机</h2>
+            <p id="poseStatus">等待传感器</p>
+          </div>
+          <div class="orientation-actions">
+            <button class="tool-button" id="calibrateDirections" type="button" disabled>校准方向</button>
+            <button class="tool-button" id="resetView" type="button">重置视角</button>
+            <button class="tool-button" id="centerPose" type="button"
+              title="将当前姿态设为水平朝前，并将位置归零" disabled>回中</button>
+          </div>
+        </div>
+        <div class="direction-guide" id="directionGuide" hidden>
+          <p id="directionPrompt" role="status" aria-atomic="true"></p>
+          <button class="tool-button" id="dismissDirections" type="button">取消</button>
+        </div>
+        <div class="orientation-wrap">
+          <canvas id="orientationCanvas" role="img" tabindex="0" title="绿色螺旋桨一端为机头"
+            aria-label="3D 无人机，拖动或按方向键旋转视角"></canvas>
+        </div>
+        <div class="orientation-readout">
+          <div class="orientation-stat">
+            <span>X · 横滚</span>
+            <strong id="rollValue">—</strong>
+          </div>
+          <div class="orientation-stat">
+            <span>Y · 俯仰</span>
+            <strong id="pitchValue">—</strong>
+          </div>
+          <div class="orientation-stat">
+            <span>Z · 相对偏航</span>
+            <strong id="yawValue">—</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="card raw-card">
+        <div class="card-head">
+          <div class="card-title">
+            <h2>原始寄存器</h2>
+            <p>MPU-6050 的 16 位有符号加速度与角速度原始值</p>
+          </div>
+        </div>
+        <div class="raw-tables">
+          <table class="raw-table" aria-label="原始加速度寄存器">
+            <thead>
+              <tr>
+                <th scope="col">加速度</th>
+                <th scope="col">原始</th>
+                <th scope="col">换算</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="raw-axis" style="color:var(--x)"><i></i>X</span></td>
+                <td id="rawTableX">—</td>
+                <td id="accelTableX">—</td>
+              </tr>
+              <tr>
+                <td><span class="raw-axis" style="color:var(--y)"><i></i>Y</span></td>
+                <td id="rawTableY">—</td>
+                <td id="accelTableY">—</td>
+              </tr>
+              <tr>
+                <td><span class="raw-axis" style="color:var(--z)"><i></i>Z</span></td>
+                <td id="rawTableZ">—</td>
+                <td id="accelTableZ">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="raw-table" aria-label="原始角速度寄存器">
+            <thead>
+              <tr>
+                <th scope="col">角速度</th>
+                <th scope="col">原始</th>
+                <th scope="col">换算</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="raw-axis" style="color:var(--x)"><i></i>X</span></td>
+                <td id="gyroRawTableX">—</td>
+                <td id="gyroTableX">—</td>
+              </tr>
+              <tr>
+                <td><span class="raw-axis" style="color:var(--y)"><i></i>Y</span></td>
+                <td id="gyroRawTableY">—</td>
+                <td id="gyroTableY">—</td>
+              </tr>
+              <tr>
+                <td><span class="raw-axis" style="color:var(--z)"><i></i>Z</span></td>
+                <td id="gyroRawTableZ">—</td>
+                <td id="gyroTableZ">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card raw-card">
+        <div class="card-head">
+          <div class="card-title">
+            <h2>传输通道</h2>
+            <p>同一时间只使用一个数据源</p>
+          </div>
+        </div>
+        <div class="source-list">
+          <div class="source-row" data-source="usb">
+            <div class="source-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21V7"/><circle cx="12" cy="5" r="2"/><path d="M9 10l3 3 3-3M9 15l3-3 3 3"/>
+              </svg>
+            </div>
+            <div><strong>USB 有线</strong><span>串口 / 最高约 100 Hz</span></div>
+            <div class="source-rate" data-rate="usb">100 Hz</div>
+          </div>
+          <div class="source-row" data-source="ble">
+            <div class="source-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7l10 10-5 4V3l5 4L7 17"/>
+              </svg>
+            </div>
+            <div><strong>Bluetooth LE</strong><span>ESP32-C3 IMU / 通知 50 Hz</span></div>
+            <div class="source-rate" data-rate="ble">50 Hz</div>
+          </div>
+          <div class="source-row" data-source="wifi">
+            <div class="source-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 20h.01M2 9a15 15 0 0120 0"/>
+              </svg>
+            </div>
+            <div><strong>Wi-Fi</strong><span>热点或同一路由器 / 轮询 30 Hz</span></div>
+            <div class="source-rate" data-rate="wifi">30 Hz</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>在设备上设置 Wi-Fi · 192.168.4.1</span>
+      <span>快捷键 <code>Space</code> 暂停 / 继续</span>
+    </footer>
+  </main>
+
+  <div class="sr-only" id="chartSummary" aria-live="off"></div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => [...document.querySelectorAll(selector)];
+    const isStaticPreview = new URLSearchParams(location.search).has("static");
+    const localServiceUrl = "http://127.0.0.1:8777/";
+    const shouldOpenService = location.protocol === "file:" && !isStaticPreview;
+
+    const MODES = {
+      usb: {
+        label: "USB",
+        hint: "直接读取 ESP32-C3 的 USB 串口，约 100 Hz。",
+        rate: "100 Hz",
+      },
+      ble: {
+        label: "BLE",
+        hint: "首次连接时 macOS 可能弹出蓝牙权限；有效通知率最高 50 Hz。",
+        rate: "50 Hz",
+      },
+      wifi: {
+        label: "Wi-Fi",
+        hint: "先连接 ESP32-IMU 热点（使用设备上配置的密码），或让电脑与 ESP32 在同一路由器下。",
+        rate: "30 Hz",
+      },
+    };
+
+    const ui = {
+      servicePill: $("#servicePill"),
+      serviceText: $("#serviceText"),
+      connectionPill: $("#connectionPill"),
+      connectionText: $("#connectionText"),
+      connectionForm: $("#connectionForm"),
+      modeButtons: $$(".mode-button"),
+      usbField: $("#usbField"),
+      bleField: $("#bleField"),
+      wifiField: $("#wifiField"),
+      portSelect: $("#portSelect"),
+      refreshPorts: $("#refreshPorts"),
+      bleName: $("#bleName"),
+      wifiUrl: $("#wifiUrl"),
+      connectButton: $("#connectButton"),
+      disconnectButton: $("#disconnectButton"),
+      connectionHint: $("#connectionHint"),
+      targetLabel: $("#targetLabel"),
+      errorAlert: $("#errorAlert"),
+      errorText: $("#errorText"),
+      accelX: $("#accelX"),
+      accelY: $("#accelY"),
+      accelZ: $("#accelZ"),
+      gyroX: $("#gyroX"),
+      gyroY: $("#gyroY"),
+      gyroZ: $("#gyroZ"),
+      rawX: $("#rawX"),
+      rawY: $("#rawY"),
+      rawZ: $("#rawZ"),
+      gyroRawX: $("#gyroRawX"),
+      gyroRawY: $("#gyroRawY"),
+      gyroRawZ: $("#gyroRawZ"),
+      sampleRate: $("#sampleRate"),
+      dataAge: $("#dataAge"),
+      latency: $("#latency"),
+      sampleCount: $("#sampleCount"),
+      sensorStatus: $("#sensorStatus"),
+      sensorFailures: $("#sensorFailures"),
+      modeBadge: $("#modeBadge"),
+      qualityBar: $("#qualityBar"),
+      chartCanvas: $("#chartCanvas"),
+      chartEmpty: $("#chartEmpty"),
+      chartSummary: $("#chartSummary"),
+      orientationCanvas: $("#orientationCanvas"),
+      rollValue: $("#rollValue"),
+      pitchValue: $("#pitchValue"),
+      yawValue: $("#yawValue"),
+      poseStatus: $("#poseStatus"),
+      centerPose: $("#centerPose"),
+      pauseButton: $("#pauseButton"),
+      exportButton: $("#exportButton"),
+      chartTitle: $("#chartTitle"),
+      chartSubtitle: $("#chartSubtitle"),
+      rawTableX: $("#rawTableX"),
+      rawTableY: $("#rawTableY"),
+      rawTableZ: $("#rawTableZ"),
+      accelTableX: $("#accelTableX"),
+      accelTableY: $("#accelTableY"),
+      accelTableZ: $("#accelTableZ"),
+      gyroRawTableX: $("#gyroRawTableX"),
+      gyroRawTableY: $("#gyroRawTableY"),
+      gyroRawTableZ: $("#gyroRawTableZ"),
+      gyroTableX: $("#gyroTableX"),
+      gyroTableY: $("#gyroTableY"),
+      gyroTableZ: $("#gyroTableZ"),
+    };
+
+    const sparkCanvases = {
+      x: $("#sparkX"),
+      y: $("#sparkY"),
+      z: $("#sparkZ"),
+    };
+    const gyroSparkCanvases = {
+      x: $("#sparkGX"),
+      y: $("#sparkGY"),
+      z: $("#sparkGZ"),
+    };
+
+    let selectedMode = "usb";
+    let serviceOnline = false;
+    let eventSource = null;
+    let latest = null;
+    let frozen = null;
+    let paused = false;
+    let sampleCount = 0;
+    let lastAcceptedTimestamp = 0;
+    let visibleSeries = { x: true, y: true, z: true };
+    let chartMode = "accel";
+    let timeWindow = 12;
+    let samples = [];
+    let lastDraw = 0;
+    let connectPending = false;
+    let optionsLoading = false;
+
+    function setMode(mode) {
+      selectedMode = mode;
+      ui.modeButtons.forEach((button) => {
+        button.setAttribute("aria-selected", String(button.dataset.mode === mode));
+      });
+      ui.usbField.hidden = mode !== "usb";
+      ui.bleField.hidden = mode !== "ble";
+      ui.wifiField.hidden = mode !== "wifi";
+      ui.connectionHint.textContent = MODES[mode].hint;
+      ui.connectButton.querySelector("span").textContent = `连接 ${MODES[mode].label}`;
+      localStorage.setItem("imu-studio-mode", mode);
+    }
+
+    function hasChartData() {
+      const keys = chartMode === "gyro" ? ["gx", "gy", "gz"] : ["x", "y", "z"];
+      return samples.some((sample) => keys.some((key) => Number.isFinite(sample[key])));
+    }
+
+    function setChartMode(mode) {
+      chartMode = mode;
+      const isGyro = mode === "gyro";
+      ui.chartTitle.textContent = isGyro ? "三轴角速度" : "三轴加速度";
+      ui.chartSubtitle.textContent = isGyro
+        ? "单位 °/s · 固定刻度 ±500 °/s"
+        : "单位 g · 固定刻度 ±2.2 g · 直接比较各轴变化";
+      ui.chartEmpty.textContent = isGyro ? "等待角速度数据" : "连接一个数据源后显示实时曲线";
+      ui.chartEmpty.hidden = hasChartData();
+      $$(".chart-mode-button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.chartMode === mode));
+      });
+    }
+
+    function formatNumber(value, digits = 3) {
+      return Number.isFinite(value) ? value.toFixed(digits) : "—";
+    }
+
+    function formatAge(ms) {
+      if (!Number.isFinite(ms) || ms < 0) return "—";
+      if (ms < 1000) return `${Math.round(ms)} ms`;
+      return `${(ms / 1000).toFixed(1)} s`;
+    }
+
+    function setConnectionStatus(kind, text) {
+      ui.connectionPill.classList.toggle("online", kind === "online");
+      ui.connectionPill.classList.toggle("error", kind === "error");
+      ui.connectionText.textContent = text;
+    }
+
+    function showError(message) {
+      ui.errorText.textContent = message || "";
+      ui.errorAlert.hidden = !message;
+    }
+
+    function setConnectPending(pending) {
+      connectPending = pending;
+      ui.connectButton.disabled = pending;
+      ui.refreshPorts.disabled = pending;
+      ui.connectButton.querySelector("span").textContent = pending
+        ? "正在连接…"
+        : `连接 ${MODES[selectedMode].label}`;
+    }
+
+    async function loadOptions(announce = false) {
+      if (optionsLoading) return;
+      optionsLoading = true;
+      ui.refreshPorts.disabled = true;
+      try {
+        const response = await fetch("/api/options", { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const options = await response.json();
+        const ports = options.ports || [];
+        const current = ui.portSelect.value || options.preferredPort || "";
+        ui.portSelect.replaceChildren();
+        if (!ports.length) {
+          const option = new Option("未检测到串口", "");
+          ui.portSelect.add(option);
+          ui.portSelect.disabled = true;
+        } else {
+          ports.forEach((port) => {
+            const label = port.description && port.description !== "n/a"
+              ? `${port.device} · ${port.description}`
+              : port.device;
+            ui.portSelect.add(new Option(label, port.device));
+          });
+          ui.portSelect.disabled = false;
+          const preferred = ports.find((port) => port.device === current)
+            || ports.find((port) => port.device === options.preferredPort)
+            || ports[0];
+          ui.portSelect.value = preferred.device;
+        }
+        if (options.bleName) ui.bleName.value = options.bleName;
+        if (options.wifiUrl) ui.wifiUrl.value = options.wifiUrl;
+      } catch (error) {
+        ui.portSelect.replaceChildren(new Option("本机服务不可用", ""));
+        ui.portSelect.disabled = true;
+        showError("无法读取连接选项，请确认 IMU Studio 的本机服务仍在运行。");
+      } finally {
+        optionsLoading = false;
+        ui.refreshPorts.disabled = false;
+        if (announce) {
+          ui.refreshPorts.animate(
+            [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }],
+            { duration: 280, easing: "ease-out" },
+          );
+        }
+      }
+    }
+
+    function buildPayload() {
+      if (selectedMode === "usb") {
+        return { mode: "usb", port: ui.portSelect.value };
+      }
+      if (selectedMode === "ble") {
+        return { mode: "ble", name: ui.bleName.value.trim() || "ESP32-C3 IMU" };
+      }
+      return { mode: "wifi", url: ui.wifiUrl.value.trim() || "http://192.168.4.1" };
+    }
+
+    async function connect() {
+      if (connectPending) return;
+      const payload = buildPayload();
+      if (payload.mode === "usb" && !payload.port) {
+        showError("没有可用的 ESP32 USB 串口。请重新插线或刷新端口列表。");
+        return;
+      }
+      showError("");
+      setConnectPending(true);
+      setConnectionStatus("pending", "正在连接…");
+      try {
+        const response = await fetch("/api/connect", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || `HTTP ${response.status}`);
+        samples = [];
+        frozen = null;
+        latest = null;
+        sampleCount = 0;
+        lastAcceptedTimestamp = 0;
+        ui.chartEmpty.hidden = false;
+        ui.disconnectButton.disabled = false;
+      } catch (error) {
+        showError(`连接请求失败：${error.message}`);
+        setConnectionStatus("error", "连接失败");
+      } finally {
+        setConnectPending(false);
+      }
+    }
+
+    async function disconnect() {
+      try {
+        await fetch("/api/disconnect", { method: "POST" });
+      } catch (error) {
+        showError("断开请求没有送达本机服务，请重新启动 IMU Studio。");
+      }
+      setConnectionStatus("idle", "未连接传感器");
+      ui.disconnectButton.disabled = true;
+      ui.modeBadge.textContent = "STANDBY";
+      ui.targetLabel.textContent = "等待设备";
+      $$(".source-row").forEach((row) => row.classList.remove("active"));
+    }
+
+    let filteredSample = null;
+    const gyroDeadZone = 0.5; // °/s
+
+    function smoothVector(previous, current, elapsed, motionThreshold) {
+      if (current?.length !== 3 || !current.every(Number.isFinite)) return current;
+      if (previous?.length !== 3 || !previous.every(Number.isFinite)) return current;
+
+      const change = Math.hypot(...current.map((value, i) => value - previous[i]));
+      // Use a shorter time constant when the sensor moves.
+      const motion = Math.min(1, change / motionThreshold);
+      const timeConstant = 0.025 + 0.155 * (1 - motion) ** 2;
+      const weight = -Math.expm1(-elapsed / timeConstant);
+      return current.map((value, i) => previous[i] + weight * (value - previous[i]));
+    }
+
+    function filterSample(next) {
+      if (!next.connected || next.sensorOk === false || !Number.isFinite(next.timestamp)) {
+        filteredSample = null;
+        return next;
+      }
+
+      const elapsed = filteredSample ? next.timestamp - filteredSample.timestamp : Infinity;
+      const sameSource = filteredSample?.mode === next.mode && filteredSample?.target === next.target;
+      if (sameSource && elapsed === 0) return filteredSample;
+
+      const previous = sameSource && elapsed > 0 && elapsed < 0.5 ? filteredSample : null;
+      const accel = smoothVector(previous?.accel, next.accel, elapsed, 0.12);
+      const gyro = smoothVector(previous?.gyro, next.gyro, elapsed, 12);
+      filteredSample = { ...next, accel, gyro };
+      if (accel?.length === 3 && accel.every(Number.isFinite)) {
+        const [x, y, z] = accel;
+        const degrees = 180 / Math.PI;
+        filteredSample.magnitude = Math.hypot(x, y, z);
+        filteredSample.roll = Math.atan2(y, z) * degrees;
+        filteredSample.pitch = Math.atan2(x, Math.hypot(y, z)) * degrees;
+      }
+      return filteredSample;
+    }
+
+    function handleState(next) {
+      updateFlightPose(next);
+      updateDirectionCalibration();
+      next = filterSample(next);
+      if (next.gyro?.length === 3 && next.gyro.every(Number.isFinite)) {
+        next = {
+          ...next,
+          gyro: next.gyro.map((value) => Math.abs(value) <= gyroDeadZone ? 0 : value),
+        };
+      }
+      latest = next;
+      const mode = next.mode ? MODES[next.mode] : null;
+      const sensorOk = next.sensorOk !== false;
+      ui.modeBadge.textContent = mode ? mode.label.toUpperCase() : "STANDBY";
+      ui.targetLabel.textContent = next.target || "等待设备";
+      ui.disconnectButton.disabled = !(next.connected || next.connecting || next.error);
+
+      if (next.connecting) {
+        setConnectionStatus("pending", next.error ? "正在重连 BLE" : `正在连接 ${mode?.label || ""}`.trim());
+        showError(next.error || "");
+      } else if (next.connected && sensorOk) {
+        setConnectionStatus("online", `${mode?.label || "数据"} 已连接`);
+        showError("");
+      } else if (next.connected && !sensorOk) {
+        setConnectionStatus("error", "MPU-6050 无响应");
+        showError("链路已连接，但 MPU-6050 没有返回有效数据。检查 VCC、GND、SDA、SCL 和模块供电。");
+      } else if (next.error) {
+        setConnectionStatus("error", "数据连接中断");
+        showError(next.error);
+      } else {
+        setConnectionStatus("idle", "未连接传感器");
+      }
+
+      $$(".source-row").forEach((row) => {
+        row.classList.toggle("active", row.dataset.source === next.mode && next.connected);
+      });
+
+      if (next.connected && Number.isFinite(next.timestamp) && next.timestamp > lastAcceptedTimestamp) {
+        lastAcceptedTimestamp = next.timestamp;
+        const hasAccel = next.accel?.length === 3 && next.accel.every(Number.isFinite);
+        const hasGyro = next.gyro?.length === 3 && next.gyro.every(Number.isFinite);
+        if (hasAccel && sensorOk) {
+          samples.push({
+            t: next.timestamp,
+            x: next.accel[0],
+            y: next.accel[1],
+            z: next.accel[2],
+            gx: hasGyro ? next.gyro[0] : null,
+            gy: hasGyro ? next.gyro[1] : null,
+            gz: hasGyro ? next.gyro[2] : null,
+          });
+          sampleCount += 1;
+          const cutoff = next.timestamp - 40;
+          while (samples.length && samples[0].t < cutoff) samples.shift();
+        }
+      }
+    }
+
+    function renderReadouts(data) {
+      const accel = data.accel || [];
+      const raw = data.raw || [];
+      const gyro = data.gyro || [];
+      const gyroRaw = data.gyroRaw || [];
+      const sensorOk = data.sensorOk !== false;
+      const hasData = sensorOk && accel.length === 3 && accel.every(Number.isFinite);
+      const hasGyro = sensorOk && gyro.length === 3 && gyro.every(Number.isFinite);
+
+      ui.accelX.textContent = hasData ? formatNumber(accel[0], 3) : "—";
+      ui.accelY.textContent = hasData ? formatNumber(accel[1], 3) : "—";
+      ui.accelZ.textContent = hasData ? formatNumber(accel[2], 3) : "—";
+      ui.rawX.textContent = raw.length === 3 ? `RAW ${raw[0]}` : "RAW —";
+      ui.rawY.textContent = raw.length === 3 ? `RAW ${raw[1]}` : "RAW —";
+      ui.rawZ.textContent = raw.length === 3 ? `RAW ${raw[2]}` : "RAW —";
+      ui.gyroX.textContent = hasGyro ? formatNumber(gyro[0], 1) : "—";
+      ui.gyroY.textContent = hasGyro ? formatNumber(gyro[1], 1) : "—";
+      ui.gyroZ.textContent = hasGyro ? formatNumber(gyro[2], 1) : "—";
+      ui.gyroRawX.textContent = gyroRaw.length === 3 ? `GYRO ${gyroRaw[0]}` : "GYRO —";
+      ui.gyroRawY.textContent = gyroRaw.length === 3 ? `GYRO ${gyroRaw[1]}` : "GYRO —";
+      ui.gyroRawZ.textContent = gyroRaw.length === 3 ? `GYRO ${gyroRaw[2]}` : "GYRO —";
+      const angles = flightPose ? poseAngles(relativeRotation(flightPose), displayedAngles) : [];
+      displayedAngles = flightPose ? angles : null;
+      const displayAngle = (value) => Number.isFinite(value) ? `${formatNumber(value / radians, 1)}°` : "—";
+      ui.rollValue.textContent = displayAngle(angles[0]);
+      ui.pitchValue.textContent = displayAngle(directionAxes ? angles[1] : -angles[1]);
+      ui.yawValue.textContent = displayAngle(flightPose?.hasGyro ? angles[2] : null);
+      ui.poseStatus.textContent = flightPose
+        ? flightPose.hasGyro ? "相对偏航 · 短时平移估算" : "仅加速度 · 偏航不可用"
+        : "等待传感器";
+      ui.centerPose.disabled = !flightPose || paused;
+      $("#calibrateDirections").disabled = !flightPose || paused || Boolean(directionCalibration);
+      ui.sampleRate.textContent = Number.isFinite(data.sampleRate)
+        ? `${data.sampleRate.toFixed(1)} Hz`
+        : "0.0 Hz";
+      ui.latency.textContent = Number.isFinite(data.latencyMs)
+        ? formatAge(data.latencyMs)
+        : "直连";
+      ui.sampleCount.textContent = Number.isFinite(data.droppedFrames)
+        ? `${data.droppedFrames.toLocaleString("zh-CN")} / ${data.receivedFrames.toLocaleString("zh-CN")}`
+        : `— / ${sampleCount.toLocaleString("zh-CN")}`;
+      ui.modeBadge.title = data.protocol || "";
+      ui.sensorStatus.textContent = sensorOk ? "正常" : "无响应";
+      ui.sensorStatus.classList.toggle("sensor-ok", sensorOk);
+      ui.sensorStatus.classList.toggle("sensor-bad", !sensorOk);
+      ui.sensorFailures.textContent = Number.isFinite(data.sensorFailures)
+        ? data.sensorFailures.toLocaleString("zh-CN")
+        : "0";
+      ui.rawTableX.textContent = raw.length === 3 ? raw[0].toLocaleString("zh-CN") : "—";
+      ui.rawTableY.textContent = raw.length === 3 ? raw[1].toLocaleString("zh-CN") : "—";
+      ui.rawTableZ.textContent = raw.length === 3 ? raw[2].toLocaleString("zh-CN") : "—";
+      ui.accelTableX.textContent = hasData ? `${formatNumber(accel[0], 3)} g` : "—";
+      ui.accelTableY.textContent = hasData ? `${formatNumber(accel[1], 3)} g` : "—";
+      ui.accelTableZ.textContent = hasData ? `${formatNumber(accel[2], 3)} g` : "—";
+      ui.gyroRawTableX.textContent = gyroRaw.length === 3 ? gyroRaw[0].toLocaleString("zh-CN") : "—";
+      ui.gyroRawTableY.textContent = gyroRaw.length === 3 ? gyroRaw[1].toLocaleString("zh-CN") : "—";
+      ui.gyroRawTableZ.textContent = gyroRaw.length === 3 ? gyroRaw[2].toLocaleString("zh-CN") : "—";
+      ui.gyroTableX.textContent = hasGyro ? `${formatNumber(gyro[0], 1)} °/s` : "—";
+      ui.gyroTableY.textContent = hasGyro ? `${formatNumber(gyro[1], 1)} °/s` : "—";
+      ui.gyroTableZ.textContent = hasGyro ? `${formatNumber(gyro[2], 1)} °/s` : "—";
+
+      const age = Number.isFinite(data.timestamp) ? Date.now() - data.timestamp * 1000 : Infinity;
+      ui.dataAge.textContent = data.connected ? formatAge(Math.max(0, age)) : "—";
+      const quality = age < 120 ? 8 : age < 300 ? 7 : age < 700 ? 5 : age < 1600 ? 3 : 0;
+      $$("#qualityBar i").forEach((bar, index) => {
+        bar.classList.toggle("active", index < quality);
+      });
+
+      ui.chartEmpty.hidden = hasChartData();
+      ui.chartCanvas.setAttribute(
+        "aria-label",
+        chartMode === "gyro"
+          ? hasGyro
+            ? `实时角速度：X ${formatNumber(gyro[0], 1)}，Y ${formatNumber(gyro[1], 1)}，Z ${formatNumber(gyro[2], 1)} 度每秒`
+            : "等待角速度数据"
+          : hasData
+            ? `实时加速度：X ${formatNumber(accel[0], 3)} g，Y ${formatNumber(accel[1], 3)} g，Z ${formatNumber(accel[2], 3)} g`
+            : "等待传感器数据",
+      );
+      ui.orientationCanvas.setAttribute(
+        "aria-label",
+        flightPose ? "无人机实时姿态，拖动或按方向键旋转视角"
+          : "无人机模型，等待数据。拖动或按方向键旋转视角",
+      );
+    }
+
+    function resizeCanvas(canvas) {
+      const box = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.round(box.width * dpr));
+      const height = Math.max(1, Math.round(box.height * dpr));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      const context = canvas.getContext("2d");
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { context, width: box.width, height: box.height };
+    }
+
+    function drawChart() {
+      const { context, width, height } = resizeCanvas(ui.chartCanvas);
+      context.clearRect(0, 0, width, height);
+      if (!width || !height) return;
+
+      const isGyro = chartMode === "gyro";
+      const padding = { top: 14, right: 14, bottom: 26, left: isGyro ? 68 : 45 };
+      const plotW = Math.max(1, width - padding.left - padding.right);
+      const plotH = Math.max(1, height - padding.top - padding.bottom);
+      const yMin = isGyro ? -500 : -2.2;
+      const yMax = isGyro ? 500 : 2.2;
+      const ticks = isGyro ? [-500, -250, 0, 250, 500] : [-2, -1, 0, 1, 2];
+      const unit = isGyro ? "°/s" : "g";
+      const yToPx = (value) => padding.top + ((yMax - value) / (yMax - yMin)) * plotH;
+      const endTime = samples.length ? samples[samples.length - 1].t : Date.now() / 1000;
+      const startTime = endTime - timeWindow;
+      const xToPx = (time) => padding.left + ((time - startTime) / timeWindow) * plotW;
+
+      context.font = "10px " + "SFMono-Regular, ui-monospace, monospace";
+      context.textBaseline = "middle";
+      context.textAlign = "right";
+      context.lineWidth = 1;
+      context.strokeStyle = "rgba(148,163,184,0.12)";
+      context.fillStyle = "rgba(154,169,186,0.8)";
+      ticks.forEach((tick) => {
+        const y = yToPx(tick);
+        context.beginPath();
+        context.moveTo(padding.left, y);
+        context.lineTo(width - padding.right, y);
+        context.stroke();
+        context.fillText(`${tick > 0 ? "+" : ""}${tick} ${unit}`, padding.left - 8, y);
+      });
+
+      context.textAlign = "center";
+      context.textBaseline = "top";
+      const tickStep = timeWindow <= 5 ? 1 : timeWindow <= 12 ? 3 : 5;
+      for (let seconds = 0; seconds <= timeWindow; seconds += tickStep) {
+        const x = xToPx(startTime + seconds);
+        context.beginPath();
+        context.moveTo(x, padding.top);
+        context.lineTo(x, height - padding.bottom);
+        context.stroke();
+        const label = seconds === timeWindow ? "now" : `-${timeWindow - seconds}s`;
+        context.fillText(label, x, height - padding.bottom + 8);
+      }
+
+      if (!samples.length) return;
+      const styles = {
+        x: { color: "#fb7185", dash: [] },
+        y: { color: "#fbbf24", dash: [6, 5] },
+        z: { color: "#60a5fa", dash: [2, 4] },
+      };
+      const keys = isGyro ? { x: "gx", y: "gy", z: "gz" } : { x: "x", y: "y", z: "z" };
+
+      ["x", "y", "z"].forEach((axis) => {
+        if (!visibleSeries[axis]) return;
+        const key = keys[axis];
+        const visible = samples.filter(
+          (sample) => sample.t >= startTime && Number.isFinite(sample[key]),
+        );
+        if (visible.length < 2) return;
+        context.save();
+        context.beginPath();
+        context.rect(padding.left, padding.top, plotW, plotH);
+        context.clip();
+        context.beginPath();
+        visible.forEach((sample, index) => {
+          const x = xToPx(sample.t);
+          const y = yToPx(Math.max(yMin, Math.min(yMax, sample[key])));
+          if (index === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        });
+        context.strokeStyle = styles[axis].color;
+        context.lineWidth = 2;
+        context.setLineDash(styles[axis].dash);
+        context.lineJoin = "round";
+        context.lineCap = "round";
+        context.stroke();
+        context.restore();
+      });
+    }
+
+    const radians = Math.PI / 180;
+    let flightPose = null;
+    let displayedAngles = null;
+    let directionCalibration = null;
+    let directionAxes = null;
+    try {
+      const storedAxes = JSON.parse(localStorage.getItem("imu-studio-direction-axes"));
+      if (storedAxes?.length === 3 && storedAxes.every((axis) =>
+        axis?.length === 3 && axis.every(Number.isFinite) && Math.abs(Math.hypot(...axis) - 1) < 0.001)) {
+        directionAxes = storedAxes;
+      }
+    } catch {
+      // Calibration can still be used for this session.
+    }
+
+    function rotateVector([w, x, y, z], [a, b, c]) {
+      const i = 2 * (y * c - z * b);
+      const j = 2 * (z * a - x * c);
+      const k = 2 * (x * b - y * a);
+      return [a + w * i + y * k - z * j, b + w * j + z * i - x * k, c + w * k + x * j - y * i];
+    }
+
+    function rotateAttitude([w, x, y, z], turn) {
+      const angle = Math.hypot(...turn);
+      if (angle < 1e-8) return [w, x, y, z];
+      const scale = Math.sin(angle / 2) / angle;
+      const [a, b, c] = turn.map((value) => value * scale);
+      const d = Math.cos(angle / 2);
+      const q = [w * d - x * a - y * b - z * c, x * d + w * a + y * c - z * b,
+        y * d + w * b + z * a - x * c, z * d + w * c + x * b - y * a];
+      const norm = Math.hypot(...q);
+      return q.map((value) => value / norm);
+    }
+
+    function updateFlightPose(data) {
+      const { raw, accel, gyro, timestamp, mode, target, deviceSampleMs } = data;
+      const measuredGravity = raw?.length === 3 && raw.every(Number.isFinite)
+        ? raw.map((value) => value / 16384) : accel;
+      if (!data.connected || data.sensorOk === false || !Number.isFinite(timestamp) ||
+          measuredGravity?.length !== 3 || !measuredGravity.every(Number.isFinite)) {
+        if (flightPose && !renderedPose) renderedPose = { ...flightPose, time: performance.now() };
+        flightPose = null;
+        return;
+      }
+
+      const hasGyro = gyro?.length === 3 && gyro.every(Number.isFinite);
+      const previous = flightPose;
+      const elapsed = Number.isInteger(deviceSampleMs) && Number.isInteger(previous?.deviceSampleMs)
+        ? ((deviceSampleMs - previous.deviceSampleMs) | 0) / 1000
+        : previous ? timestamp - previous.timestamp : Infinity;
+      const sameSource = previous?.mode === mode && previous?.target === target;
+      if (sameSource && elapsed === 0) return;
+
+      const dt = Math.min(elapsed, 0.05);
+      const gravity = sameSource && elapsed > 0
+        ? smoothVector(previous.gravity, measuredGravity, dt, 0.16) : measuredGravity;
+      const length = Math.hypot(...gravity);
+      const [ax, ay, az] = gravity;
+      const roll = Math.atan2(ay, az);
+      const pitch = Math.atan2(-ax, Math.hypot(ay, az));
+      const cr = Math.cos(roll / 2), sr = Math.sin(roll / 2);
+      const cp = Math.cos(pitch / 2), sp = Math.sin(pitch / 2);
+      const tilt = [cr * cp, sr * cp, cr * sp, -sr * sp];
+      if (!sameSource || dt < 0) {
+        displayedAngles = null;
+        flightPose = { timestamp, mode, target, hasGyro, gravity, q: tilt, deviceSampleMs,
+          gyroBias: [0, 0, 0], gravityMagnitude: Math.max(0.8, Math.min(1.25, length)),
+          neutral: directionAxes ? tilt : [1, 0, 0, 0],
+          quietTime: 0, position: [0, 0, 0], velocity: [0, 0, 0] };
+        return;
+      }
+
+      const [w, x, y, z] = previous.q;
+      const [gx, gy, gz] = rotateVector([w, -x, -y, -z], [0, 0, 1]);
+      const tiltChange = length > 0.1 ? Math.hypot(ax / length - gx, ay / length - gy, az / length - gz) : Infinity;
+      const wasStill = previous.quietTime >= 0.18;
+      let gravityMagnitude = previous.gravityMagnitude;
+      const magnitudeChange = Math.abs(length - gravityMagnitude);
+      let gyroBias = previous.gyroBias;
+      const correctedGyro = hasGyro ? gyro.map((value, i) => value - gyroBias[i]) : [];
+      const rotationSpeed = Math.hypot(...correctedGyro);
+      const quiet = tiltChange < (wasStill ? 0.024 : 0.012)
+        && magnitudeChange < (wasStill ? 0.07 : 0.04)
+        && (!hasGyro || rotationSpeed < (wasStill ? 2.5 : 1.8));
+      const quietTime = quiet ? previous.quietTime + dt : 0;
+      const still = quietTime >= 0.18;
+      if (still) gravityMagnitude += -Math.expm1(-dt / 3) * (length - gravityMagnitude);
+      if (hasGyro && still) {
+        const weight = -Math.expm1(-dt / 2);
+        gyroBias = gyroBias.map((value, i) => value + weight * correctedGyro[i]);
+      }
+
+      let q = previous.q;
+      if (!still && elapsed <= 0.2) {
+        if (hasGyro) q = rotateAttitude(q, correctedGyro.map((value) => value * radians * dt));
+        const measuredUp = unit3(gravity);
+        if (measuredUp) {
+          const predictedUp = rotateVector([q[0], -q[1], -q[2], -q[3]], [0, 0, 1]);
+          const cross = cross3(measuredUp, predictedUp);
+          const agreement = dot3(measuredUp, predictedUp);
+          const angle = Math.atan2(Math.hypot(...cross), agreement);
+          const axis = unit3(cross) || (agreement < 0
+            ? unit3(cross3(measuredUp, Math.abs(measuredUp[0]) < 0.8 ? [1, 0, 0] : [0, 1, 0]))
+            : null);
+          if (axis) {
+            const gain = hasGyro ? 2.8 / (1 + (rotationSpeed / 55) ** 2) : 10;
+            const trust = Math.max(0, 1 - magnitudeChange / 0.18);
+            const correction = Math.min(angle, 1) * (-Math.expm1(-gain * dt)) * trust;
+            q = rotateAttitude(q, axis.map((component) => component * correction));
+          }
+        }
+      }
+
+      const linear = rotateVector(q, measuredGravity);
+      linear[2] -= gravityMagnitude;
+      // Leaky integration shows transient movement without accumulating position drift.
+      const translationTrust = elapsed > 0.2 ? 0 : Math.max(0, 1 - rotationSpeed / 150);
+      const velocity = previous.velocity.map((v, i) => {
+        const acceleration = still ? 0 : Math.sign(linear[i]) * Math.max(0, Math.abs(linear[i]) - 0.045);
+        return v * Math.exp(-dt / (still ? 0.09 : 0.25)) + acceleration * translationTrust * 9.81 * dt;
+      });
+      const position = previous.position.map((p, i) =>
+        Math.max(-0.65, Math.min(0.65, (p + velocity[i] * dt) * Math.exp(-dt / 0.55))));
+      flightPose = { timestamp, mode, target, hasGyro, gravity, q, quietTime, position,
+        velocity, deviceSampleMs, gyroBias, gravityMagnitude, neutral: previous.neutral };
+    }
+
+    function relativeRotation({ neutral: [a, b, c, d], q: [w, x, y, z] }) {
+      // Apply the inverse of the captured neutral pose in sensor coordinates.
+      const rotation = [
+        a * w + b * x + c * y + d * z,
+        a * x - b * w - c * z + d * y,
+        a * y + b * z - c * w - d * x,
+        a * z - b * y + c * x - d * w,
+      ];
+      return directionAxes ? [rotation[0], ...directionAxes.map((axis) => dot3(axis, rotation.slice(1)))] : rotation;
+    }
+
+    const dot3 = ([a, b, c], [x, y, z]) => a * x + b * y + c * z;
+    const cross3 = ([a, b, c], [x, y, z]) => [b * z - c * y, c * x - a * z, a * y - b * x];
+    const unit3 = (vector) => {
+      const length = Math.hypot(...vector);
+      return length > 0.001 ? vector.map((component) => component / length) : null;
+    };
+
+    function directionStep(step, text, speech) {
+      directionCalibration.step = step;
+      directionCalibration.anchor = null;
+      directionCalibration.lastTime = null;
+      $("#directionPrompt").textContent = text;
+      if (speech && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
+        speechSynthesis.cancel();
+        const message = new SpeechSynthesisUtterance(speech);
+        message.lang = "zh-CN";
+        speechSynthesis.speak(message);
+      }
+    }
+
+    function finishDirections(message, speech) {
+      directionStep("done", message, speech);
+      directionCalibration = null;
+      $("#dismissDirections").textContent = "关闭";
+    }
+
+    function updateDirectionCalibration() {
+      const calibration = directionCalibration;
+      if (!calibration) return;
+      if (!flightPose || paused || calibration.mode !== flightPose.mode || calibration.target !== flightPose.target) {
+        finishDirections("校准已停止。恢复实时数据后重新开始。");
+        return;
+      }
+      const { gravity, timestamp, q } = flightPose;
+      if (calibration.lastTime === timestamp) return;
+      if (calibration.lastTime !== null && timestamp - calibration.lastTime > 0.3) calibration.anchor = null;
+      calibration.lastTime = timestamp;
+      const up = unit3(gravity);
+      if (!up) return;
+      const alignment = calibration.up ? dot3(up, calibration.up) : 1;
+      const returning = calibration.step === "return" || calibration.step === "retryLeft";
+      const eligible = calibration.step === "neutral" || (returning
+        ? alignment >= Math.cos(10 * radians)
+        : alignment <= Math.cos(17 * radians) && alignment >= Math.cos(65 * radians));
+      if (!eligible) {
+        calibration.anchor = null;
+        return;
+      }
+      if (!calibration.anchor || dot3(up, calibration.anchor.up) < Math.cos(3 * radians)) {
+        calibration.anchor = { up, timestamp };
+        return;
+      }
+      const holdTime = calibration.step === "neutral" ? 0.8 : 0.4;
+      if (timestamp - calibration.anchor.timestamp < holdTime) return;
+
+      if (calibration.step === "neutral") {
+        calibration.up = up;
+        calibration.neutral = [...q];
+        directionStep("forward", "前：把你定义的前端压低，保持半秒。", "前。把前端压低。");
+      } else if (returning) {
+        directionStep("left", "左：把你定义的左边压低，保持半秒。", "左。把左边压低。");
+      } else {
+        const down = unit3(calibration.up.map((value, i) => alignment * value - up[i]));
+        if (!down) return;
+        if (calibration.step === "forward") {
+          calibration.forward = down;
+          directionStep("return", "把板子摆回起始姿势，保持半秒。", "摆回水平。");
+          return;
+        }
+        const left = unit3(cross3(calibration.up, calibration.forward));
+        if (!left || dot3(left, down) < 0.82) {
+          directionStep("retryLeft", "左边和前端应相差约 90°。请摆回水平，再单独压低左边。", "摆回水平，再试左边。");
+          return;
+        }
+        directionAxes = [calibration.forward, left, calibration.up];
+        try {
+          localStorage.setItem("imu-studio-direction-axes", JSON.stringify(directionAxes));
+        } catch {
+          // The active calibration still applies.
+        }
+        recenterPose(calibration.neutral);
+        finishDirections("方向已校准。摆回起始姿势，模型会水平朝前。", "校准完成。");
+      }
+    }
+
+    function poseAngles([w, x, y, z], previous) {
+      const sinPitch = Math.max(-1, Math.min(1, 2 * (w * y - z * x)));
+      const angles = [
+        -Math.atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y)),
+        -Math.asin(sinPitch),
+        -Math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)),
+      ];
+      if (!previous) return angles;
+      const nearest = (value, reference) => value + 2 * Math.PI * Math.round((reference - value) / (2 * Math.PI));
+      if (Math.abs(sinPitch) > 0.99999) {
+        const coupled = -2 * Math.atan2(z, w);
+        return [nearest(Math.sign(sinPitch) * (previous[2] - coupled), previous[0]),
+          nearest(angles[1], previous[1]), previous[2]];
+      }
+      const [roll, pitch, yaw] = angles;
+      const direct = angles.map((value, i) => nearest(value, previous[i]));
+      const alternate = [roll + Math.PI, Math.PI - pitch, yaw + Math.PI]
+        .map((value, i) => nearest(value, previous[i]));
+      const distance = (candidate) => Math.hypot(...candidate.map((value, i) => value - previous[i]));
+      return distance(direct) <= distance(alternate) ? direct : alternate;
+    }
+
+    function modelRotation([w, x, y, z]) {
+      // Remap the quaternion directly so rendering never passes through Euler angles.
+      return [w, -x, y, -z];
+    }
+
+    function makeDrone() {
+      const faces = [];
+      function prism(outline, bottom, top, color, side) {
+        const lower = outline.map(([x, y]) => [x, y, bottom]);
+        const upper = outline.map(([x, y]) => [x, y, top]);
+        faces.push({ vertices: lower, color: side }, { vertices: upper, color });
+        upper.forEach((point, i) => {
+          const next = (i + 1) % upper.length;
+          faces.push({ vertices: [point, upper[next], lower[next], lower[i]], color: side });
+        });
+      }
+      for (const x of [-0.93, 0.93]) {
+        for (const y of [-0.82, 0.82]) {
+          const armLength = Math.hypot(x, y);
+          const nx = -y * 0.075 / armLength;
+          const ny = x * 0.075 / armLength;
+          prism([[nx, ny], [x + nx, y + ny], [x - nx, y - ny], [-nx, -ny]],
+            -0.045, 0.065, "#586c83", "#26374c");
+          const rotor = Array.from({ length: 24 }, (_, i) => {
+            const angle = i * Math.PI / 12;
+            return [x + 0.34 * Math.cos(angle), y + 0.34 * Math.sin(angle), 0.17];
+          });
+          faces.push({ vertices: rotor, color: y > 0 ? "#6ee7b747" : "#94a3b840", edge: "#94a3b88c" });
+          prism([[x - 0.10, y - 0.10], [x + 0.10, y - 0.10],
+            [x + 0.10, y + 0.10], [x - 0.10, y + 0.10]], 0.065, 0.15, "#cbd5e1", "#475569");
+          faces.push({
+            vertices: [[x - 0.26, y - 0.08, 0.18], [x - 0.22, y - 0.14, 0.18],
+              [x + 0.26, y + 0.08, 0.18], [x + 0.22, y + 0.14, 0.18]],
+            color: y > 0 ? "#6ee7b7" : "#94a3b8",
+          });
+        }
+      }
+      prism([[-0.29, -0.43], [0.29, -0.43], [0.36, 0.25], [0.20, 0.50],
+        [-0.20, 0.50], [-0.36, 0.25]], -0.14, 0.19, "#dbe5ef", "#40546a");
+      prism([[-0.14, 0.30], [0.14, 0.30], [0.10, 0.44], [-0.10, 0.44]],
+        0.19, 0.20, "#34d399", "#065f46");
+      // Point the nose along +X so rotation around Y moves it up and down.
+      return faces.map(({ vertices, ...style }) => ({
+        ...style,
+        vertices: vertices.map(([x, y, z]) => [y, -x, z]),
+      }));
+    }
+
+    const droneFaces = makeDrone();
+    let renderedPose = null;
+
+    function interpolatePose(time) {
+      if (!flightPose) {
+        return;
+      }
+      if (!renderedPose || renderedPose.target !== flightPose.target || renderedPose.mode !== flightPose.mode) {
+        renderedPose = { ...flightPose, time };
+        return;
+      }
+      const weight = -Math.expm1(-(time - renderedPose.time) / 16);
+      const dot = renderedPose.q.reduce((sum, value, i) => sum + value * flightPose.q[i], 0);
+      const sign = dot < 0 ? -1 : 1;
+      const q = renderedPose.q.map((value, i) => value + weight * (sign * flightPose.q[i] - value));
+      const norm = Math.hypot(...q);
+      renderedPose.q = q.map((value) => value / norm);
+      renderedPose.neutral = flightPose.neutral;
+      renderedPose.position = renderedPose.position.map((value, i) =>
+        value + weight * (flightPose.position[i] - value));
+      renderedPose.time = time;
+    }
+    const defaultView = { azimuth: Math.PI / 6, elevation: 35 * radians };
+    let cameraView = { ...defaultView };
+
+    function rotateCamera(dx, dy) {
+      cameraView.azimuth = (cameraView.azimuth + dx * 0.009) % (2 * Math.PI);
+      cameraView.elevation = Math.max(-1.54, Math.min(1.54, cameraView.elevation + dy * 0.009));
+    }
+
+    function drawOrientation() {
+      const { context, width, height } = resizeCanvas(ui.orientationCanvas);
+      context.clearRect(0, 0, width, height);
+      const cameraScale = Math.min(width / 5.6, height / 3.9);
+      const cosAzimuth = Math.cos(cameraView.azimuth);
+      const sinAzimuth = Math.sin(cameraView.azimuth);
+      const cosElevation = Math.cos(cameraView.elevation);
+      const sinElevation = Math.sin(cameraView.elevation);
+      const project = ([x, y, z]) => {
+        const across = cosAzimuth * x - sinAzimuth * y;
+        const forward = sinAzimuth * x + cosAzimuth * y;
+        const depth = cosElevation * forward + sinElevation * z;
+        const scale = cameraScale * 7 / (7 - depth);
+        return [width / 2 + across * scale,
+          height * 0.46 + (sinElevation * forward - cosElevation * z) * scale, depth];
+      };
+      const line = (from, to) => {
+        context.beginPath();
+        context.moveTo(...project(from).slice(0, 2));
+        context.lineTo(...project(to).slice(0, 2));
+        context.stroke();
+      };
+      context.strokeStyle = "#64748b38";
+      for (let i = -2; i <= 2; i += 0.5) {
+        line([i, -2, -0.92], [i, 2, -0.92]);
+        line([-2, i, -0.92], [2, i, -0.92]);
+      }
+      const pose = renderedPose || flightPose;
+      const q = pose ? modelRotation(relativeRotation(pose)) : [1, 0, 0, 0];
+      let position = pose?.position || [0, 0, 0];
+      if (directionAxes && pose) {
+        const [w, x, y, z] = pose.neutral;
+        const neutralPosition = rotateVector([w, -x, -y, -z], position);
+        position = directionAxes.map((axis) => dot3(axis, neutralPosition));
+      }
+      const [forward, lateral, vertical] = position;
+      const modelPosition = [forward, -lateral, vertical];
+      const projected = droneFaces.map(({ vertices, color, edge }) => {
+        const points = vertices.map((vertex) =>
+          project(rotateVector(q, vertex).map((value, i) => value + modelPosition[i])));
+        const depth = points.reduce((sum, point) => sum + point[2], 0) / points.length;
+        return { points, depth, color, edge };
+      });
+      projected.sort((a, b) => a.depth - b.depth);
+      for (const { points, color, edge } of projected) {
+        context.beginPath();
+        points.forEach(([x, y], index) => index ? context.lineTo(x, y) : context.moveTo(x, y));
+        context.closePath();
+        context.fillStyle = color;
+        context.fill();
+        if (edge) {
+          context.strokeStyle = edge;
+          context.stroke();
+        }
+      }
+    }
+
+    function drawSparkline(canvas, key, isGyro = false) {
+      const { context, width, height } = resizeCanvas(canvas);
+      context.clearRect(0, 0, width, height);
+      const recent = samples.slice(-60).filter((sample) => Number.isFinite(sample[key]));
+      if (recent.length < 2) return;
+      const bound = isGyro ? 500 : 2.2;
+      const color = key.endsWith("x") ? "#fb7185" : key.endsWith("y") ? "#fbbf24" : "#60a5fa";
+      context.beginPath();
+      recent.forEach((sample, index) => {
+        const x = (index / Math.max(1, recent.length - 1)) * width;
+        const y = height / 2 - (sample[key] / bound) * (height / 2 - 3);
+        if (index === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      });
+      context.strokeStyle = color;
+      context.globalAlpha = 0.75;
+      context.lineWidth = 1.5;
+      context.stroke();
+      context.globalAlpha = 1;
+    }
+
+    function drawFrame(time) {
+      if (!paused) {
+        interpolatePose(time);
+        drawOrientation();
+      }
+      if (!paused && time - lastDraw >= 32) {
+        lastDraw = time;
+        if (latest) renderReadouts(latest);
+        drawChart();
+        drawSparkline(sparkCanvases.x, "x");
+        drawSparkline(sparkCanvases.y, "y");
+        drawSparkline(sparkCanvases.z, "z");
+        drawSparkline(gyroSparkCanvases.x, "gx", true);
+        drawSparkline(gyroSparkCanvases.y, "gy", true);
+        drawSparkline(gyroSparkCanvases.z, "gz", true);
+      }
+      if (latest?.connected) {
+        const age = Number.isFinite(latest.timestamp)
+          ? Math.max(0, Date.now() - latest.timestamp * 1000)
+          : Infinity;
+        ui.dataAge.textContent = formatAge(age);
+      }
+      requestAnimationFrame(drawFrame);
+    }
+
+    function connectEvents() {
+      eventSource?.close();
+      eventSource = new EventSource("/events");
+      eventSource.onopen = () => {
+        serviceOnline = true;
+        ui.servicePill.classList.add("online");
+        ui.servicePill.classList.remove("error");
+        ui.servicePill.removeAttribute("title");
+        ui.serviceText.textContent = "本机服务在线";
+        loadOptions();
+      };
+      eventSource.onerror = () => {
+        serviceOnline = false;
+        ui.servicePill.classList.remove("online");
+        ui.servicePill.classList.add("error");
+        ui.serviceText.textContent = "本机服务连接中断";
+        ui.servicePill.title = "请运行 studio/start.command 启动服务";
+      };
+      eventSource.onmessage = (event) => {
+        try {
+          handleState(JSON.parse(event.data));
+        } catch {
+          return;
+        }
+      };
+    }
+
+    function togglePause() {
+      paused = !paused;
+      ui.pauseButton.setAttribute("aria-pressed", String(paused));
+      ui.pauseButton.textContent = paused ? "继续" : "暂停";
+      if (paused) {
+        frozen = latest ? structuredClone(latest) : null;
+      } else if (frozen) {
+        renderReadouts(latest || frozen);
+      }
+    }
+
+    function exportCsv() {
+      if (!samples.length) {
+        showError("还没有可导出的样本，请先连接传感器。");
+        return;
+      }
+      const rows = ["timestamp,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps"];
+      samples.forEach((sample) => {
+        rows.push([
+          new Date(sample.t * 1000).toISOString(),
+          Number.isFinite(sample.x) ? sample.x.toFixed(6) : "",
+          Number.isFinite(sample.y) ? sample.y.toFixed(6) : "",
+          Number.isFinite(sample.z) ? sample.z.toFixed(6) : "",
+          Number.isFinite(sample.gx) ? sample.gx.toFixed(3) : "",
+          Number.isFinite(sample.gy) ? sample.gy.toFixed(3) : "",
+          Number.isFinite(sample.gz) ? sample.gz.toFixed(3) : "",
+        ].join(","));
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `imu-${new Date().toISOString().replaceAll(":", "-")}.csv`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    ui.modeButtons.forEach((button) => {
+      button.addEventListener("click", () => setMode(button.dataset.mode));
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        const modes = ["usb", "ble", "wifi"];
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const next = (modes.indexOf(selectedMode) + direction + modes.length) % modes.length;
+        setMode(modes[next]);
+        ui.modeButtons[next].focus();
+      });
+    });
+
+    ui.connectionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      connect();
+    });
+    ui.disconnectButton.addEventListener("click", disconnect);
+    ui.refreshPorts.addEventListener("click", () => loadOptions(true));
+    ui.pauseButton.addEventListener("click", togglePause);
+    ui.exportButton.addEventListener("click", exportCsv);
+
+    $$(".legend-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const series = button.dataset.series;
+        visibleSeries[series] = !visibleSeries[series];
+        button.setAttribute("aria-pressed", String(visibleSeries[series]));
+      });
+    });
+
+    $$(".chart-mode-button").forEach((button) => {
+      button.addEventListener("click", () => setChartMode(button.dataset.chartMode));
+    });
+
+    $$(".window-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        timeWindow = Number(button.dataset.window);
+        $$(".window-button").forEach((candidate) => {
+          candidate.setAttribute("aria-pressed", String(candidate === button));
+        });
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.code !== "Space") return;
+      const tag = document.activeElement?.tagName;
+      if (["INPUT", "SELECT", "BUTTON", "TEXTAREA"].includes(tag)) return;
+      event.preventDefault();
+      togglePause();
+    });
+
+    window.addEventListener("online", () => showError(""));
+    window.addEventListener("offline", () => showError("电脑网络已断开；USB 仍可能继续工作。"));
+    window.addEventListener("resize", () => {
+      lastDraw = 0;
+    });
+
+    function recenterPose(neutral) {
+      flightPose.neutral = [...neutral];
+      flightPose.position = [0, 0, 0];
+      flightPose.velocity = [0, 0, 0];
+      renderedPose = null;
+      displayedAngles = null;
+    }
+
+    ui.centerPose.addEventListener("click", () => {
+      if (!flightPose || paused) return;
+      recenterPose(flightPose.q);
+      renderReadouts(latest);
+      drawOrientation();
+    });
+
+    $("#calibrateDirections").addEventListener("click", () => {
+      if (!flightPose || paused || directionCalibration) return;
+      directionCalibration = { mode: flightPose.mode, target: flightPose.target };
+      $("#directionGuide").hidden = false;
+      $("#dismissDirections").textContent = "取消";
+      directionStep("neutral", "把板子放在你要设为水平朝前的姿势，保持约一秒。", "把板子摆正。");
+    });
+
+    $("#dismissDirections").addEventListener("click", () => {
+      directionCalibration = null;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      $("#directionGuide").hidden = true;
+      $("#calibrateDirections").focus();
+    });
+
+    const orientationCanvas = ui.orientationCanvas;
+    let orbitDrag = null;
+    orientationCanvas.addEventListener("pointerdown", (event) => {
+      if (orbitDrag || event.button !== 0) return;
+      orbitDrag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      orientationCanvas.setPointerCapture(event.pointerId);
+      orientationCanvas.setAttribute("data-dragging", "");
+    });
+    orientationCanvas.addEventListener("pointermove", (event) => {
+      if (orbitDrag?.id !== event.pointerId) return;
+      rotateCamera(event.clientX - orbitDrag.x, event.clientY - orbitDrag.y);
+      orbitDrag.x = event.clientX;
+      orbitDrag.y = event.clientY;
+      drawOrientation();
+    });
+    orientationCanvas.addEventListener("lostpointercapture", (event) => {
+      if (orbitDrag?.id !== event.pointerId) return;
+      orbitDrag = null;
+      orientationCanvas.removeAttribute("data-dragging");
+    });
+    orientationCanvas.addEventListener("keydown", (event) => {
+      const directions = { ArrowLeft: [-18, 0], ArrowRight: [18, 0],
+        ArrowUp: [0, -18], ArrowDown: [0, 18] };
+      if (!Object.hasOwn(directions, event.key)) return;
+      event.preventDefault();
+      rotateCamera(...directions[event.key]);
+      drawOrientation();
+    });
+    $("#resetView").addEventListener("click", () => {
+      cameraView = { ...defaultView };
+      drawOrientation();
+    });
+
+    const savedMode = localStorage.getItem("imu-studio-mode");
+    setMode(["usb", "ble", "wifi"].includes(savedMode) ? savedMode : "usb");
+    setChartMode("accel");
+    if (shouldOpenService) {
+      location.replace(localServiceUrl);
+    } else if (!isStaticPreview) {
+      connectEvents();
+      setInterval(() => {
+        if (serviceOnline && selectedMode === "usb" && !ui.portSelect.value) loadOptions();
+      }, 3000);
+      requestAnimationFrame(drawFrame);
+    } else {
+      ui.serviceText.textContent = "离线预览";
+      ui.connectButton.disabled = true;
+      ui.refreshPorts.disabled = true;
+      drawChart();
+      drawOrientation();
+    }
+  </script>
+</body>
+</html>

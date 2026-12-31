@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "点语音输入时，HangNotes 使用麦克风录入待办。";
+"NSSpeechRecognitionUsageDescription" = "HangNotes 用语音识别把口述的待办转成便签。设备不支持本地识别时，音频可能由 Apple 处理。";

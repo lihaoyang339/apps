@@ -1,0 +1,14 @@
+<resources>
+    <color name="midnight">#101D38</color>
+    <style name="RailTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/midnight</item>
+        <item name="android:colorAccent">#FFDB88</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">@color/midnight</item>
+        <item name="android:navigationBarColor">@color/midnight</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="android:windowSplashScreenBackground">@color/midnight</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

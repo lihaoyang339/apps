@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="name">
+  <title id="name">HangNotes</title>
+  <defs>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#ffdc45"/><stop offset="1" stop-color="#ffc125"/></linearGradient>
+    <linearGradient id="sheet" x2="0" y2="1"><stop stop-color="#201f1b"/><stop offset="1" stop-color="#1f1f1a"/></linearGradient>
+    <clipPath id="tile"><path d="M380 100H644C739 100 785 106 831 133C857 148 876 167 891 193C918 239 924 285 924 380V644C924 739 918 785 891 831C876 857 857 876 831 891C785 918 739 924 644 924H380C285 924 239 918 193 891C167 876 148 857 133 831C106 785 100 739 100 644V380C100 285 106 239 133 193C148 167 167 148 193 133C239 106 285 100 380 100Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#ground)" d="M100 100H924V924H100Z"/>
+    <path d="M100 216Q512 530 924 216" fill="none" stroke="#1f1e19" stroke-width="53"/>
+    <g transform="translate(540.9 360) rotate(8) scale(1)">
+      <path d="M-196 0H196Q222 0 222 26V256Q222 267 204 267H94Q70 267 70 289V406Q70 417 59 417H-196Q-222 417 -222 391V26Q-222 0 -196 0Z" fill="url(#sheet)"/>
+      <path fill="#201f1b" d="M117 401V333Q117 312 137 312H205Q219 312 209 323L128 405Q117 415 117 401Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.reartools" android:versionCode="7" android:versionName="0.4.2">
+  <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.TURN_SCREEN_ON"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+  <application android:label="RearTools" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+      android:theme="@style/Surface" android:hardwareAccelerated="true" android:usesCleartextTraffic="false"
+      android:allowBackup="false" android:supportsRtl="true" android:enableOnBackInvokedCallback="false">
+    <service android:name=".LiftService" android:exported="false" android:foregroundServiceType="specialUse">
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+          android:value="User-controlled raise-to-wake for the built-in rear display. On-device motion and proximity only."/>
+    </service>
+    <service android:name=".EdgeService" android:exported="true" android:label="@string/edge_name" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/edge"/>
+    </service>
+    <service android:name=".PointerService" android:exported="true" android:label="@string/pad_name" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/pointer"/>
+    </service>
+    <activity android:name=".EntryActivity" android:exported="true" android:noHistory="true" android:theme="@style/Relay"
+        android:excludeFromRecents="true" android:taskAffinity="studio.reartools.entry">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+    </activity>
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+        android:excludeFromRecents="true" android:label="@string/prefs_title"
+        android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode"/>
+    <activity android:name=".RearActivity" android:exported="false" android:resizeableActivity="true"
+       android:excludeFromRecents="true" android:taskAffinity="studio.reartools.rear" android:launchMode="singleTask"
+       android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode">
+      <meta-data android:name="miui.rear.policy" android:value="1"/>
+    </activity>
+  </application>
+</manifest>

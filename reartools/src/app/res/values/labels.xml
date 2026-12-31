@@ -1,0 +1,11 @@
+<resources>
+  <string name="prefs_title">设置与调试</string>
+  <string name="edge_name">RearTools · 背屏左滑入口</string>
+  <string name="edge_description">仅监听窗口切换以判断小米背屏首页。在背屏右侧显示短滑条，向左滑进入工具。无需读取屏幕内容或代点。可在这里关闭。</string>
+  <string name="pad_name">RearPad · 主屏指针</string>
+  <string name="pad_description">可选。允许在你使用背屏触控板时显示主屏指针，响应轻点和双指滚动，或在刷视频模式下只发送竖向滑动。不读取屏幕内容。仅需要左滑入口时无需开启。</string>
+  <style name="Relay" parent="@android:style/Theme.Translucent.NoTitleBar">
+    <item name="android:windowDisablePreview">true</item>
+    <item name="android:windowAnimationStyle">@null</item>
+  </style>
+</resources>
