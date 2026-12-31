@@ -2,18 +2,55 @@
 
 # WordRail · 词轨
 
-背单词也能听见进步。坐着列车看风景、听轻音乐，每连对一词，手机震一下，提示音就高一阶、重一点。连对 5 个，送你一小段旋律。
+戴上耳机，坐上列车，沿途记住 960 个词。每连对一题，提示音就升高一阶、重一点。连对五题，背景音乐轻下来，送你一段奖励曲。
 
-Hear your progress as the scenery changes. Each correct answer adds a buzz and a higher, stronger note over soft music. Five in a row earn a short tune.
+Learn 960 words on a train ride. Each correct answer adds a higher, stronger note. After five in a row, the backing track dips for a short tune.
 
-[**在线练习 · Play now ↗**](https://lihaoyang339.github.io/play/wordrail/?v=51500)　 /　[**Android 5.15.0 · APK ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/wordrail-5.15.0-android.apk)　 /　[查看源码 · Source](src/)
+[**Mac 通用版 · Universal ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/wordrail-5.15.0-macos-universal.zip)　 /　[**在线练习 · Play now ↗**](https://lihaoyang339.github.io/play/wordrail/?v=51500)　 /　[**Android 5.15.0 · APK ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/wordrail-5.15.0-android.apk)　 /　[Mac 源码 · Mac source](macOS/)　 /　[共享资源与 Android 源码 · Shared assets and Android](src/)
 
-**Android 8+ 或现代浏览器 · 震动需设备与系统支持**<br>
-Android 8+ or a modern browser · haptics on supported devices
+**macOS 13+（Apple 芯片和 Intel 通用）· Android 8+ · 现代浏览器**<br>
+macOS 13+ (Apple silicon and Intel) · Android 8+ · Modern browsers
 
 点击右上角的播放键，或直接回答第一题。想先听听五连的感觉？打开播放键旁的声音设置，点 **「试听五连」**。试听不计入成绩。
 
 Press play or answer a question to start. Open the mixer beside the play button and choose **试听五连** to hear the sequence without changing your score.
+
+## Mac 版 · WordRail for Mac
+
+Mac 版解压后打开 WordRail。无需联网，词库、车站风景和音乐都在应用里。按 1–4 答题，空格翻卡，⌘J 选站，⌘0 看风景。进度保存在本机，与网页版分开。触感反馈需要支持力度触控的触控板。安装包为本地签名，未经 Apple 公证。
+
+Unzip and open WordRail on Mac. Words, scenery and music work offline. Use 1–4 to answer, Space to flip, ⌘J to pick a station and ⌘0 for the view. Progress stays on this Mac, separate from the browser. Haptics require a Force Touch trackpad. The Mac app is locally signed and has not been notarized by Apple.
+
+| 操作 · Action | 快捷键 · Shortcut |
+|---|---|
+| 测验答题 · Choose an answer | 1 / 2 / 3 / 4 |
+| 翻卡，翻开后标记已掌握 · Reveal, then mark learned | 空格 · Space |
+| 翻开后再练或记住 · Retry or mark learned after revealing | 1 / 2 |
+| 上一个或下一个词 · Previous or next word | ← / → |
+| 切换测验或词卡 · Quiz or flashcards | ⌘1 / ⌘2 |
+| 复习错词 · Toggle review | ⌘R |
+| 选站 · Station picker | ⌘J |
+| 播放或暂停音乐 · Play or pause music | ⌘P |
+| 声音与触感 · Audio and haptics | ⌘, |
+| 收起或显示题卡 · Toggle the view | ⌘0 |
+
+![WordRail for macOS · practice](screen-mac-practice.jpg)
+
+在 Mac 上按 1–4 选答案，按 ← 或 → 切换单词。右上角的「看风景」可以暂时收起题卡。
+
+Press 1–4 to answer on Mac and use the arrow keys to move between words. Hide the card with ⌘0 to enjoy the view.
+
+![WordRail for macOS · win](screen-mac-win.jpg)
+
+每答对一个词，提示音升高、加重。第五盏灯亮起时，背景音乐会轻下来，让你听清奖励曲。
+
+Each correct answer brings a higher, stronger note. On the fifth hit the music dips so you can hear the reward tune.
+
+![WordRail for macOS · route](screen-mac-route.jpg)
+
+按 ⌘J 选站。六条线路各有九座车站，缩略图下方显示已掌握的词数。
+
+Press ⌘J to choose a station. Each of the six routes has nine stops. The numbers show how many words you know at each stop.
 
 ## 手机版 · On your phone
 
@@ -80,11 +117,18 @@ Web playback starts on interaction. Browser vibration depends on support. Existi
 
 ## 从源码构建 · Build
 
-使用 JDK 17、Android SDK 35、Build Tools 35.0.0。设置 `ANDROID_HOME` 后在 `src` 运行 `bash build.sh`。默认生成临时测试签名。需要复用自己的签名时设置 `WORDRAIL_KEYSTORE` 和 `SIGN_PASS`，密钥库只保存在本地。
+**macOS**　安装 Xcode 命令行工具后，从当前目录运行 `bash macOS/build.sh`，输出到 `macOS/.build/`。Mac 应用打包使用 `src/assets/` 的词表、风景和音频。构建时会另加桌面布局、键盘操作和系统菜单。
+
+With Xcode Command Line Tools installed, run `bash macOS/build.sh` here to create a universal ZIP in `macOS/.build/`. Keep `src/assets/` next to `macOS/` for offline resources.
+
+**Android**　使用 JDK 17、Android SDK 35、Build Tools 35.0.0。设置 `ANDROID_HOME` 后在 `src` 运行 `bash build.sh`。默认生成临时测试签名。需要复用自己的签名时设置 `WORDRAIL_KEYSTORE` 和 `SIGN_PASS`，密钥库只保存在本地。
 
 Use JDK 17 with Android SDK 35 and Build Tools 35.0.0. Set `ANDROID_HOME` and run `bash build.sh` from `src`. Serve `src/assets` over HTTP to test the web edition. The APK and web edition share the same assets. Source packages exclude private study records, exam papers and voice recordings.
 
 ## SHA-256
+
+`wordrail-5.15.0-macos-universal.zip`<br>
+`4e84391f016c31b4e8ed6acca23e5461a09363bb7407c20e2f28bfaa962b03d1`
 
 `wordrail-5.15.0-android.apk`<br>
 `8de39180dfc56e6cfe33ee903117f8ef9f3b4af21245739cdb1d833ca8d69216`
