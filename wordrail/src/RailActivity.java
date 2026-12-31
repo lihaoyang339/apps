@@ -218,6 +218,8 @@ public final class RailActivity extends Activity {
             String type;
             if (path.equals("/index.html")) type = "text/html";
             else if (path.equals("/journey.js")) type = "application/javascript";
+            else if (path.equals("/icon.png")) type = "image/png";
+            else if (path.equals("/manifest.webmanifest")) type = "application/manifest+json";
             else if (path.equals("/journey.css")) type = "text/css";
             else if (path.matches("/scene[0-5]-[0-8]\\.webp")) type = "image/webp";
             else if (path.matches("/ui[0-6]\\.wav")) type = "audio/wav";

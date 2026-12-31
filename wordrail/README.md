@@ -6,7 +6,7 @@
 
 Hear your progress as the scenery changes. Each correct answer adds a buzz and a higher, stronger note over soft music. Five in a row earn a short tune.
 
-[**在线练习 · Play now ↗**](https://lihaoyang339.github.io/play/wordrail/)　 /　[**Android 5.14.0 · APK ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/wordrail-5.14.0-android.apk)　 /　[查看源码 · Source](src/)
+[**在线练习 · Play now ↗**](https://lihaoyang339.github.io/play/wordrail/?v=51500)　 /　[**Android 5.15.0 · APK ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/wordrail-5.15.0-android.apk)　 /　[查看源码 · Source](src/)
 
 **Android 8+ 或现代浏览器 · 震动需设备与系统支持**<br>
 Android 8+ or a modern browser · haptics on supported devices
@@ -14,6 +14,20 @@ Android 8+ or a modern browser · haptics on supported devices
 点击右上角的播放键，或直接回答第一题。想先听听五连的感觉？打开播放键旁的声音设置，点 **「试听五连」**。试听不计入成绩。
 
 Press play or answer a question to start. Open the mixer beside the play button and choose **试听五连** to hear the sequence without changing your score.
+
+## 手机版 · On your phone
+
+在 iPhone 或安卓手机上点「在线练习」即可打开网页版。轻点词卡看释义，左滑跳过，右滑回到上一个词。点站名可以换线路。
+
+Tap Play now on iPhone or Android. Tap a flashcard to reveal the meaning, swipe left to skip or right to go back. Tap the station name to change routes.
+
+<img src="screen-mobile.jpg" alt="手机竖屏答题 · Portrait quiz" width="40%">　<img src="screen-stations.jpg" alt="车站和学习进度 · Station picker with progress" width="40%">
+
+![横屏后，左边选站、看风景，右边轻点词卡看释义。转动手机会保留当前单词。 · Turn your phone sideways to keep the scenery on the left and tap the card on the right to reveal the meaning. Your place stays the same.](screen-landscape.jpg)
+
+横屏后，左边选站、看风景，右边轻点词卡看释义。转动手机会保留当前单词。
+
+Turn your phone sideways to keep the scenery on the left and tap the card on the right to reveal the meaning. Your place stays the same.
 
 ## 界面截图 · Screenshots
 
@@ -60,9 +74,9 @@ Soft music plays between stops. Each correct answer in a row gives a small vibra
 
 **网页**　首次互动后才会发声。网页震动依赖浏览器和硬件，iPhone 的 Safari 与 Mac 浏览器可听音乐和音效。沿用旧网页在同一浏览器保存的学习进度。
 
-**Android**　支持 Android 8 及以上，需要较新的 Android System WebView。音乐和练习均可离线运行。震动遵循系统触感设置，强度随硬件能力变化。5.14.0 使用独立包名 `app.wordrail.journey`，可与旧版并存，旧版数据不会自动导入。安装新版无需先卸载旧版。
+**Android**　支持 Android 8 及以上，需要较新的 Android System WebView。音乐和练习均可离线运行。震动遵循系统触感设置，强度随硬件能力变化。5.15.0 与 5.14.0 使用相同包名和签名，直接更新即可。5.13.1 使用另一个包名，进度不会自动迁移。
 
-Web playback starts on interaction. Browser vibration depends on support. Existing web progress is retained in the same browser. Android 8+ with a current System WebView can play offline. System settings and hardware determine haptics. This build uses its own app ID and does not overwrite or import the old APK’s local data.
+Web playback starts on interaction. Browser vibration depends on support. Existing web progress is retained in the same browser. Android 8+ with a current System WebView can play offline. System settings and hardware determine haptics. Version 5.15.0 uses the same package and signing certificate as 5.14.0 for an in-place update. Progress from 5.13.1 stays in that separate app.
 
 ## 从源码构建 · Build
 
@@ -72,7 +86,7 @@ Use JDK 17 with Android SDK 35 and Build Tools 35.0.0. Set `ANDROID_HOME` and ru
 
 ## SHA-256
 
-`wordrail-5.14.0-android.apk`<br>
-`5f6f945d6831c62d52186fb636e2e81f25f171be2eb0f151cc0c60d8056a66fe`
+`wordrail-5.15.0-android.apk`<br>
+`8de39180dfc56e6cfe33ee903117f8ef9f3b4af21245739cdb1d833ca8d69216`
 
 [词典授权 · Dictionary license](src/ECDICT-license.txt)
