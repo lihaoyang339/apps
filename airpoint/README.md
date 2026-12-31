@@ -29,6 +29,12 @@ Tune horizontal and vertical movement and cursor speed to suit your head movemen
 
 Wear compatible AirPods Pro and calibrate your forward position. The angles read zero here because no headphones were connected.
 
+![在设备状态里检查头部追踪、权限和连接情况。截图时耳机与戒指均未连接。 · The status panel shows head tracking, permissions and connections. Neither headphones nor a ring were connected for this capture.](screen-3.png)
+
+在设备状态里检查头部追踪、权限和连接情况。截图时耳机与戒指均未连接。
+
+The status panel shows head tracking, permissions and connections. Neither headphones nor a ring were connected for this capture.
+
 ## 设计思路 · Behind the design
 
 用头部动作控制光标时，视线扫过一个按钮和真的想点它，是两件不同的事。AirPoint 用 AirPods Pro 读取头部运动，正视屏幕中央完成校准后，转头负责移动，戒指手势负责确认。

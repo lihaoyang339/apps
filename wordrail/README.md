@@ -23,7 +23,13 @@ Press play or answer a question to start. Open the mixer beside the play button 
 
 At the first snowy stop, choose the meaning of the word on the left. The view changes as you progress.
 
-![在声音面板中调节音乐和环境声。点「试听五连」，就能听到连对时的升调和奖励旋律。 · Balance the music and ambient sound. The streak preview plays the rising cues and the five-answer reward.](screen-2.jpg)
+![第五题答对时，五盏灯一起亮起。每次连对都会升调，点亮第五盏时还会听见一小段旋律。 · The fifth correct answer lights the last lamp. The pitch rises on each hit and a short tune plays when all five are lit.](screen-2.jpg)
+
+第五题答对时，五盏灯一起亮起。每次连对都会升调，点亮第五盏时还会听见一小段旋律。
+
+The fifth correct answer lights the last lamp. The pitch rises on each hit and a short tune plays when all five are lit.
+
+![在声音面板中调节音乐和环境声。点「试听五连」，就能听到连对时的升调和奖励旋律。 · Balance the music and ambient sound. The streak preview plays the rising cues and the five-answer reward.](screen-3.jpg)
 
 在声音面板中调节音乐和环境声。点「试听五连」，就能听到连对时的升调和奖励旋律。
 

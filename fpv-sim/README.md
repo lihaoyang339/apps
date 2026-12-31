@@ -29,6 +29,18 @@ Approach the warehouse in first person and use the gaps between columns to plan 
 
 On a low forest pass, the speed of the trunks across the frame helps you judge your distance from obstacles.
 
+![进入「自由飞行」，选择起飞点、飞控模式、碰撞和风力。相同的路线可以换一套条件再飞一次。 · In Free Flight choose the launch point, controls, collisions and wind. Fly the same route again under different conditions.](screen-3.jpg)
+
+进入「自由飞行」，选择起飞点、飞控模式、碰撞和风力。相同的路线可以换一套条件再飞一次。
+
+In Free Flight choose the launch point, controls, collisions and wind. Fly the same route again under different conditions.
+
+![点击起飞，用 W 推油门。画面左侧保留了键盘提示，可以边飞边熟悉偏航、俯仰和横滚。 · After takeoff I used W to raise the throttle. The keyboard guide stays on the left while you learn yaw, pitch and roll.](screen-4.jpg)
+
+点击起飞，用 W 推油门。画面左侧保留了键盘提示，可以边飞边熟悉偏航、俯仰和横滚。
+
+After takeoff I used W to raise the throttle. The keyboard guide stays on the left while you learn yaw, pitch and roll.
+
 ## 设计思路 · Behind the design
 
 刚接触穿越机时，要同时顾方向、姿态和油门。我把两种飞法放进同一片场地。先用辅助模式认路，再换手动模式练过门。调完手柄参数，马上飞同一段，就能比较手感。

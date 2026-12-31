@@ -1,0 +1,412 @@
+#!/bin/bash
+#<meta charset="utf-8"><!--
+# ==============================================================
+#  __STITLE__
+#  —— 终端影院（由「字符影院」导出）
+#
+#  【双击】用浏览器播放，任何电脑都能直接看（Mac / Windows 都行）
+#  【终端】打开「终端」，输入 bash 和一个空格，把本文件拖进去，回车
+#          播放中：空格 暂停/继续，q 退出
+# ==============================================================
+set -eu
+SELF="$0"
+case "$SELF" in /*) ;; *) SELF="$(pwd)/$SELF" ;; esac
+CACHE="${TMPDIR:-/tmp/}ascii-cinema/__SHA16__"
+PERL=/usr/bin/perl
+[ -x "$PERL" ] || PERL="$(command -v perl || true)"
+[ -n "$PERL" ] || { echo "错误：找不到 perl。" >&2; exit 1; }
+if [ ! -f "$CACHE/.ready" ]; then
+    echo "首次播放：正在解包……"
+    WORK="$CACHE.tmp.$$"
+    rm -rf "$WORK"; mkdir -p "$WORK"
+    "$PERL" -MMIME::Base64 -e 'local $/; open(my $f, "<:raw", $ARGV[0]) or die "读不了文件\n"; my $s = <$f>; my $n = 0;
+        while ($s =~ m{<script type="text\/plain" data-file="([\w.]+)">(.*?)<\/script>}gs) {
+            open(my $o, ">:raw", "$ARGV[1]/$1") or die; print $o decode_base64($2); close $o; $n++; }
+        die "文件不完整，请重新获取。\n" unless $n >= 3;' "$SELF" "$WORK"
+    rm -rf "$CACHE"; mv "$WORK" "$CACHE"; : > "$CACHE/.ready"
+fi
+exec "$PERL" "$CACHE/play.pl" "$@"
+exit 0
+#-->
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ —— 终端影院</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{font-size:0;color:transparent}
+#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#e8e8ea;
+  font:14px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+#cv{display:block}
+#cv.px{image-rendering:pixelated;image-rendering:crisp-edges}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.35),rgba(0,0,0,.75));cursor:pointer;text-align:center;padding:24px}
+#ov.gone{display:none}
+#go{width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);
+  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);color:#fff;font-size:30px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 40px rgba(0,0,0,.5);cursor:pointer;padding-left:6px}
+#ov h1{margin:0;font-size:20px;font-weight:600;max-width:80vw}
+#ov p{margin:0;font-size:13px;opacity:.65}
+#bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
+  padding:7px 10px;border-radius:999px;background:rgba(30,30,34,.55);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 40px rgba(0,0,0,.45);transition:opacity .35s;max-width:calc(100vw - 24px)}
+#bar.hide{opacity:0;pointer-events:none}
+#bar button{height:32px;min-width:32px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:14px;cursor:pointer;padding:0 10px;white-space:nowrap}
+#bar button:hover{background:rgba(255,255,255,.14)}
+#bar .t{font-variant-numeric:tabular-nums;font-size:12px;opacity:.75;padding:0 6px;white-space:nowrap}
+#bar input{width:80px;accent-color:#fff}
+#tip{position:absolute;left:50%;top:18px;transform:translateX(-50%);max-width:min(640px,calc(100vw - 24px));padding:12px 14px;border-radius:16px;
+  background:rgba(30,30,34,.75);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);font-size:13px}
+#tip.gone{display:none}
+#tip input{width:100%;box-sizing:border-box;margin-top:8px;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(0,0,0,.35);color:#fff;font:12px Menlo,Consolas,monospace}
+#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px}
+@media (max-width:560px){#bar .vol,#bar .term{display:none}}
+</style></head><body>
+<div id="app">
+  <canvas id="cv"></canvas>
+  <div id="ov"><button id="go" aria-label="播放">▶</button><h1 id="ttl"></h1><p>点击播放 · 空格 暂停/继续 · F 全屏</p></div>
+  <div id="bar" class="hide">
+    <button id="pp" title="播放/暂停（空格）">❚❚</button>
+    <button id="rs" title="从头播放">⟲</button>
+    <span class="t" id="tm">0:00 / 0:00</span>
+    <span class="vol">🔈 <input id="vl" type="range" min="0" max="1" step="0.05" value="1"></span>
+    <button class="term" id="tb" title="在 Mac 终端里播放">在终端播放</button>
+    <button id="fs" title="全屏（F）">⛶</button>
+  </div>
+  <div id="tip" class="gone"></div>
+  <div id="err"></div>
+</div>
+<!--DATA-->
+<script>
+// 极简 bzip2 解压（支持多流拼接），逐块输出，常量内存
+function Bunzip(d) {
+  var p = 0, bp = 0, eos = true, bs = 0, tt = null;
+  function bits(n) {
+    var v = 0;
+    while (n > 0) {
+      if (p >= d.length) throw new Error('数据不完整');
+      var av = 8 - bp, tk = av < n ? av : n;
+      v = v * (1 << tk) + ((d[p] >> (av - tk)) & ((1 << tk) - 1));
+      n -= tk; bp += tk; if (bp === 8) { bp = 0; p++; }
+    }
+    return v;
+  }
+  function stream() {
+    if (bp) { bp = 0; p++; }
+    if (p + 4 > d.length || d[p] !== 66 || d[p + 1] !== 90 || d[p + 2] !== 104) return false;
+    var lv = d[p + 3] - 48; if (lv < 1 || lv > 9) throw new Error('不是 bzip2 数据');
+    p += 4; bs = lv * 100000; tt = new Uint32Array(bs); eos = false; return true;
+  }
+  this.next = function () {
+    for (;;) {
+      if (eos && !stream()) return null;
+      var m1 = bits(24), m2 = bits(24);
+      if (m1 === 0x177245 && m2 === 0x385090) { bits(32); eos = true; continue; }
+      if (m1 !== 0x314159 || m2 !== 0x265359) throw new Error('bzip2 数据损坏');
+      bits(32);
+      if (bits(1)) throw new Error('不支持的 bzip2 格式');
+      var orig = bits(24), i, j, t;
+      var used = bits(16), sym = [];
+      for (i = 0; i < 16; i++) if (used & (0x8000 >> i)) { var u = bits(16); for (j = 0; j < 16; j++) if (u & (0x8000 >> j)) sym.push(i * 16 + j); }
+      var nIn = sym.length, asz = nIn + 2, ng = bits(3), ns = bits(15);
+      var mtf = [], sel = new Uint8Array(ns);
+      for (i = 0; i < ng; i++) mtf.push(i);
+      for (i = 0; i < ns; i++) { j = 0; while (bits(1)) { j++; if (j >= ng) throw new Error('bzip2 数据损坏'); } var v = mtf[j]; mtf.splice(j, 1); mtf.unshift(v); sel[i] = v; }
+      var G = [];
+      for (t = 0; t < ng; t++) {
+        var c = bits(5), len = new Uint8Array(asz), mn = 32, mx = 0;
+        for (i = 0; i < asz; i++) {
+          for (;;) { if (c < 1 || c > 20) throw new Error('bzip2 数据损坏'); if (!bits(1)) break; if (bits(1)) c--; else c++; }
+          len[i] = c; if (c < mn) mn = c; if (c > mx) mx = c;
+        }
+        var perm = [], limit = [], first = [], pbase = [], code = 0;
+        for (var l = mn; l <= mx; l++) {
+          var cnt = 0; pbase[l] = perm.length; first[l] = code;
+          for (i = 0; i < asz; i++) if (len[i] === l) { perm.push(i); cnt++; }
+          limit[l] = code + cnt - 1; code = (code + cnt) * 2;
+        }
+        G.push({ mn: mn, mx: mx, perm: perm, limit: limit, first: first, pbase: pbase });
+      }
+      var yy = new Uint8Array(256); for (i = 0; i < 256; i++) yy[i] = i;
+      var cntf = new Int32Array(256), n = 0, gi = 0, gp = 0, g = null, run = 0, rb = 1, EOB = nIn + 1;
+      for (;;) {
+        if (gp === 0) { if (gi >= ns) throw new Error('bzip2 数据损坏'); gp = 50; g = G[sel[gi++]]; }
+        gp--;
+        var L = g.mn, x = bits(L);
+        while (x > g.limit[L]) { L++; if (L > g.mx) throw new Error('bzip2 数据损坏'); x = x * 2 + bits(1); }
+        var s = g.perm[g.pbase[L] + x - g.first[L]];
+        if (s <= 1) { run += (s + 1) * rb; rb *= 2; continue; }
+        if (run) {
+          var uc = sym[yy[0]]; if (n + run > bs) throw new Error('bzip2 数据损坏');
+          cntf[uc] += run; while (run--) tt[n++] = uc; run = 0; rb = 1;
+        }
+        if (s === EOB) break;
+        var k = s - 1, vv = yy[k];
+        for (; k > 0; k--) yy[k] = yy[k - 1];
+        yy[0] = vv; uc = sym[vv]; cntf[uc]++;
+        if (n >= bs) throw new Error('bzip2 数据损坏');
+        tt[n++] = uc;
+      }
+      if (orig >= n) throw new Error('bzip2 数据损坏');
+      var cf = new Int32Array(256), acc = 0;
+      for (i = 0; i < 256; i++) { cf[i] = acc; acc += cntf[i]; }
+      for (i = 0; i < n; i++) { var b = tt[i] & 0xff; tt[cf[b]] |= (i << 8); cf[b]++; }
+      var out = new Uint8Array(n + (n >> 2) + 64), o = 0, e = tt[tt[orig] >>> 8], pos = e >>> 8, last = -1, rl = 0;
+      for (i = 0; i < n; i++) {
+        var ch = e & 0xff;
+        if (rl === 4) {
+          if (o + ch > out.length) { var nb = new Uint8Array((o + ch) * 2); nb.set(out); out = nb; }
+          for (j = 0; j < ch; j++) out[o++] = last;
+          rl = 0; last = -1;
+        } else {
+          if (ch === last) rl++; else { rl = 1; last = ch; }
+          if (o >= out.length) { nb = new Uint8Array(out.length * 2); nb.set(out); out = nb; }
+          out[o++] = ch;
+        }
+        e = tt[pos]; pos = e >>> 8;
+      }
+      return out.subarray(0, o);
+    }
+  };
+}
+
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  // 去掉文件开头给终端用的那几行（浏览器会把它们当成文字）
+  Array.prototype.slice.call(document.body.childNodes).forEach(function (n) { if (n.nodeType === 3) n.remove(); });
+
+  function bytes(name) {
+    var el = document.querySelector('script[data-file="' + name + '"]');
+    if (!el) return null;
+    var b = atob(el.textContent), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    el.textContent = '';
+    return u;
+  }
+  function fail(msg) { var e = $('#err'); e.textContent = msg; e.style.display = 'flex'; $('#ov').classList.add('gone'); }
+
+  var conf = {};
+  try { new TextDecoder().decode(bytes('play.conf')).split('\n').forEach(function (l) { var m = l.match(/^(\w+)=(.*)$/); if (m) conf[m[1]] = m[2]; }); } catch (e) {}
+  var title = conf.title || document.title;
+  $('#ttl').textContent = title;
+  var still = conf.still === '1';
+  var FRAMES = bytes('frames.bz2');
+  var AUD = bytes('audio.m4a');
+  if (!FRAMES) return fail('文件不完整，请重新获取。');
+
+  // xterm 256 色
+  var PRGB = [];
+  (function () {
+    var t = [[0,0,0],[205,0,0],[0,205,0],[205,205,0],[0,0,238],[205,0,205],[0,205,205],[229,229,229],[127,127,127],[255,0,0],[0,255,0],[255,255,0],[92,92,255],[255,0,255],[0,255,255],[255,255,255]];
+    var L = [0, 95, 135, 175, 215, 255];
+    for (var i = 0; i < 256; i++) {
+      if (i < 16) PRGB.push(t[i]);
+      else if (i < 232) { var k = i - 16; PRGB.push([L[Math.floor(k / 36)], L[Math.floor(k / 6) % 6], L[k % 6]]); }
+      else { var g = 8 + 10 * (i - 232); PRGB.push([g, g, g]); }
+    }
+  })();
+  var PCSS = PRGB.map(function (c) { return 'rgb(' + c.join(',') + ')'; });
+
+  // ---------------------------------------------------------- 帧流（边解压边播放）
+  var H = null, bz, buf, off, cur;
+  function open() { bz = new Bunzip(FRAMES); buf = new Uint8Array(0); off = 0; }
+  function need(n) {
+    while (buf.length - off < n) {
+      var c = bz.next();
+      if (!c) return Promise.resolve(false);
+      var rest = buf.subarray(off), nb = new Uint8Array(rest.length + c.length);
+      nb.set(rest); nb.set(c, rest.length); buf = nb; off = 0;
+    }
+    return Promise.resolve(true);
+  }
+  function header() {
+    return need(256).then(function () {
+      var s = '', i = off;
+      while (i < buf.length && buf[i] !== 10) s += String.fromCharCode(buf[i++]);
+      off = i + 1;
+      var m = s.match(/^ACV([234]) (\d+) (\d+) (\d+) ([ACF]) (-?\d+) (-?\d+)$/);
+      if (!m) throw new Error('帧数据头部不正确');
+      var h = { v: +m[1], cols: +m[2], rows: +m[3], clk: +m[4] / 1e6, kind: m[5], fg: +m[6], bg: +m[7] };
+      h.cells = h.cols * h.rows; h.pay = h.kind === 'A' ? h.cells : 2 * h.cells; h.rec = h.pay + (h.v === 4 ? 1 : 0);
+      cur = new Uint8Array(h.pay);
+      return h;
+    });
+  }
+  function next() {
+    return need(H.rec).then(function (ok) {
+      if (!ok) return false;
+      var r = buf.subarray(off, off + H.rec); off += H.rec;
+      var p = r, i;
+      if (H.v === 4) { p = r.subarray(1); if (r[0] === 1) { cur.set(p); return true; } }
+      if (H.v === 2) { cur.set(p); return true; }
+      for (i = 0; i < p.length; i++) cur[i] ^= p[i];
+      return true;
+    });
+  }
+
+  // ---------------------------------------------------------- 画面
+  var cv = $('#cv'), ctx = cv.getContext('2d'), img = null, cw = 8, ch = 16, fs = 13, dpr = 1;
+  var FONT = 'Menlo, Monaco, Consolas, "DejaVu Sans Mono", "Courier New", monospace';
+  function layout() {
+    if (!H) return;
+    dpr = window.devicePixelRatio || 1;
+    var W = innerWidth, Hh = innerHeight;
+    var cssW = Math.min(W / H.cols, Hh / (2 * H.rows));
+    if (H.kind === 'F') {
+      cv.className = 'px'; cv.width = H.cols; cv.height = 2 * H.rows;
+      img = ctx.createImageData(H.cols, 2 * H.rows);
+      for (var i = 3; i < img.data.length; i += 4) img.data[i] = 255;
+    } else {
+      cv.className = '';
+      cw = Math.max(1, Math.floor(cssW * dpr)); ch = cw * 2;
+      cv.width = cw * H.cols; cv.height = ch * H.rows;
+      ctx.font = '100px ' + FONT;
+      var w100 = ctx.measureText('M').width || 60;
+      fs = cw * 100 / w100;
+      cssW = cw / dpr;
+    }
+    cv.style.width = cssW * H.cols + 'px';
+    cv.style.height = cssW * 2 * H.rows + 'px';
+    draw();
+  }
+  function draw() {
+    if (!H) return;
+    var C = H.cols, R = H.rows, N = H.cells, r, c, i, o;
+    if (H.kind === 'F') {
+      var d = img.data;
+      for (r = 0; r < R; r++) for (c = 0; c < C; c++) {
+        i = r * C + c;
+        var a = PRGB[cur[i]], b = PRGB[cur[N + i]], pt = ((2 * r) * C + c) * 4, pb = ((2 * r + 1) * C + c) * 4;
+        d[pt] = a[0]; d[pt + 1] = a[1]; d[pt + 2] = a[2];
+        d[pb] = b[0]; d[pb + 1] = b[1]; d[pb + 2] = b[2];
+      }
+      ctx.putImageData(img, 0, 0);
+      return;
+    }
+    ctx.fillStyle = H.bg >= 0 ? PCSS[H.bg] : '#000';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.font = fs + 'px ' + FONT; ctx.textBaseline = 'middle';
+    for (r = 0; r < R; r++) {
+      o = r * C; var y = r * ch + ch / 2;
+      if (H.kind === 'A') {
+        ctx.fillStyle = H.fg >= 0 ? PCSS[H.fg] : '#fff';
+        ctx.fillText(String.fromCharCode.apply(null, cur.subarray(o, o + C)), 0, y);
+      } else {
+        c = 0;
+        while (c < C) {
+          var f = cur[N + o + c], s = c;
+          while (c < C && cur[N + o + c] === f) c++;
+          ctx.fillStyle = PCSS[f];
+          ctx.fillText(String.fromCharCode.apply(null, cur.subarray(o + s, o + c)), s * cw, y);
+        }
+      }
+    }
+  }
+  addEventListener('resize', layout);
+
+  // ---------------------------------------------------------- 播放控制
+  var audio = null;
+  if (AUD && AUD.length) {
+    audio = new Audio(URL.createObjectURL(new Blob([AUD], { type: 'audio/mp4' })));
+    audio.preload = 'auto';
+    audio.volume = Math.max(0, Math.min(1, parseFloat(conf.volume || '1')));
+    $('#vl').value = audio.volume;
+  } else { $('#bar .vol').style.display = 'none'; }
+  var playing = false, idx = 0, acc = 0, t0 = 0, ended = false, busy = false, total = 0;
+  function clock() { return acc + (playing ? (performance.now() - t0) / 1000 : 0); }
+  var lastSync = 0;
+  function syncAudio() {   // 画面按时钟走，声音偏差超过 0.2 秒就拉回来
+    if (!audio || !playing) return;
+    var now = performance.now(); if (now - lastSync < 1000) return; lastSync = now;
+    var t = clock();
+    if (audio.duration && t < audio.duration && Math.abs(audio.currentTime - t) > 0.2) audio.currentTime = t;
+  }
+  function fmt(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function ui() { $('#pp').textContent = playing ? '❚❚' : '▶'; $('#tm').textContent = fmt(idx * H.clk) + (total ? ' / ' + fmt(total) : ''); }
+  function pump() {
+    if (busy || !playing) return;
+    syncAudio();
+    var target = Math.floor(clock() / H.clk);
+    if (idx > target) { requestAnimationFrame(pump); return; }
+    busy = true;
+    (function step() {
+      next().then(function (ok) {
+        if (!ok) { busy = false; finish(); return; }
+        idx++;
+        if (idx <= target) return step();
+        draw(); ui(); busy = false; requestAnimationFrame(pump);
+      }).catch(function (e) { busy = false; fail('播放出错：' + e.message); });
+    })();
+  }
+  function play() {
+    if (ended) return restart();
+    playing = true; t0 = performance.now();
+    if (audio) { audio.currentTime = acc; audio.play().catch(function () {}); }
+    $('#ov').classList.add('gone'); ui(); pump(); poke();
+  }
+  function pause() {
+    if (!playing) return;
+    acc += (performance.now() - t0) / 1000; playing = false;
+    if (audio) audio.pause();
+    ui(); poke();
+  }
+  function finish() { playing = false; ended = true; if (audio) audio.pause(); ui(); $('#bar').classList.remove('hide'); }
+  function restart() {
+    playing = false;
+    if (busy) { setTimeout(restart, 30); return; } ended = false; idx = 0; acc = 0;
+    if (audio) { audio.pause(); audio.currentTime = 0; }
+    open();
+    header().then(function (h) { H = h; return next(); }).then(function () { idx = 1; draw(); play(); });
+  }
+  function toggle() { if (playing) pause(); else play(); }
+  var hideT = 0;
+  function poke() {
+    $('#bar').classList.remove('hide'); clearTimeout(hideT);
+    if (playing) hideT = setTimeout(function () { $('#bar').classList.add('hide'); }, 2500);
+  }
+  function full() { if (document.fullscreenElement) document.exitFullscreen(); else (document.documentElement.requestFullscreen || function () {}).call(document.documentElement); }
+
+  $('#ov').addEventListener('click', function () { play(); });
+  $('#pp').addEventListener('click', toggle);
+  $('#rs').addEventListener('click', restart);
+  $('#fs').addEventListener('click', full);
+  $('#vl').addEventListener('input', function (e) { if (audio) audio.volume = +e.target.value; });
+  cv.addEventListener('click', function () { if (!still) toggle(); });
+  addEventListener('mousemove', poke);
+  addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+    if (e.key === ' ') { e.preventDefault(); if (!still) toggle(); }
+    else if (e.key === 'f' || e.key === 'F') full();
+    else if (e.key === 'Escape') $('#tip').classList.add('gone');
+  });
+  $('#tb').addEventListener('click', function () {
+    var p = location.protocol === 'file:' ? decodeURIComponent(location.pathname) : '';
+    var cmd = p ? "bash '" + p.replace(/'/g, "'\\''") + "'" : 'bash 本文件的路径';
+    var tip = $('#tip');
+    tip.innerHTML = '';
+    var a = document.createElement('div');
+    a.textContent = '打开「终端」，粘贴下面这行并回车（已复制）。也可以输入 bash 和一个空格，再把本文件拖进终端窗口。';
+    var inp = document.createElement('input'); inp.value = cmd; inp.readOnly = true;
+    tip.append(a, inp); tip.classList.remove('gone');
+    inp.focus(); inp.select();
+    try { (navigator.clipboard && navigator.clipboard.writeText(cmd)) || document.execCommand('copy'); } catch (e) { try { document.execCommand('copy'); } catch (_) {} }
+    setTimeout(function () { tip.classList.add('gone'); }, 9000);
+  });
+
+  open();
+  header().then(function (h) {
+    H = h; layout();
+    return next();
+  }).then(function () {
+    idx = 1; draw();
+    if (still) { $('#ov').classList.add('gone'); $('#bar').style.display = 'none'; return; }
+    total = parseFloat(conf.secs || '0') || 0;
+    if (audio && !total) audio.addEventListener('loadedmetadata', function () { total = audio.duration; ui(); });
+    ui();
+  }).catch(function (e) { fail('读取失败：' + e.message); });
+})();
+</script>
+</body></html>

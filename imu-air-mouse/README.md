@@ -23,6 +23,18 @@ Use an ESP32-C3 and MPU-6050 with compatible firmware. Start the Python 3 [IMU S
 
 Choose USB, Bluetooth or Wi-Fi in IMU Studio to see sensor data. This offline view has no live readings.
 
+![从 USB 切到 BLE，按名称选择要连接的蓝牙设备。截图停在连接前，没有填入模拟的传感器读数。 · Switch from USB to BLE to choose a device by name. This capture stops before pairing, so the sensor values remain blank.](screen-2.jpg)
+
+从 USB 切到 BLE，按名称选择要连接的蓝牙设备。截图停在连接前，没有填入模拟的传感器读数。
+
+Switch from USB to BLE to choose a device by name. This capture stops before pairing, so the sensor values remain blank.
+
+![切到 Wi-Fi 时，连接栏改为填写 ESP32 的数据地址。连上硬件后才能查看实时姿态和校准方向。 · Wi-Fi mode asks for the ESP32 data address. Live orientation and direction calibration require a connected sensor.](screen-3.jpg)
+
+切到 Wi-Fi 时，连接栏改为填写 ESP32 的数据地址。连上硬件后才能查看实时姿态和校准方向。
+
+Wi-Fi mode asks for the ESP32 data address. Live orientation and direction calibration require a connected sensor.
+
 ## 设计思路 · Behind the design
 
 每个人觉得舒服的手腕角度都不一样。先把自然放松的姿势设成中立点，再指向屏幕边角。这样，同样一块传感器就能按你的活动范围移动光标，手边没有桌面也能演示。

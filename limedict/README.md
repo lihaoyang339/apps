@@ -23,6 +23,12 @@ Grant Accessibility to read selections. Cloud mode sends the selected text to yo
 
 Select a problem and press ⌥ Z. The card explains the concept, steps and likely mistake. This is the app’s actual panel with a sample question and answer.
 
+![看完答案，直接在下方追问「如果先打折再涨价呢？」这段示例对话用同一件外套，解释了为什么顺序变了，结果却一样。 · Ask a follow-up in the same panel. In this sample conversation, reversing the discount and the price rise gives the same result because the two multipliers commute.](screen-2.jpg)
+
+看完答案，直接在下方追问「如果先打折再涨价呢？」这段示例对话用同一件外套，解释了为什么顺序变了，结果却一样。
+
+Ask a follow-up in the same panel. In this sample conversation, reversing the discount and the price rise gives the same result because the two multipliers commute.
+
 ## 为什么做青柠 · Why I built it
 
 做题卡住时，我最想知道的是「这题怎么想到要用这个知识点？」如果先切到聊天窗口、粘贴题目，再补一句「讲讲为什么」，原来的思路就断了。于是我把青柠放在后台。平时它只在菜单栏留一个图标，按下快捷键，讲解才出现。

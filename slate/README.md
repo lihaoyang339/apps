@@ -29,6 +29,12 @@ Enter the production, scene, shot and take. The slate on the left updates as you
 
 Full screen puts scene, shot and take in large type so the camera can record them at the start of the take.
 
+![第一条标为 NG，第二条标为好条。两次打板都留在记录里，板上的条次已自动走到 3。 · I marked the first take NG and the second as a keeper. Both remain in the log, and the slate has advanced to take 3.](screen-3.jpg)
+
+第一条标为 NG，第二条标为好条。两次打板都留在记录里，板上的条次已自动走到 3。
+
+I marked the first take NG and the second as a keeper. Both remain in the log, and the slate has advanced to take 3.
+
 ## 设计思路 · Behind the design
 
 收工后最怕对着一串相似的素材，从头重看哪一条能用。开拍前把场次、镜号和条次全屏给镜头看，拍完趁印象还在给这一条做标记。回到剪辑台，先看标成「好条」的那几次。

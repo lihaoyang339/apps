@@ -17,7 +17,13 @@ This page links to the original repository. To request coverage, use the organiz
 
 ## 界面截图 · Screenshots
 
-![拍摄申请从确认申请人身份开始。图中是 SMS Link 的空白入口，没有提交表单。 · The request flow starts with the organizer’s identity. This is the empty SMS Link intake screen. No request was submitted.](cover.jpg)
+![我用一场校园剧彩排做测试，把时间、地点、30 秒预告片和两段演员采访写在同一个框里。这是本地示例，没有发出申请。 · For this local example I entered a school rehearsal, its time and venue, a 30-second trailer and two cast interviews. No request was submitted.](cover.jpg)
+
+我用一场校园剧彩排做测试，把时间、地点、30 秒预告片和两段演员采访写在同一个框里。这是本地示例，没有发出申请。
+
+For this local example I entered a school rehearsal, its time and venue, a 30-second trailer and two cast interviews. No request was submitted.
+
+![拍摄申请从确认申请人身份开始。图中是 SMS Link 的空白入口，没有提交表单。 · The request flow starts with the organizer’s identity. This is the empty SMS Link intake screen. No request was submitted.](screen-2.jpg)
 
 拍摄申请从确认申请人身份开始。图中是 SMS Link 的空白入口，没有提交表单。
 

@@ -29,6 +29,12 @@ The ring action panel maps gesture counts to commands. The default configuration
 
 Check the ring status in Overview and choose music, video, presentation or shortcut mode in the sidebar.
 
+![切换到 PPT 模式后，在「戒指姿态」里查看可记录的姿势。录制动作需要连接黑鲨 Ring 2。 · After switching to presentation mode, the ring posture panel shows the poses available to record. Recording requires a connected Black Shark Ring 2.](screen-3.jpg)
+
+切换到 PPT 模式后，在「戒指姿态」里查看可记录的姿势。录制动作需要连接黑鲨 Ring 2。
+
+After switching to presentation mode, the ring posture panel shows the poses available to record. Recording requires a connected Black Shark Ring 2.
+
 ## 设计思路 · Behind the design
 
 演示时，我想站在离电脑远一点的地方，也能在说到关键句时翻页。HCI Pro 把戒指识别出的动作交给 Mac，触发翻页、媒体控制或自定义快捷键。手指负责发出信号，动作的含义由你决定。

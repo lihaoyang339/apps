@@ -17,17 +17,29 @@ Runs offline. The Windows preview includes petting, throws, toys and window perc
 
 ## 界面截图 · Screenshots
 
-![按住头部时，Byte 眯起眼睛，头顶冒出爱心。这是从 Mac 应用运行时截取的透明画面，已放大。 · Hold the cat’s head to see it close its eyes and show a heart. This enlarged frame comes from the running Mac app’s transparent layer.](cover.png)
+![我在看画面，Byte 也趴在窗口边上。把鼠标移到它脸旁边，它会跟着看。 · Byte rests on the edge of the window. Move the pointer near its face and its eyes follow.](cover.png)
 
-按住头部时，Byte 眯起眼睛，头顶冒出爱心。这是从 Mac 应用运行时截取的透明画面，已放大。
+我在看画面，Byte 也趴在窗口边上。把鼠标移到它脸旁边，它会跟着看。
 
-Hold the cat’s head to see it close its eyes and show a heart. This enlarged frame comes from the running Mac app’s transparent layer.
+Byte rests on the edge of the window. Move the pointer near its face and its eyes follow.
 
-![平时小猫就坐在桌面上。它没有固定的主窗口，可以直接在猫身上互动。 · The cat sits on the desktop. Interact with the cat itself without opening a main window.](screen-2.png)
+![在浏览器里打开项目页，Byte 就坐在工具栏边。切换标签页时也能直接逗它。 · While I browse a project, Byte sits by the toolbar. I can still play with it as I move between tabs.](screen-2.png)
 
-平时小猫就坐在桌面上。它没有固定的主窗口，可以直接在猫身上互动。
+在浏览器里打开项目页，Byte 就坐在工具栏边。切换标签页时也能直接逗它。
 
-The cat sits on the desktop. Interact with the cat itself without opening a main window.
+While I browse a project, Byte sits by the toolbar. I can still play with it as I move between tabs.
+
+![打字的时候，小猫从输入框下沿探出头来。不用切到另外一个窗口。 · As I type, the cat peeks up from the bottom of the message box. There is no separate pet window to open.](screen-3.png)
+
+打字的时候，小猫从输入框下沿探出头来。不用切到另外一个窗口。
+
+As I type, the cat peeks up from the bottom of the message box. There is no separate pet window to open.
+
+![Byte 在程序坞上方趴下来，眼睛转起了圈，头顶还冒出几颗星星。 · Byte lands just above the Dock with spinning eyes and a few stars over its head.](screen-4.png)
+
+Byte 在程序坞上方趴下来，眼睛转起了圈，头顶还冒出几颗星星。
+
+Byte lands just above the Dock with spinning eyes and a few stars over its head.
 
 ## 设计思路 · Behind the design
 

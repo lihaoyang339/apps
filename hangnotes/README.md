@@ -29,6 +29,12 @@ Hover at the top edge to see the deadline, linked file and subtasks. This is a s
 
 In dark mode the selected note opens above its checklist. Click the file name to return to the assignment.
 
+![在便签编辑器里把资料和子任务放在一起。做完一项就勾掉，回到屏幕顶边还可以直接打开关联的资料。 · Attach the material and break a note into subtasks in the editor. Check off a step, then reopen the linked material from the top of the screen.](screen-3.png)
+
+在便签编辑器里把资料和子任务放在一起。做完一项就勾掉，回到屏幕顶边还可以直接打开关联的资料。
+
+Attach the material and break a note into subtasks in the editor. Check off a step, then reopen the linked material from the top of the screen.
+
 ## 设计思路 · Behind the design
 
 我常看到有人把便签贴在显示器下沿。它有个很难被待办软件替代的优点，抬眼就能看见。可笔记本一合盖，贴在下面的纸条就成了麻烦。于是我把它们搬到屏幕上沿，夹在一根晾衣绳上。

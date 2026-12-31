@@ -17,11 +17,23 @@ Requires WebGL in a desktop browser. A keyboard is enough to drive. A physical r
 
 ## 界面截图 · Screenshots
 
-![从侧栏选择练习模式。红蓝两区、机器人和得分目标都能在同一视野里看清。 · Choose a practice mode in the sidebar. The same view shows the robot, scoring targets and both sides of the field.](cover.jpg)
+![开始比赛，用键盘把红方机器人开进场内。顶部计时器正在走，底部手柄图显示操控状态。 · I started the match and drove the red robot onto the field using the keyboard. The clock runs above the field and the controls appear below.](cover.jpg)
+
+开始比赛，用键盘把红方机器人开进场内。顶部计时器正在走，底部手柄图显示操控状态。
+
+I started the match and drove the red robot onto the field using the keyboard. The clock runs above the field and the controls appear below.
+
+![从侧栏选择练习模式。红蓝两区、机器人和得分目标都能在同一视野里看清。 · Choose a practice mode in the sidebar. The same view shows the robot, scoring targets and both sides of the field.](screen-2.jpg)
 
 从侧栏选择练习模式。红蓝两区、机器人和得分目标都能在同一视野里看清。
 
 Choose a practice mode in the sidebar. The same view shows the robot, scoring targets and both sides of the field.
+
+![选单人模式，设置机器人、起点和阵营。右边的缩略图能帮你对照起跑方向。 · Choose solo play, configure the robot and pick a starting point and alliance. The field diagram shows which way the robot will face.](screen-3.jpg)
+
+选单人模式，设置机器人、起点和阵营。右边的缩略图能帮你对照起跑方向。
+
+Choose solo play, configure the robot and pick a starting point and alliance. The field diagram shows which way the robot will face.
 
 ## 设计思路 · Behind the design
 
