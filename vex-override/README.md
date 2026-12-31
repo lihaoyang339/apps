@@ -15,9 +15,13 @@ Desktop Chrome or Edge · keyboard, optional gamepad
 
 Requires WebGL in a desktop browser. A keyboard is enough to drive. A physical robot is unnecessary and a gamepad is optional.
 
-![VEX Override · Practice field · 训练场实拍](cover.jpg)
+## 界面截图 · Screenshots
 
-*Practice field · 训练场实拍*
+![从侧栏选择练习模式。红蓝两区、机器人和得分目标都能在同一视野里看清。 · Choose a practice mode in the sidebar. The same view shows the robot, scoring targets and both sides of the field.](cover.jpg)
+
+从侧栏选择练习模式。红蓝两区、机器人和得分目标都能在同一视野里看清。
+
+Choose a practice mode in the sidebar. The same view shows the robot, scoring targets and both sides of the field.
 
 ## 设计思路 · Behind the design
 

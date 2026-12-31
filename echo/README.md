@@ -1,26 +1,46 @@
 [← 应用目录 · All apps](https://github.com/lihaoyang339/apps)　 /　[Jack Li ↗](https://lihaoyang339.github.io/#apps)
 
-# Resident Evil Echo
+# Resident Evil Echo v2
 
-弹药只剩一点，敌人已经逼近。现在开枪，还是等它再近一步，用刀弹反？这个俯视角原型把压力放在出手的那一刻。
+子弹和草药只能再带一样，你会选哪个？Echo v2 的剧情模式从 10 格背包起步。切到挑战模式，目标变成在敌人包围下尽可能活得久一点。
 
-Low on ammunition and running out of space. Fire now or wait for a knife parry? This top-down prototype puts the pressure on that split second.
+One slot left. Do you take ammunition or a healing herb? Echo v2 starts you with ten inventory slots in story mode. In challenge mode the goal is to stay alive as the crowd closes in.
 
-**设计展示 · Case study only**
+**Web · v2 · 20261202h · 仅展示实机截图与设计记录**<br>
+Web · v2 · 20261202h · Screenshots and design notes only
 
-**浏览器即可查看设计记录 · 不提供游戏包**<br>
-Design notes in the browser · no playable download
+这是一款非官方同人游戏。以下截图来自 2026 年 12 月 2 日的浏览器版。公开页不分发游戏本体、音轨或原作素材。
 
-非官方同人原型，公开页只展示设计过程。浏览器即可查看，无需安装，不提供可运行游戏或原作素材。
+This unofficial fan game is shown through captures from the December 2, 2026 browser build. The game, its soundtrack and original franchise assets are excluded from this release.
 
-An unofficial fan study. Only the design process is shown. View it in a browser. No game build or original franchise assets are distributed.
+## 界面截图 · Screenshots
 
-![Resident Evil Echo · Level study · 关卡示意](cover.jpg)
+![挑战模式开局的背包。选中武器后可查看说明和占格情况，决定把哪些物资带在身上。 · The inventory at the start of a challenge. Select a weapon to see its details and footprint before deciding what to carry.](cover.jpg)
 
-*Level study · 关卡示意*
+挑战模式开局的背包。选中武器后可查看说明和占格情况，决定把哪些物资带在身上。
 
-## 设计思路 · Behind the design
+The inventory at the start of a challenge. Select a weapon to see its details and footprint before deciding what to carry.
 
-在狭窄的房间里，能后退的距离决定了你还有多久做决定。我用俯视视角观察敌人的距离、攻击前的动作和战术刀弹反的时机，试着让玩家看得懂危险，也要承担等待的风险。
+![视野跟着手电移动，顶部记录击杀进度。挑战模式每 30 秒自动保存一次，独立于剧情存档。 · The flashlight guides your view and the top counter tracks kills. Challenge progress is saved every 30 seconds, separately from story saves.](screen-2.jpg)
 
-In a narrow room, the space behind you determines how much time you have. I studied how enemy telegraphs and the timing of a knife parry make the danger readable while keeping the wait risky.
+视野跟着手电移动，顶部记录击杀进度。挑战模式每 30 秒自动保存一次，独立于剧情存档。
+
+The flashlight guides your view and the top counter tracks kills. Challenge progress is saved every 30 seconds, separately from story saves.
+
+![剧情模式提供五个存档格。这是未写入进度时的读档界面。 · Story mode has five save slots. This is the load screen before any progress has been saved.](screen-3.jpg)
+
+剧情模式提供五个存档格。这是未写入进度时的读档界面。
+
+Story mode has five save slots. This is the load screen before any progress has been saved.
+
+## 两种截然不同的压力 · Two kinds of pressure
+
+剧情模式里，捡到腰包后可以从 10 格扩到 12 格。面对近身的敌人，开枪能立刻解围，等到最后一刻用刀弹反则能省下一发子弹。每次选择，都会改变你进入下一个房间时手里的资源。
+
+In story mode, finding the waist pouch expands the inventory from ten slots to twelve. Firing buys room immediately. Waiting to parry saves a round. That decision changes what you have left when you enter the next room.
+
+挑战模式会保留击杀进度和首领状态。即使中途退出，重新进入挑战也能接着上次的战斗，不会占用五个剧情存档格。
+
+Challenge mode remembers the kill count and boss state. Resume a fight later without using any of the five story slots.
+
+[版本与文件校验记录 · Build and file hashes](build.json)

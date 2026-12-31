@@ -1,0 +1,21 @@
+{
+  "version": "v2",
+  "build": "20261202h",
+  "platform": "Web",
+  "sha256": {
+    "index.html": "a880f0ef533ae3eda8f66003deea3bcc5dbb105e3caeaad9d96a9b1d0745b51b",
+    "css/game.css": "6419c5c6fbc2a7ca92903b621730ce3880ee00619163e8dd1d8171c2cf15a74f",
+    "css/echo-ui.css": "676d408a5f8c0799871752f3123b91a6ba1d600519f3a41eb60bbfc1965548dd",
+    "js/audio-data.js": "e69607e14ba38fbd0eaf7dbe0430d5712dca190a02fed2524c11e1b48251c7d0",
+    "js/game-core.js": "8a8f002179445bfcf0f18933fdf1844dbfb088866013289052f8867872c24c3f",
+    "js/loot.js": "7f9bd0f248d9c6795f891325cb353af932171b0e1a842f67c1bcd8701e618d8a",
+    "js/echo-ui.js": "654203b310f0c9f6cc28bd39170edf0c8073a9b20a414f1ec1178e881e898c5e",
+    "js/testmode.js": "b1fb6d6f9cc7df568d70be1440086946e1ab3306b87a1b494870102ff67045ff",
+    "js/photos.js": "923b534c0bd26791d68d06516dd49ac039f36111afb26c29550d8f3be68da21a",
+    "photos/photo_01_soldier_family.webp": "9b4381384913620775fe7a34003fd17fb10699fe60db0d32df70e996ba6c40f3",
+    "photos/photo_02_ella_birthday.webp": "a3a2a35fe10f609c7aa233309c061cd4bfaca99015157d4a513ef2b397c8f030",
+    "photos/photo_03_seaside_family.webp": "a223813ce78fa11e41f39207ae53b91a6476a4da665ee6d28898fdfe25d740a1",
+    "photos/photo_04_mother_daughter.webp": "2e659040846f4504846804fa768d6e2e3b7ff8490c11f01fc26b617cfc9173be",
+    "photos/photo_05_kaitlin_id.webp": "54048d44b9183d0220b9914f8969323176a052a38fca4369bcea095498202bf6"
+  }
+}

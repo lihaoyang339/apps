@@ -15,9 +15,13 @@ Browser · source repository. Submissions require a deployed form.
 
 This page links to the original repository. To request coverage, use the organizer’s live form. No requests are collected or displayed here.
 
-![SMS Link · Interface study · 界面示意](cover.jpg)
+## 界面截图 · Screenshots
 
-*Interface study · 界面示意*
+![拍摄申请从确认申请人身份开始。图中是 SMS Link 的空白入口，没有提交表单。 · The request flow starts with the organizer’s identity. This is the empty SMS Link intake screen. No request was submitted.](cover.jpg)
+
+拍摄申请从确认申请人身份开始。图中是 SMS Link 的空白入口，没有提交表单。
+
+The request flow starts with the organizer’s identity. This is the empty SMS Link intake screen. No request was submitted.
 
 ## 设计思路 · Behind the design
 

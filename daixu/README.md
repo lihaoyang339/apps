@@ -15,9 +15,19 @@ Android 15+ · usage access and overlays. Some effects need Shizuku.
 
 Enable usage access and display over other apps. Some display and sound effects require Shizuku. Sleep data is optional.
 
-![待续 · Daixu · Skin library · 主题选择界面](cover.jpg)
+## 界面截图 · Screenshots
 
-*Skin library · 主题选择界面*
+![首页圆环显示观看时间，下方可以调整需要管理的应用和提醒。截图来自 Android 0.14.6 测试界面。 · The timer shows viewing time. Use the controls below to choose apps and reminders. Captured in the Android 0.14.6 test build.](cover.png)
+
+首页圆环显示观看时间，下方可以调整需要管理的应用和提醒。截图来自 Android 0.14.6 测试界面。
+
+The timer shows viewing time. Use the controls below to choose apps and reminders. Captured in the Android 0.14.6 test build.
+
+![在时间条皮肤库里比较不同主题，选择一眼就能认出的进度提示。 · Compare progress bar themes in the skin library and choose one that is easy to spot.](screen-2.png)
+
+在时间条皮肤库里比较不同主题，选择一眼就能认出的进度提示。
+
+Compare progress bar themes in the skin library and choose one that is easy to spot.
 
 ## 设计思路 · Behind the design
 

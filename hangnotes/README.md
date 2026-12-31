@@ -6,7 +6,7 @@
 
 The easiest thing to forget is to open your to-do list. I moved the sticky notes from my monitor to the top of my laptop screen. Hover to see subtasks. On Mac, jump to files or links in one click.
 
-[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-arm64.zip)　 /　[**Windows x64 预览版 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-0.1.0-windows-x64.zip)　 /　[源码 · Source](src/)
+[**Mac 通用版 · Universal ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-universal.zip)　 /　[**Windows x64 预览版 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-0.1.0-windows-x64.zip)　 /　[源码 · Source](src/)
 
 **macOS 14+（Intel 或 Apple 芯片）或 Windows 10/11 x64 预览版**<br>
 macOS 14+ (Intel or Apple silicon) or Windows 10/11 x64 preview
@@ -15,9 +15,19 @@ macOS 14+ (Intel or Apple silicon) or Windows 10/11 x64 preview
 
 Both versions support top-edge notes, countdowns and subtasks. One-click attachments, links and voice input are Mac features. Keep the Windows preview running for reminders. It does not import Mac backups.
 
-![HANG Notes · Interface study · 界面示意](cover.jpg)
+## 界面截图 · Screenshots
 
-*Interface study · 界面示意*
+![鼠标移到屏幕上沿，便签下方就会展开截止时间、文件入口和子任务。图中是 1.20.2 的示例待办。 · Hover at the top edge to see the deadline, linked file and subtasks. This is a sample task in version 1.20.2.](cover.png)
+
+鼠标移到屏幕上沿，便签下方就会展开截止时间、文件入口和子任务。图中是 1.20.2 的示例待办。
+
+Hover at the top edge to see the deadline, linked file and subtasks. This is a sample task in version 1.20.2.
+
+![深色模式下，当前便签和它的子任务一起展开。点文件名就能回到作业。 · In dark mode the selected note opens above its checklist. Click the file name to return to the assignment.](screen-2.png)
+
+深色模式下，当前便签和它的子任务一起展开。点文件名就能回到作业。
+
+In dark mode the selected note opens above its checklist. Click the file name to return to the assignment.
 
 ## 设计思路 · Behind the design
 
@@ -45,19 +55,14 @@ Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要
 
 The Mac build is locally signed and has not been notarized by Apple.
 
-### 选择 Mac 版本 · Choose a Mac build
+同一份下载适用于 Intel 和 Apple 芯片 Mac。已检查两种架构与本地签名，尚未在 Intel 真机上测试。
 
-打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
-
-Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+One download runs on Intel and Apple silicon Macs. Both architectures and local signatures were checked. Testing on Intel hardware is pending.
 
 ## SHA-256
 
-`hangnotes-1.20.2-macos-x86_64.zip`<br>
-`4817e098c5494893e7d715ecac9c7ab8373127ea10e47376d518974c036035bc`
-
-`hangnotes-1.20.2-macos-arm64.zip`<br>
-`b859f140c0ae209dc197cfd19271690fc0399af66a85d257f151f52ca4ddce0b`
+`hangnotes-1.20.2-macos-universal.zip`<br>
+`f264eda3f3119a4abe5d48eaa660d77409fe6fd965a4efd62c17d5b0b302cfee`
 
 `hangnotes-0.1.0-windows-x64.zip`<br>
 `1cf135037448b3f9425f8b02a8711384e14aa56f78f2f9ac49a0beb7e172b66a`

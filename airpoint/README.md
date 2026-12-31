@@ -6,7 +6,7 @@
 
 Turn your head to aim. A ring gesture confirms the click when you are ready, so passing over another button is less likely to trigger it.
 
-[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/airpoint-1.0-preview-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/airpoint-1.0-preview-macos-arm64.zip)　 /　[源码 · Source](src/)
+[**Mac 通用版 · Universal ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/airpoint-1.0-preview-macos-universal.zip)　 /　[源码 · Source](src/)
 
 **Intel 或 Apple 芯片 Mac，macOS 14+ · AirPods Pro，手势确认另需黑鲨 Ring 2 和 HCI Pro**<br>
 Intel or Apple silicon, macOS 14+ · AirPods Pro. Ring clicks need Black Shark Ring 2 and HCI Pro.
@@ -15,9 +15,19 @@ Intel or Apple silicon, macOS 14+ · AirPods Pro. Ring clicks need Black Shark R
 
 Wear AirPods Pro with head tracking and grant Motion and Accessibility permissions. For gestures, connect a Black Shark Ring 2 through [HCI Pro](../hci-pro/) first. The app calls this bridge BS Ring. Without a ring, turn on dwell confirmation manually.
 
-![AirPoint · Interface study · 界面示意](cover.jpg)
+## 界面截图 · Screenshots
 
-*Interface study · 界面示意*
+![在「灵敏度」里分别调整水平、垂直移动和光标速度，找到舒服的转头幅度。截图采用默认设置。 · Tune horizontal and vertical movement and cursor speed to suit your head movements. The default settings are shown.](cover.png)
+
+在「灵敏度」里分别调整水平、垂直移动和光标速度，找到舒服的转头幅度。截图采用默认设置。
+
+Tune horizontal and vertical movement and cursor speed to suit your head movements. The default settings are shown.
+
+![先戴好支持头部追踪的 AirPods Pro，再校准正前方。截图时没有连接耳机，角度读数为零。 · Wear compatible AirPods Pro and calibrate your forward position. The angles read zero here because no headphones were connected.](screen-2.png)
+
+先戴好支持头部追踪的 AirPods Pro，再校准正前方。截图时没有连接耳机，角度读数为零。
+
+Wear compatible AirPods Pro and calibrate your forward position. The angles read zero here because no headphones were connected.
 
 ## 设计思路 · Behind the design
 
@@ -37,16 +47,11 @@ Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要
 
 The Mac build is locally signed and has not been notarized by Apple.
 
-### 选择 Mac 版本 · Choose a Mac build
+同一份下载适用于 Intel 和 Apple 芯片 Mac。已检查两种架构与本地签名，尚未在 Intel 真机上测试。
 
-打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
-
-Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+One download runs on Intel and Apple silicon Macs. Both architectures and local signatures were checked. Testing on Intel hardware is pending.
 
 ## SHA-256
 
-`airpoint-1.0-preview-macos-x86_64.zip`<br>
-`eb3bae283a1e685db795bdf894ddbe4bd56a9fe7219eb4b200b4d4d634c41f0a`
-
-`airpoint-1.0-preview-macos-arm64.zip`<br>
-`4cbc2a09b143cef56d7a18b47bd80d736e8b66bbde778c445354767a5244451c`
+`airpoint-1.0-preview-macos-universal.zip`<br>
+`7ed5bc58f83f537b8500147936b3739fbd30f2e9c0c1fe44fefd4b202042c51c`

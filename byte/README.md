@@ -6,7 +6,7 @@
 
 Tap a paw for a high five. Hold its head and watch its eyes close. Send Byte up to the edge of a document window and it rides along as you move it.
 
-[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-macos-arm64.zip)　 /　[**Windows x64 预览版 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-windows-x64.exe)　 /　[源码 · Source](src/)
+[**Mac 通用版 · Universal ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-macos-universal.zip)　 /　[**Windows x64 预览版 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-windows-x64.exe)　 /　[源码 · Source](src/)
 
 **macOS 14+（Intel 或 Apple 芯片）或 Windows 10/11 x64 预览版**<br>
 macOS 14+ (Intel or Apple silicon) or Windows 10/11 x64 preview
@@ -15,9 +15,19 @@ macOS 14+ (Intel or Apple silicon) or Windows 10/11 x64 preview
 
 Runs offline. The Windows preview includes petting, throws, toys and window perches on the primary display. Desktop folder interactions are Mac-only. Leave space above a non-maximized window before asking Byte to jump.
 
-![Byte · Animation sheet · 角色动作稿](cover.jpg)
+## 界面截图 · Screenshots
 
-*Animation sheet · 角色动作稿*
+![按住头部时，Byte 眯起眼睛，头顶冒出爱心。这是从 Mac 应用运行时截取的透明画面，已放大。 · Hold the cat’s head to see it close its eyes and show a heart. This enlarged frame comes from the running Mac app’s transparent layer.](cover.png)
+
+按住头部时，Byte 眯起眼睛，头顶冒出爱心。这是从 Mac 应用运行时截取的透明画面，已放大。
+
+Hold the cat’s head to see it close its eyes and show a heart. This enlarged frame comes from the running Mac app’s transparent layer.
+
+![平时小猫就坐在桌面上。它没有固定的主窗口，可以直接在猫身上互动。 · The cat sits on the desktop. Interact with the cat itself without opening a main window.](screen-2.png)
+
+平时小猫就坐在桌面上。它没有固定的主窗口，可以直接在猫身上互动。
+
+The cat sits on the desktop. Interact with the cat itself without opening a main window.
 
 ## 设计思路 · Behind the design
 
@@ -43,19 +53,14 @@ Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要
 
 The Mac build is locally signed and has not been notarized by Apple.
 
-### 选择 Mac 版本 · Choose a Mac build
+同一份下载适用于 Intel 和 Apple 芯片 Mac。已检查两种架构与本地签名，尚未在 Intel 真机上测试。
 
-打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
-
-Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+One download runs on Intel and Apple silicon Macs. Both architectures and local signatures were checked. Testing on Intel hardware is pending.
 
 ## SHA-256
 
-`byte-2.0.8-macos-x86_64.zip`<br>
-`50149be4709a570072e64de157dc467bfc538f8571ffea49a859ceb11e4b1d72`
-
-`byte-2.0.8-macos-arm64.zip`<br>
-`2ac1928cadfea9fb721217bcc8d720e2b48375e5f6499e6e1d3e7cd75b0ee71c`
+`byte-2.0.8-macos-universal.zip`<br>
+`28e3b7aa222e2ea5a1ce3f27a5140b17999580e2127f61f2163c72e763a6bc23`
 
 `byte-2.0.8-windows-x64.exe`<br>
 `e2a68dbccfef386961abae186ea4c7d5538f17c173616a13856a0edb2d314654`

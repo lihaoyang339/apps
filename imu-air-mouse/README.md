@@ -6,7 +6,7 @@
 
 Teach the sensor your resting wrist angle, then calibrate the screen corners. A small tilt moves the pointer without a desk.
 
-[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/imu-air-mouse-preview-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/imu-air-mouse-preview-macos-arm64.zip)　 /　[源码 · Source](src/)
+[**Mac 通用版 · Universal ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/imu-air-mouse-preview-macos-universal.zip)　 /　[源码 · Source](src/)
 
 **Intel 或 Apple 芯片 Mac，macOS 13+ · ESP32-C3、MPU-6050 和 IMU Studio**<br>
 Intel or Apple silicon, macOS 13+ · ESP32-C3, MPU-6050 and IMU Studio
@@ -15,9 +15,13 @@ Intel or Apple silicon, macOS 13+ · ESP32-C3, MPU-6050 and IMU Studio
 
 Use an ESP32-C3 and MPU-6050 with compatible firmware. Start the Python 3 [IMU Studio](src/studio/) bridge before connecting the device. Grant Accessibility for pointer control. The Mac app relies on the bridge for sensor data.
 
-![IMU Air Mouse · IMU Studio · 传感器界面](cover.jpg)
+## 界面截图 · Screenshots
 
-*IMU Studio · 传感器界面*
+![在 IMU Studio 选择 USB、蓝牙或 Wi-Fi，再查看传感器数据。截图为离线状态，曲线区还没有读数。 · Choose USB, Bluetooth or Wi-Fi in IMU Studio to see sensor data. This offline view has no live readings.](cover.jpg)
+
+在 IMU Studio 选择 USB、蓝牙或 Wi-Fi，再查看传感器数据。截图为离线状态，曲线区还没有读数。
+
+Choose USB, Bluetooth or Wi-Fi in IMU Studio to see sensor data. This offline view has no live readings.
 
 ## 设计思路 · Behind the design
 
@@ -33,16 +37,11 @@ Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要
 
 The Mac build is locally signed and has not been notarized by Apple.
 
-### 选择 Mac 版本 · Choose a Mac build
+同一份下载适用于 Intel 和 Apple 芯片 Mac。已检查两种架构与本地签名，尚未在 Intel 真机上测试。
 
-打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
-
-Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+One download runs on Intel and Apple silicon Macs. Both architectures and local signatures were checked. Testing on Intel hardware is pending.
 
 ## SHA-256
 
-`imu-air-mouse-preview-macos-x86_64.zip`<br>
-`5b3cccad460b61c2953530ee261204feed201c95e18938ff26653858f13eedb1`
-
-`imu-air-mouse-preview-macos-arm64.zip`<br>
-`8b7c5b2621391e671e115ac600490fd00bab6515a5f974102a851cbca2aa9fbc`
+`imu-air-mouse-preview-macos-universal.zip`<br>
+`e586e065bf9126a0568841448a00a6660ecf6f397b806c805a429996af399c29`

@@ -8,8 +8,7 @@ HangNotes keeps tasks on a desktop clothesline. Pause at the top edge to see you
 
 | 平台 / Platform | 版本 / Version | 安装 / Installation |
 | --- | --- | --- |
-| macOS 14+ · Intel | 1.20.2 | [Intel Mac ZIP ↓](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-x86_64.zip) 解压后将应用拖入「应用程序」。 |
-| macOS 14+ · Apple Silicon | 1.20.2 | [下载 ZIP](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-arm64.zip)，解压后将应用拖入「应用程序」。应用使用临时签名，尚未经过 Apple 公证。 |
+| macOS 14+ · Intel & Apple silicon | 1.20.2 | [Mac 通用版 ZIP ↓](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-universal.zip) 解压后将应用拖入「应用程序」。应用使用本地签名，尚未经过 Apple 公证。 |
 | Windows 10/11 · x64 | 0.1.0 预览 / Preview | [完整解压 ZIP 后打开 HangNotes.exe](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-0.1.0-windows-x64.zip)。Extract the whole archive, then launch HangNotes.exe. |
 
 首次启动可切换简体中文或 English。指南里的示例可以试挂、完成和重来，不会写入你的便签。

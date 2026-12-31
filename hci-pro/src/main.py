@@ -2,6 +2,13 @@
 import sys
 from pathlib import Path
 
+if sys.argv[1:] == ["--smoke-test"]:
+    import platform
+    import app, objc, webview, CoreBluetooth, CoreMotion, Quartz, hid, CoreFoundation
+    assert (app.ROOT / "ui/index.html").is_file()
+    print("HCI Pro", platform.machine(), "OK")
+    raise SystemExit(0)
+
 if getattr(sys, "frozen", False):
     # A packaged app has no terminal; keep the same log the source build writes next to main.py.
     log_dir = Path.home() / "Library" / "Logs" / "HCI Pro"

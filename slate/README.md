@@ -15,9 +15,19 @@ Phone, tablet or desktop browser · local browser storage
 
 Enable local storage and return in the same browser on the same device. Clearing site data removes saved takes.
 
-![SLATE · Web app · 网页实拍](cover.jpg)
+## 界面截图 · Screenshots
 
-*Web app · 网页实拍*
+![开拍前填好片名、场次、镜号和条次，左边的场记板会同步更新。 · Enter the production, scene, shot and take. The slate on the left updates as you type.](cover.jpg)
+
+开拍前填好片名、场次、镜号和条次，左边的场记板会同步更新。
+
+Enter the production, scene, shot and take. The slate on the left updates as you type.
+
+![进入全屏模式后，场次、镜号和条次占据画面中心，摄影机能直接拍下这一条的信息。 · Full screen puts scene, shot and take in large type so the camera can record them at the start of the take.](screen-2.jpg)
+
+进入全屏模式后，场次、镜号和条次占据画面中心，摄影机能直接拍下这一条的信息。
+
+Full screen puts scene, shot and take in large type so the camera can record them at the start of the take.
 
 ## 设计思路 · Behind the design
 

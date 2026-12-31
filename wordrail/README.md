@@ -15,7 +15,19 @@ Android 8+ or a modern browser · haptics on supported devices
 
 Press play or answer a question to start. Open the mixer beside the play button and choose **试听五连** to hear the sequence without changing your score.
 
-![WordRail · 词轨](cover.jpg)
+## 界面截图 · Screenshots
+
+![列车停在初雪站。选出左侧单词的含义，沿途的风景会随练习进度改变。 · At the first snowy stop, choose the meaning of the word on the left. The view changes as you progress.](cover.jpg)
+
+列车停在初雪站。选出左侧单词的含义，沿途的风景会随练习进度改变。
+
+At the first snowy stop, choose the meaning of the word on the left. The view changes as you progress.
+
+![在声音面板中调节音乐和环境声。点「试听五连」，就能听到连对时的升调和奖励旋律。 · Balance the music and ambient sound. The streak preview plays the rising cues and the five-answer reward.](screen-2.jpg)
+
+在声音面板中调节音乐和环境声。点「试听五连」，就能听到连对时的升调和奖励旋律。
+
+Balance the music and ambient sound. The streak preview plays the rising cues and the five-answer reward.
 
 ## 在车上练一组 · Take a ride
 

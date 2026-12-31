@@ -15,9 +15,19 @@ Desktop browser with WebGL and a local web server · keyboard or gamepad
 
 Serve the extracted files over local HTTP. The example below uses Python 3. Fly with the keyboard or a browser-compatible gamepad. No drone required.
 
-![FPV Sim · Flight test · 飞行画面](cover.jpg)
+## 界面截图 · Screenshots
 
-*Flight test · 飞行画面*
+![从第一人称视角接近厂房，观察立柱间距，提前选择穿过钢架的路线。图为模拟器试飞画面。 · Approach the warehouse in first person and use the gaps between columns to plan a line through the frame. Captured during a simulator test flight.](cover.jpg)
+
+从第一人称视角接近厂房，观察立柱间距，提前选择穿过钢架的路线。图为模拟器试飞画面。
+
+Approach the warehouse in first person and use the gaps between columns to plan a line through the frame. Captured during a simulator test flight.
+
+![贴近地面穿过树林时，用树干在画面中的移动速度判断离障碍还有多远。 · On a low forest pass, the speed of the trunks across the frame helps you judge your distance from obstacles.](screen-2.jpg)
+
+贴近地面穿过树林时，用树干在画面中的移动速度判断离障碍还有多远。
+
+On a low forest pass, the speed of the trunks across the frame helps you judge your distance from obstacles.
 
 ## 设计思路 · Behind the design
 

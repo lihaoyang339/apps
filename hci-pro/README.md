@@ -6,7 +6,7 @@
 
 Stay in the middle of a gesture as you advance a slide. Map that same movement to skip a track when you are listening to music.
 
-[**Intel Mac ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hci-pro-2.8.1-macos-x86_64.zip)　 /　[**Apple 芯片 · M 系列 ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hci-pro-2.8.1-macos-arm64.zip)　 /　[源码 · Source](src/)
+[**Mac 通用版 · Universal ↓**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hci-pro-2.8.1-macos-universal.zip)　 /　[源码 · Source](src/)
 
 **Intel 或 Apple 芯片 Mac，macOS 14+ · 黑鲨 Ring 2 或自制感应手表**<br>
 Intel or Apple silicon, macOS 14+ · Black Shark Ring 2 or a custom motion watch
@@ -15,9 +15,19 @@ Intel or Apple silicon, macOS 14+ · Black Shark Ring 2 or a custom motion watch
 
 Ring mode requires a Black Shark Ring 2. Alternatively, use an ESP32-C3 and MPU-6050 watch with compatible BLE firmware. Grant Bluetooth access and Accessibility for keyboard actions. The download contains the Mac app only.
 
-![HCI Pro · Ring control · 手势控制](cover.jpg)
+## 界面截图 · Screenshots
 
-*Ring control · 手势控制*
+![在「戒指动作」里给不同次数的手势分配操作。截图使用默认配置，黑鲨 Ring 2 未连接。 · The ring action panel maps gesture counts to commands. The default configuration is shown with the Black Shark Ring 2 disconnected.](cover.jpg)
+
+在「戒指动作」里给不同次数的手势分配操作。截图使用默认配置，黑鲨 Ring 2 未连接。
+
+The ring action panel maps gesture counts to commands. The default configuration is shown with the Black Shark Ring 2 disconnected.
+
+![连接前可以从概览检查戒指状态，再从侧栏切换音乐、视频、演示或快捷键模式。 · Check the ring status in Overview and choose music, video, presentation or shortcut mode in the sidebar.](screen-2.jpg)
+
+连接前可以从概览检查戒指状态，再从侧栏切换音乐、视频、演示或快捷键模式。
+
+Check the ring status in Overview and choose music, video, presentation or shortcut mode in the sidebar.
 
 ## 设计思路 · Behind the design
 
@@ -29,22 +39,17 @@ I wanted to advance a slide right as I reached a point, even across the room fro
 
 ## 使用说明 · Getting started
 
-可选的合盖功能涉及电源设置。公开包不含个人传感器记录或固件。在 Python 3.13 虚拟环境中安装 `requirements.txt` 和 `pyinstaller`，Intel 版必须使用 x86_64 Python 和兼容的依赖。然后在 `src` 执行 `pyinstaller "HCI Pro.spec"`。
+可选的合盖功能涉及电源设置。公开包不含个人传感器记录或固件。在 Python 3.13 虚拟环境中安装 `requirements.txt` 和 `pyinstaller`。按本机架构构建时，在 `src` 执行 `pyinstaller "HCI Pro.spec"`。
 
 Mac 包使用本地签名，未经 Apple 公证。请先核对源码和权限要求。
 
 The Mac build is locally signed and has not been notarized by Apple.
 
-### 选择 Mac 版本 · Choose a Mac build
+同一份下载适用于 Intel 和 Apple 芯片 Mac。已检查两种架构与本地签名，尚未在 Intel 真机上测试。
 
-打开苹果菜单 →「关于本机」。处理器显示 Intel 时下载 **Intel Mac**，芯片显示 Apple M 系列时下载 **Apple 芯片**。两个版本都需满足上面的 macOS 要求。Intel 包已核对 x86_64 架构与本地签名，尚未在 Intel 真机验证。
-
-Check Apple menu → About This Mac. Pick **Intel Mac** for an Intel processor or **Apple silicon** for an M-series chip. Check the macOS minimum above. The Intel build passed architecture and local signature checks. Testing on an Intel Mac is pending.
+One download runs on Intel and Apple silicon Macs. Both architectures and local signatures were checked. Testing on Intel hardware is pending.
 
 ## SHA-256
 
-`hci-pro-2.8.1-macos-x86_64.zip`<br>
-`b9d7ad766bc1fbcb436f7631a74fd17baf18e0c354021b346755f79bec39d65a`
-
-`hci-pro-2.8.1-macos-arm64.zip`<br>
-`8248237b60beb1618c7338edb80611885e88bbbe13257764fd310e3a206168a3`
+`hci-pro-2.8.1-macos-universal.zip`<br>
+`7839afed635e3ed5771805b0b9f0605dc9f353cf579e437a0545f5b3970ceba0`
