@@ -2,16 +2,25 @@
 
 # SMS Link
 
-**Web**　·　A request form for student media coverage.
+一场校园活动的拍摄需求，常常散在好几段聊天里。让主办方一次填好，媒体社团接手时就有一份能回看、能跟进的申请。
+
+Campus shoot requests get scattered across chats. One form gives the organizer and the student media team a single brief to refer back to.
 
 [**原仓库 · Project repository ↗**](https://github.com/lihaoyang339/SMS-link)
+
+**浏览器 · 查看原仓库，提交申请需使用已部署的表单**<br>
+Browser · source repository. Submissions require a deployed form.
+
+本页链接项目原仓库。实际提交需要组织方提供的在线表单。这里不接收预约，也不展示申请人信息。
+
+This page links to the original repository. To request coverage, use the organizer’s live form. No requests are collected or displayed here.
 
 ![SMS Link · Interface study · 界面示意](cover.jpg)
 
 *Interface study · 界面示意*
 
-让校园活动组织者提交学生媒体拍摄需求。围绕校园拍摄协作，把拍摄需求整理成一份方便媒体团队跟进的请求。
+## 设计思路 · Behind the design
 
-## 使用说明 · Notes
+组织校园拍摄时，一个人发来活动安排，另一个人补充想拍的内容，轮到摄影同学接手就得往回翻聊天记录。SMS Link 让主办方先把拍摄需求整理到一张表里，媒体团队可以围绕同一份申请跟进。
 
-下方链接指向既有公开仓库。此处仅介绍用途，不收录任何提交记录。
+For a campus shoot, the schedule might arrive in one message and the coverage request in another. SMS Link collects a brief up front so the next person on the media team can pick it up without scrolling through a chat.

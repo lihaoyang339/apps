@@ -2,24 +2,36 @@
 
 # 待续 · Daixu
 
-**Android**　·　A visible pause for long stretches of short videos.
+「再刷一个」到底刷了多久？屏幕上沿的进度条把时间摆在眼前。退出后开始倒计时，手滑点回去又马上退出，休息时间照算。
+
+How long was “one more video”? A bar shows time passing as you scroll. Leave for a break and a quick accidental reopen won’t erase it.
 
 [**下载 · Download (3.0 MB)**](https://github.com/lihaoyang339/apps/releases/download/apps-2026/daixu-0.14.6-android.apk)　 /　[查看源码 · Source](src/)
+
+**Android 15+ · 使用情况访问、悬浮窗，部分效果需 Shizuku**<br>
+Android 15+ · usage access and overlays. Some effects need Shizuku.
+
+需允许使用情况访问和悬浮窗。部分显示和声音效果另需 Shizuku。睡眠记录只在启用相应健康功能时使用。
+
+Enable usage access and display over other apps. Some display and sound effects require Shizuku. Sleep data is optional.
 
 ![待续 · Daixu · Skin library · 主题选择界面](cover.jpg)
 
 *Skin library · 主题选择界面*
 
-给连续刷视频加一个能看见的暂停点。顶部进度条提示连续观看时间，离开后启动冷却倒计时。误触打开视频又马上退出，倒计时会保留。
+## 设计思路 · Behind the design
 
-## 使用说明 · Notes
+刷短视频时，最难察觉的是上一分钟什么时候过去的。待续把连续观看时间放在画面边缘。退出后，计时变成一段休息倒计时。误触又立即退出会保留已经休息的时间，给惯性动作留一点余地。
 
-0.14.6 适用于 Android 15 及以上。需要使用情况访问和悬浮窗等权限，部分效果依赖权限较高的 Shizuku。可选健康数据功能读取睡眠记录。启用前先看 src/README.md，尤其是声音和显示设置。使用 JDK 17、Android SDK 35，在 src 运行 ./gradlew assembleDebug。
+While scrolling I lose track of the minute that just passed. A strip at the edge of the video tracks continuous viewing. When I leave, it becomes a break timer. A quick accidental return keeps the break intact.
+
+## 使用说明 · Getting started
+
+使用前先看 [权限和效果说明](src/README.md)，尤其是声音和显示设置。要从源码构建 0.14.6，使用 JDK 17 和 Android SDK 35，在 `src` 执行 `./gradlew assembleDebug`。
 
 Android preview build. Review the requested permissions before installing.
 
 ## SHA-256
 
-`daixu-0.14.6-android.apk`
-
+`daixu-0.14.6-android.apk`<br>
 `1c96ffe6c1b1399b833574640d8ed2f8810e3267c3a1c055040ae49f35c4f057`

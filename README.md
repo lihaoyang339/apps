@@ -8,39 +8,41 @@ I build tools for motion, learning and film. Select a cover to see the project, 
 
 在线试用　[SLATE](https://lihaoyang339.github.io/play/slate/)　·　[WordRail](https://lihaoyang339.github.io/play/wordrail/)　·　[VEX Override](https://lihaoyang339.github.io/play/vex-override/)
 
+Windows x64　[HANG Notes 0.1.0 · ZIP ↓](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-0.1.0-windows-x64.zip)　·　[Byte 2.0.8 · EXE ↓](https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-windows-x64.exe)　（未签名预览版 · Unsigned previews）
+
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/hangnotes"><img src="hangnotes/cover.jpg" alt="HANG Notes" width="100%"><br><strong>HANG Notes ↗</strong></a><br><sub>macOS / Windows</sub><br>把待办夹在屏幕上沿，鼠标移过去再展开。<br><sub>Download · 下载</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/wordrail"><img src="wordrail/cover.jpg" alt="WordRail · 词轨" width="100%"><br><strong>WordRail · 词轨 ↗</strong></a><br><sub>Android / Web</sub><br>坐一趟有 54 座车站的列车，沿途复习 960 个单词。<br><sub>Download · 下载</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/hci-pro"><img src="hci-pro/cover.jpg" alt="HCI Pro" width="100%"><br><strong>HCI Pro ↗</strong></a><br><sub>macOS</sub><br>用一枚戒指或一块自制手表控制 Mac。<br><sub>Download · 下载</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/hangnotes"><img src="hangnotes/cover.jpg" alt="HANG Notes" width="100%"><br><strong>HANG Notes ↗</strong></a><br><sub>macOS / Windows · <a href="https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-0.1.0-windows-x64.zip">Windows x64 ↓</a></sub><br>最容易忘的待办，就是打开待办清单。我把贴在显示器下沿的便签搬到了笔记本屏幕顶边。鼠标往上一放，就能看见没做完的子任务。Mac 上还能一键打开文件和网页。<br><br><sub>Apple 芯片 Mac（macOS 14+）或 Windows 10/11 x64 预览版</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/wordrail"><img src="wordrail/cover.jpg" alt="WordRail · 词轨" width="100%"><br><strong>WordRail · 词轨 ↗</strong></a><br><sub>Android / Web · Download · 下载</sub><br>把背单词变成一趟火车旅行。原版里，你可以听着轻音乐看沿途风景。每连对一词，手机就震一下，提示音升一阶、重一点。连对 5 个，会响起一小段旋律。<br><br><sub>公开词汇版 · Android 8+ 或浏览器，仅含风景、词卡和复习</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/hci-pro"><img src="hci-pro/cover.jpg" alt="HCI Pro" width="100%"><br><strong>HCI Pro ↗</strong></a><br><sub>macOS · Download · 下载</sub><br>演讲时走到台前，抬手就能翻页。戴上黑鲨 Ring 2，把手势绑定到常用快捷键，离开键盘也能切歌、控制幻灯片。<br><br><sub>Apple 芯片 Mac，macOS 14+ · 黑鲨 Ring 2 或自制感应手表</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/byte"><img src="byte/cover.jpg" alt="Byte" width="100%"><br><strong>Byte ↗</strong></a><br><sub>macOS</sub><br>一只会趴在真实窗口上、追着蝴蝶跑的像素猫。<br><sub>Download · 下载</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/slate"><img src="slate/cover.jpg" alt="SLATE" width="100%"><br><strong>SLATE ↗</strong></a><br><sub>Web</sub><br>给片场用的电子场记板，记录每一条镜头。<br><sub>Download · 下载</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/vex-override"><img src="vex-override/cover.jpg" alt="VEX Override" width="100%"><br><strong>VEX Override ↗</strong></a><br><sub>Web</sub><br>在虚拟赛场上练习操控 DR4B 机器人。<br><sub>Download · 下载</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/byte"><img src="byte/cover.jpg" alt="Byte" width="100%"><br><strong>Byte ↗</strong></a><br><sub>macOS / Windows · <a href="https://github.com/lihaoyang339/apps/releases/download/apps-2026/byte-2.0.8-windows-x64.exe">Windows x64 ↓</a></sub><br>点爪子，它会和你击掌。按住脑袋，它会眯起眼睛。叫它跳上正在写的文档窗口，再拖动窗口，猫也跟着走。<br><br><sub>Apple 芯片 Mac（macOS 14+）或 Windows 10/11 x64 预览版</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/slate"><img src="slate/cover.jpg" alt="SLATE" width="100%"><br><strong>SLATE ↗</strong></a><br><sub>Web · Download · 下载</sub><br>同一个镜头拍了七遍，回去剪片时还记得哪条最好吗？喊停就标「好条」「备选」或「NG」，场次、镜号和条次一起留下。<br><br><sub>手机、平板或电脑浏览器 · 记录保存在当前浏览器</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/vex-override"><img src="vex-override/cover.jpg" alt="VEX Override" width="100%"><br><strong>VEX Override ↗</strong></a><br><sub>Web · Download · 下载</sub><br>机器人留在学校，回家还能练走位。先用键盘或手柄把路线跑顺，再在同一块虚拟赛场里测自动段、练对战。<br><br><sub>电脑端 Chrome 或 Edge · 键盘即可，手柄可选</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/daixu"><img src="daixu/cover.jpg" alt="待续 · Daixu" width="100%"><br><strong>待续 · Daixu ↗</strong></a><br><sub>Android</sub><br>给连续刷视频加一个能看见的暂停点。<br><sub>Download · 下载</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/airpoint"><img src="airpoint/cover.jpg" alt="AirPoint" width="100%"><br><strong>AirPoint ↗</strong></a><br><sub>macOS</sub><br>用头部动作指向屏幕，再用戒指确认。<br><sub>Download · 下载</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/limedict"><img src="limedict/cover.jpg" alt="LimeDict · 青柠" width="100%"><br><strong>LimeDict · 青柠 ↗</strong></a><br><sub>macOS</sub><br>选中文字，按下快捷键，让解释出现在原来的窗口旁。<br><sub>Download · 下载</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/daixu"><img src="daixu/cover.jpg" alt="待续 · Daixu" width="100%"><br><strong>待续 · Daixu ↗</strong></a><br><sub>Android · Download · 下载</sub><br>「再刷一个」到底刷了多久？屏幕上沿的进度条把时间摆在眼前。退出后开始倒计时，手滑点回去又马上退出，休息时间照算。<br><br><sub>Android 15+ · 使用情况访问、悬浮窗，部分效果需 Shizuku</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/airpoint"><img src="airpoint/cover.jpg" alt="AirPoint" width="100%"><br><strong>AirPoint ↗</strong></a><br><sub>macOS · Download · 下载</sub><br>轻轻转头，把光标移到按钮上。准备好了，再用戒指确认。把瞄准和点击分开，转头经过别的按钮时就不容易误触。<br><br><sub>Apple 芯片 Mac，macOS 14+ · AirPods Pro，手势确认另需黑鲨 Ring 2 和 HCI Pro</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/limedict"><img src="limedict/cover.jpg" alt="LimeDict · 青柠" width="100%"><br><strong>LimeDict · 青柠 ↗</strong></a><br><sub>macOS · Download · 下载</sub><br>读到生词，选中它按 Option + Z，解释就出现在原文旁边。看完再按一次，接着读刚才那一行。<br><br><sub>Apple 芯片 Mac，macOS 13+ · 自备 API 密钥或本地模型</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/fpv-sim"><img src="fpv-sim/cover.jpg" alt="FPV Sim" width="100%"><br><strong>FPV Sim ↗</strong></a><br><sub>Web</sub><br>在手动穿越和辅助飞行间切换，调出习惯的手柄手感。<br><sub>Download · 下载</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/imu-air-mouse"><img src="imu-air-mouse/cover.jpg" alt="IMU Air Mouse" width="100%"><br><strong>IMU Air Mouse ↗</strong></a><br><sub>macOS</sub><br>摆动手腕，控制屏幕上的光标。<br><sub>Download · 下载</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/the-manor"><img src="the-manor/cover.jpg" alt="The Manor" width="100%"><br><strong>The Manor ↗</strong></a><br><sub>macOS / Godot</sub><br>在一座靠手电筒探索的旧宅里，试验第一人称恐怖叙事。<br><sub>Repository · 原仓库</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/fpv-sim"><img src="fpv-sim/cover.jpg" alt="FPV Sim" width="100%"><br><strong>FPV Sim ↗</strong></a><br><sub>Web · Download · 下载</sub><br>同一道门，先开辅助模式飞过，再切到手动 FPV 自己控姿态。路线没变，哪一下油门给多了更容易感觉出来。<br><br><sub>电脑浏览器、WebGL 和本地网页服务 · 键盘或手柄</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/imu-air-mouse"><img src="imu-air-mouse/cover.jpg" alt="IMU Air Mouse" width="100%"><br><strong>IMU Air Mouse ↗</strong></a><br><sub>macOS · Download · 下载</sub><br>把传感器戴在手腕上，先告诉它你习惯怎么放松手腕。校准屏幕边角后，轻轻一偏，就能把指针移到想指的地方。<br><br><sub>Apple 芯片 Mac，macOS 13+ · ESP32-C3、MPU-6050 和 IMU Studio</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/the-manor"><img src="the-manor/cover.jpg" alt="The Manor" width="100%"><br><strong>The Manor ↗</strong></a><br><sub>macOS / Godot · Repository · 原仓库</sub><br>手电照得到门框，却照不到拐角。耳边的脚步越来越近，你得决定是再往前走一步，还是先把光转向身后。<br><br><sub>早期版需 Mac · 第一人称版为 Godot 4.7 部分源码</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/sms-link"><img src="sms-link/cover.jpg" alt="SMS Link" width="100%"><br><strong>SMS Link ↗</strong></a><br><sub>Web</sub><br>让校园活动组织者提交学生媒体拍摄需求。<br><sub>Repository · 原仓库</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/echo"><img src="echo/cover.jpg" alt="Resident Evil Echo" width="100%"><br><strong>Resident Evil Echo ↗</strong></a><br><sub>macOS</sub><br>通过俯视视角、弹反和有限的资源搭建生存恐怖体验。<br><sub>Case study · 设计展示</sub></td>
-<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/cutbook"><img src="cutbook/cover.jpg" alt="Cutbook" width="100%"><br><strong>Cutbook ↗</strong></a><br><sub>Web</sub><br>按剪辑节奏找分段模板和配乐搜索词。<br><sub>Case study · 设计展示</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/sms-link"><img src="sms-link/cover.jpg" alt="SMS Link" width="100%"><br><strong>SMS Link ↗</strong></a><br><sub>Web · Repository · 原仓库</sub><br>一场校园活动的拍摄需求，常常散在好几段聊天里。让主办方一次填好，媒体社团接手时就有一份能回看、能跟进的申请。<br><br><sub>浏览器 · 查看原仓库，提交申请需使用已部署的表单</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/echo"><img src="echo/cover.jpg" alt="Resident Evil Echo" width="100%"><br><strong>Resident Evil Echo ↗</strong></a><br><sub>Case study · 设计展示</sub><br>弹药只剩一点，敌人已经逼近。现在开枪，还是等它再近一步，用刀弹反？这个俯视角原型把压力放在出手的那一刻。<br><br><sub>浏览器即可查看设计记录 · 不提供游戏包</sub></td>
+<td width="33%" valign="top"><a href="https://github.com/lihaoyang339/apps/tree/main/cutbook"><img src="cutbook/cover.jpg" alt="Cutbook" width="100%"><br><strong>Cutbook ↗</strong></a><br><sub>Case study · 设计展示</sub><br>素材拍完了，第一刀从哪儿下？从想要的节奏出发，把开场、转折、收尾和搜配乐能用的关键词放在一起看。<br><br><sub>浏览器即可查看设计稿 · 开发中</sub></td>
 </tr>
 </table>
 
 ## 关于这些版本 · About these builds
 
-共 15 个项目，11 个提供独立下载。The Manor 与 SMS Link 链接原仓库。Echo 和 Cutbook 仅展示设计。部分封面为交互示意图。
+共 15 个项目，11 个提供下载，含 2 个 Windows x64 预览版，共 13 个文件。The Manor 与 SMS Link 链接原仓库。Echo 和 Cutbook 仅展示设计。部分封面为交互示意图。
 
-The 11 downloads are independent preview builds. The Manor and SMS Link point to existing repositories. Echo and Cutbook are project notes. Some covers are illustrative.
+There are 13 builds for 11 projects, including two Windows x64 previews. The Manor and SMS Link point to existing repositories. Echo and Cutbook are project notes. Some covers are illustrative.
 
 第三方组件沿用各自许可证。各应用可见的源码范围和构建说明见所在目录。
 

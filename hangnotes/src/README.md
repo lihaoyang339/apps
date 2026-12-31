@@ -8,8 +8,8 @@ HangNotes keeps tasks on a desktop clothesline. Pause at the top edge to see you
 
 | 平台 / Platform | 版本 / Version | 安装 / Installation |
 | --- | --- | --- |
-| macOS 14+ · Apple Silicon | 1.20.2 | 本机构建包 `HangNotes-1.20.2-macos-arm64.zip` 解压后将应用拖入「应用程序」。应用使用临时签名，尚未经过 Apple 公证。 |
-| Windows 10/11 · x64 | 0.1.0 预览 / Preview | [Windows 构建说明](#从源码构建--build-from-source)提供开发启动方式。Windows 构建工作流会生成安装版和便携版 `.exe`。 |
+| macOS 14+ · Apple Silicon | 1.20.2 | [下载 ZIP](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-1.20.2-macos-arm64.zip) 后 解压后将应用拖入「应用程序」。应用使用临时签名，尚未经过 Apple 公证。 |
+| Windows 10/11 · x64 | 0.1.0 预览 / Preview | [完整解压 ZIP 后打开 HangNotes.exe](https://github.com/lihaoyang339/apps/releases/download/apps-2026/hangnotes-0.1.0-windows-x64.zip)。Extract the whole archive, then launch HangNotes.exe. |
 
 首次启动可切换简体中文或 English。指南里的示例可以试挂、完成和重来，不会写入你的便签。
 
@@ -117,8 +117,6 @@ npm start
 npm run dist -- --publish never
 ```
 
-GitHub Actions 中的 **Build Windows preview** 工作流也可打包。构建后的安装文件可在运行记录的 **Artifacts** 下载。
-
 ## 反馈 / Feedback
 
-提交 [Issue](../../issues) 时，请附上系统版本、HangNotes 版本和复现步骤。 / Include your OS, HangNotes version, and steps to reproduce in an issue.
+提交 [Issue](https://github.com/lihaoyang339/apps/issues) 时，请附上系统版本、HangNotes 版本和复现步骤。 / Include your OS, HangNotes version, and steps to reproduce in an issue.

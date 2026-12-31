@@ -2,16 +2,25 @@
 
 # Resident Evil Echo
 
-**macOS**　·　A fan prototype exploring timing, parries and scarce resources.
+弹药只剩一点，敌人已经逼近。现在开枪，还是等它再近一步，用刀弹反？这个俯视角原型把压力放在出手的那一刻。
+
+Low on ammunition and running out of space. Fire now or wait for a knife parry? This top-down prototype puts the pressure on that split second.
 
 **设计展示 · Case study only**
+
+**浏览器即可查看设计记录 · 不提供游戏包**<br>
+Design notes in the browser · no playable download
+
+非官方同人原型，公开页只展示设计过程。浏览器即可查看，无需安装，不提供可运行游戏或原作素材。
+
+An unofficial fan study. Only the design process is shown. View it in a browser. No game build or original franchise assets are distributed.
 
 ![Resident Evil Echo · Level study · 关卡示意](cover.jpg)
 
 *Level study · 关卡示意*
 
-通过俯视视角、弹反和有限的资源搭建生存恐怖体验。研究狭窄空间里怎样给玩家足够的反应时间。改动包括战术刀弹反、楼层切换、敌人反馈和存档。
+## 设计思路 · Behind the design
 
-## 展示范围 · Availability
+在狭窄的房间里，能后退的距离决定了你还有多久做决定。我用俯视视角观察敌人的距离、攻击前的动作和战术刀弹反的时机，试着让玩家看得懂危险，也要承担等待的风险。
 
-非官方同人研究，仅展示设计过程，不分发游戏、角色或原作素材。
+In a narrow room, the space behind you determines how much time you have. I studied how enemy telegraphs and the timing of a knife parry make the danger readable while keeping the wait risky.
