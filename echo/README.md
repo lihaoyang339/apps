@@ -1,10 +1,14 @@
 [← 应用目录 · All apps](https://github.com/lihaoyang339/apps)　 /　[网站详情 · Project page ↗](https://lihaoyang339.github.io/apps/echo/)
 
-# Resident Evil Echo v2
+# 生化危机 · Resident Evil Echo v2
 
-子弹和草药只能再带一样，你会选哪个？Echo v2 的剧情模式从 10 格背包起步。切到挑战模式，目标变成在敌人包围下尽可能活得久一点。
+《Echo》是我自制的《生化危机》2D 同人游戏，完整剧情通关约需 30 分钟。我把战斗设计成一道道选择题。敌人逼近时，开枪能立刻解围，等它出手再用刀弹反，就能把子弹留给下一个房间。
 
-One slot left. Do you take ammunition or a healing herb? Echo v2 starts you with ten inventory slots in story mode. In challenge mode the goal is to stay alive as the crowd closes in.
+Echo is my 2D Resident Evil fan game. Its complete story takes about 30 minutes to play. I built combat around small decisions. When an enemy closes in, do you shoot to get clear, or wait for a knife parry and save the round for the next room?
+
+剧情模式从 10 格背包起步，找到腰包后可扩到 12 格。挑战模式下，敌人会不断逼近，你要尽可能活得久一点。两种模式分开存档。
+
+Story mode starts with ten inventory slots. Find a waist pouch to expand to twelve. Challenge mode asks how long you can survive as enemies close in. The two modes save separately.
 
 **Web · v2 · 20261202h · 仅展示实机截图与设计记录**<br>
 Web · v2 · 20261202h · Screenshots and design notes only

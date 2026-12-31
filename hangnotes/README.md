@@ -17,6 +17,30 @@ Both versions support top-edge notes, countdowns and subtasks. One-click attachm
 
 ## 界面截图 · Screenshots
 
+![把鼠标移到「开学」那张便签上，下面就展开了剩余时间和截止日期。看一眼就知道还剩 4 天 18 小时。 · Hover over “Back to school” to reveal the deadline and countdown. Here I have four days and eighteen hours left.](hover.png)
+
+把鼠标移到「开学」那张便签上，下面就展开了剩余时间和截止日期。看一眼就知道还剩 4 天 18 小时。
+
+Hover over “Back to school” to reveal the deadline and countdown. Here I have four days and eighteen hours left.
+
+![物理实验、AP 物理考试、开学。我把这三件事夹在同一根绳上，一抬眼就能看见。 · A lab, an AP Physics exam and the first day back at school. All three hang on the same line at the top of my screen.](line.png)
+
+物理实验、AP 物理考试、开学。我把这三件事夹在同一根绳上，一抬眼就能看见。
+
+A lab, an AP Physics exam and the first day back at school. All three hang on the same line at the top of my screen.
+
+![回到桌面，便签还在菜单栏下面。屏幕中间留给正在做的事。 · Back on my desktop, the notes stay just below the menu bar and leave the middle of the screen free.](desktop.png)
+
+回到桌面，便签还在菜单栏下面。屏幕中间留给正在做的事。
+
+Back on my desktop, the notes stay just below the menu bar and leave the middle of the screen free.
+
+![在「全部待办」里选中物理实验，就能添加子任务、设提醒，或把实验报告直接拖进附件栏。 · Select the physics lab in All Tasks to add subtasks, set a reminder or drop the report into the attachments area.](manage.png)
+
+在「全部待办」里选中物理实验，就能添加子任务、设提醒，或把实验报告直接拖进附件栏。
+
+Select the physics lab in All Tasks to add subtasks, set a reminder or drop the report into the attachments area.
+
 ![鼠标移到屏幕上沿，便签下方就会展开截止时间、文件入口和子任务。图中是 1.20.2 的示例待办。 · Hover at the top edge to see the deadline, linked file and subtasks. This is a sample task in version 1.20.2.](cover.png)
 
 鼠标移到屏幕上沿，便签下方就会展开截止时间、文件入口和子任务。图中是 1.20.2 的示例待办。
